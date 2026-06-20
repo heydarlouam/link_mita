@@ -1,4 +1,5 @@
 import 'package:adaptive_theme/adaptive_theme.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:link_mita/core/di/injection.dart';
 import 'package:responsive_framework/responsive_framework.dart';
@@ -8,6 +9,11 @@ import 'config/theme/theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(() async* {
+
+    yield LicenseEntryWithLineBreaks(['dummy'], '');
+  });
+
 
   configureDependencies();
 

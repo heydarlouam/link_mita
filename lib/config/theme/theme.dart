@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+
 
 ThemeData buildThemeData({
   required BuildContext context,
@@ -7,11 +7,13 @@ ThemeData buildThemeData({
 }) {
   return ThemeData(
     useMaterial3: true,
+    fontFamily: 'vb',
     brightness: isDarkTheme ? Brightness.dark : Brightness.light,
     colorScheme: isDarkTheme ? flexSchemeDark : flexSchemeLight,
-    textTheme: GoogleFonts.interTextTheme(
-      isDarkTheme ? _darkTextTheme : _lightextTheme,
-    ),
+    // textTheme: GoogleFonts.interTextTheme(
+    //   isDarkTheme ? _darkTextTheme : _lightextTheme,
+    // ),
+    textTheme: isDarkTheme ? _darkTextTheme : _lightextTheme,
   );
 }
 

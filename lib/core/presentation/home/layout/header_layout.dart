@@ -32,15 +32,16 @@ class HomeHeaderLayout extends StatelessWidget {
             : ResponsiveRowColumnType.COLUMN,
         children: [
           ResponsiveRowColumnItem(
-            rowFlex: 5,
-            columnOrder: 2,
-            child: _leftLayout(context),
-          ),
-          ResponsiveRowColumnItem(
             rowFlex: 4,
             columnOrder: 1,
             child: _rightLayout(context),
           ),
+          ResponsiveRowColumnItem(
+            rowFlex: 5,
+            columnOrder: 2,
+            child: _leftLayout(context),
+          ),
+
         ],
       ),
     );
@@ -59,11 +60,17 @@ class HomeHeaderLayout extends StatelessWidget {
 
   Widget _leftLayout(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Row(
+          mainAxisAlignment: MainAxisAlignment.end,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
+            Lottie.asset(
+              'assets/lottie/lo_hello.json',
+              width: 72,
+            ),
+            GapConstant.w8,
             Text(
               header.title,
               style: context.displayMedium?.copyWith(
@@ -71,34 +78,32 @@ class HomeHeaderLayout extends StatelessWidget {
               ),
               textScaleFactor: context.titleScaleFactor,
             ),
-            GapConstant.w8,
-            Lottie.asset(
-              'assets/lottie/lo_hello.json',
-              width: 72,
-            ),
+
+
           ],
         ),
         GapConstant.h16,
         Text(
+          textAlign: TextAlign.end,
           header.description,
           style: context.bodyMedium,
         ),
-        GapConstant.h32,
-        _headerItem(
-          context: context,
-          icon: Icons.location_on_outlined,
-          text: header.location,
-        ),
-        GapConstant.h8,
-        _headerItem(
-          context: context,
-          icon: Icons.radio_button_on,
-          text: header.isAvailableForProject
-              ? 'Available for new projects'
-              : 'Currently, not available',
-          iconColor:
-              header.isAvailableForProject ? Colors.green.shade600 : Colors.red,
-        ),
+        // GapConstant.h32,
+        // _headerItem(
+        //   context: context,
+        //   icon: Icons.location_on_outlined,
+        //   text: header.location,
+        // ),
+        // GapConstant.h8,
+        // _headerItem(
+        //   context: context,
+        //   icon: Icons.radio_button_on,
+        //   text: header.isAvailableForProject
+        //       ? 'Available for new projects'
+        //       : 'Currently, not available',
+        //   iconColor:
+        //       header.isAvailableForProject ? Colors.green.shade600 : Colors.red,
+        // ),
         GapConstant.h32,
         _buttonConnect(context),
       ],
@@ -110,6 +115,7 @@ class HomeHeaderLayout extends StatelessWidget {
       height: 56,
       width: 190,
       child: ElevatedButton(
+        style: ElevatedButton.styleFrom(elevation: 10),
         onPressed: _onConnectClicked,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -134,28 +140,28 @@ class HomeHeaderLayout extends StatelessWidget {
     );
   }
 
-  Row _headerItem({
-    required BuildContext context,
-    required IconData icon,
-    required String text,
-    Color? iconColor,
-  }) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        Icon(
-          icon,
-          size: 24,
-          color: iconColor,
-        ),
-        GapConstant.w12,
-        Text(
-          text,
-          style: context.bodyMedium,
-        )
-      ],
-    );
-  }
+  // Row _headerItem({
+  //   required BuildContext context,
+  //   required IconData icon,
+  //   required String text,
+  //   Color? iconColor,
+  // }) {
+  //   return Row(
+  //     mainAxisAlignment: MainAxisAlignment.start,
+  //     children: [
+  //       Icon(
+  //         icon,
+  //         size: 24,
+  //         color: iconColor,
+  //       ),
+  //       GapConstant.w12,
+  //       Text(
+  //         text,
+  //         style: context.bodyMedium,
+  //       )
+  //     ],
+  //   );
+  // }
 
   void _onConnectClicked() async {
     await LaunchUtil.launchWeb(header.linkedin.link);
