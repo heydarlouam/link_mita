@@ -1,0 +1,204 @@
+import 'package:json_annotation/json_annotation.dart';
+
+part 'profile_response_model.g.dart';
+
+// ✅ Enum برای page_type
+enum PageType {
+  @JsonValue('menu')
+  menu,
+  @JsonValue('portfolio')
+  portfolio,
+  @JsonValue('Empty')
+  empty,
+}
+
+@JsonSerializable()
+class ProfileModel {
+  final String? fullname;
+  final String? brand_name;
+  final String? bio;
+  final String? phone;
+  final String? logo_url;
+  final String? path_url;
+  final String? domain_url;
+  final String? $id;
+  final String? $createdAt;
+  final String? $updatedAt;
+
+  // ✅ فیلدهای جدید از دیتابیس
+  @JsonKey(fromJson: _pageTypeFromJson, toJson: _pageTypeToJson)
+  final List<PageType>? page_type;
+
+  final String? expire_date;
+  final bool? change_logo_color;
+  final bool? save_contact;
+  final bool? view_phone_number;
+
+  final List<BankCardModel>? bank_cards;
+  final List<ProfileLinkModel>? custom;
+  final List<ProfileLinkModel>? address;
+  final ProfileLinksModel? links;
+
+  ProfileModel({
+    this.fullname,
+    this.brand_name,
+    this.bio,
+    this.phone,
+    this.logo_url,
+    this.path_url,
+    this.domain_url,
+    this.$id,
+    this.$createdAt,
+    this.$updatedAt,
+    this.page_type,
+    this.expire_date,
+    this.change_logo_color,
+    this.save_contact,
+    this.view_phone_number,
+    this.bank_cards,
+    this.custom,
+    this.address,
+    this.links,
+  });
+
+  factory ProfileModel.fromJson(Map<String, dynamic> json) =>
+      _$ProfileModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ProfileModelToJson(this);
+
+  // ✅ Converters برای page_type
+  static List<PageType>? _pageTypeFromJson(dynamic value) {
+    if (value == null) return null;
+    if (value is String) {
+      // اگه رشته بود (مثل "portfolio, menu")
+      final types = value.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty);
+      return types.map((s) {
+        switch(s) {
+          case 'menu': return PageType.menu;
+          case 'portfolio': return PageType.portfolio;
+          case 'Empty': return PageType.empty;
+          default: return PageType.empty;
+        }
+      }).toList();
+    } else if (value is List) {
+      // اگه لیست بود
+      return value.map((e) {
+        if (e is String) {
+          switch(e) {
+            case 'menu': return PageType.menu;
+            case 'portfolio': return PageType.portfolio;
+            case 'Empty': return PageType.empty;
+            default: return PageType.empty;
+          }
+        }
+        return PageType.empty;
+      }).toList();
+    }
+    return null;
+  }
+
+  static dynamic _pageTypeToJson(List<PageType>? value) {
+    if (value == null) return null;
+    return value.map((e) => e.toString().split('.').last).toList();
+  }
+}
+
+@JsonSerializable()
+class ProfileLinksModel {
+  final List<ProfileLinkModel>? social;
+  final List<ProfileLinkModel>? audio;
+  final List<ProfileLinkModel>? video;
+  final List<ProfileLinkModel>? messenger;
+
+  ProfileLinksModel({
+    this.social,
+    this.audio,
+    this.video,
+    this.messenger,
+  });
+
+  factory ProfileLinksModel.fromJson(Map<String, dynamic> json) =>
+      _$ProfileLinksModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ProfileLinksModelToJson(this);
+}
+
+@JsonSerializable()
+class ProfileResponseModel {
+  final bool success;
+  final String message;
+  final String searchMethod;
+  final ProfileModel profile;
+
+  ProfileResponseModel({
+    required this.success,
+    required this.message,
+    required this.searchMethod,
+    required this.profile,
+  });
+
+  factory ProfileResponseModel.fromJson(Map<String, dynamic> json) =>
+      _$ProfileResponseModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ProfileResponseModelToJson(this);
+}
+
+@JsonSerializable()
+class BankCardModel {
+  final String? profile_id;
+  final String? card_number;
+  final String? shaba_number;
+  final String? icon_url;
+  final String? name_fa;
+  final String? fullname;
+  final String? $id;
+  final String? $createdAt;
+  final String? $updatedAt;
+
+  BankCardModel({
+    this.profile_id,
+    this.card_number,
+    this.shaba_number,
+    this.icon_url,
+    this.name_fa,
+    this.fullname,
+    this.$id,
+    this.$createdAt,
+    this.$updatedAt,
+  });
+
+  factory BankCardModel.fromJson(Map<String, dynamic> json) =>
+      _$BankCardModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$BankCardModelToJson(this);
+}
+
+@JsonSerializable()
+class ProfileLinkModel {
+  final String? profile_id;
+  final String? icon_url;
+  final String? name_fa;
+  final String? link_url;
+  final String? type;
+  final int? visit; // ✅ فیلد بازدید برای هر لینک
+  final String? $id;
+  final String? $createdAt;
+  final String? $updatedAt;
+
+  ProfileLinkModel({
+    this.profile_id,
+    this.icon_url,
+    this.name_fa,
+    this.link_url,
+    this.type,
+    this.visit,
+    this.$id,
+    this.$createdAt,
+    this.$updatedAt,
+  });
+
+  factory ProfileLinkModel.fromJson(Map<String, dynamic> json) =>
+      _$ProfileLinkModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ProfileLinkModelToJson(this);
+}

@@ -33,6 +33,14 @@ packages:
       url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.0.3"
+  appwrite:
+    dependency: "direct main"
+    description:
+      name: appwrite
+      sha256: "7e8f58d4221758884f17933ea9b5d1fdce8a14e0a6702664dbfc76a3611ceeb6"
+      url: "https://pub.tarazerp.ir"
+    source: hosted
+    version: "22.0.0"
   archive:
     dependency: transitive
     description:
@@ -233,6 +241,14 @@ packages:
       url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.1.2"
+  cookie_jar:
+    dependency: transitive
+    description:
+      name: cookie_jar
+      sha256: "963da02c1ef64cb5ac20de948c9e5940aa351f1e34a12b1d327c83d85b7e8fff"
+      url: "https://pub.tarazerp.ir"
+    source: hosted
+    version: "4.0.9"
   cross_file:
     dependency: transitive
     description:
@@ -281,6 +297,30 @@ packages:
       url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.10.1"
+  desktop_webview_window:
+    dependency: transitive
+    description:
+      name: desktop_webview_window
+      sha256: d5be17dc036be1c7f69f628596e2ff6936181cd3801e5e28738d6871bea4d623
+      url: "https://pub.tarazerp.ir"
+    source: hosted
+    version: "0.2.3"
+  device_info_plus:
+    dependency: transitive
+    description:
+      name: device_info_plus
+      sha256: "5a8c841cc24f094c88d43fe3aa2f6e5129d8cc4c16abeb3bf3079a7c20fe00b6"
+      url: "https://pub.tarazerp.ir"
+    source: hosted
+    version: "12.3.0"
+  device_info_plus_platform_interface:
+    dependency: transitive
+    description:
+      name: device_info_plus_platform_interface
+      sha256: "30bdcbf7deb3dc6746f804def2774bf8d1f4b12598906cac3b9d3a4f49ff04e3"
+      url: "https://pub.tarazerp.ir"
+    source: hosted
+    version: "7.0.3"
   dio:
     dependency: "direct main"
     description:
@@ -395,6 +435,22 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  flutter_web_auth_2:
+    dependency: transitive
+    description:
+      name: flutter_web_auth_2
+      sha256: d354998934ddc338e69b999b2abaeb33c6fd09999d3a5f92ead1a6b49b49712e
+      url: "https://pub.tarazerp.ir"
+    source: hosted
+    version: "5.0.2"
+  flutter_web_auth_2_platform_interface:
+    dependency: transitive
+    description:
+      name: flutter_web_auth_2_platform_interface
+      sha256: ba0fbba55bffb47242025f96852ad1ffba34bc451568f56ef36e613612baffab
+      url: "https://pub.tarazerp.ir"
+    source: hosted
+    version: "5.0.0"
   flutter_web_plugins:
     dependency: transitive
     description: flutter
@@ -728,6 +784,22 @@ packages:
       url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.2.0"
+  package_info_plus:
+    dependency: transitive
+    description:
+      name: package_info_plus
+      sha256: "50df10eebaba43e9230519d80894d453d21e7e982a3f42eafa69f3f800d24b9f"
+      url: "https://pub.tarazerp.ir"
+    source: hosted
+    version: "9.0.0"
+  package_info_plus_platform_interface:
+    dependency: transitive
+    description:
+      name: package_info_plus_platform_interface
+      sha256: ef03d889372e7ab7a7bf3505877d3cf06168d9e687bf1c45814fffaa2e095815
+      url: "https://pub.tarazerp.ir"
+    source: hosted
+    version: "3.2.1"
   path:
     dependency: transitive
     description:
@@ -1141,6 +1213,14 @@ packages:
       url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.1.5"
+  url_strategy:
+    dependency: "direct main"
+    description:
+      name: url_strategy
+      sha256: "6eff69fa0900b731a23552b38b54389f399d247dbb0998f2cbdf25bef6790a7c"
+      url: "https://pub.tarazerp.ir"
+    source: hosted
+    version: "0.3.0"
   uuid:
     dependency: transitive
     description:
@@ -1245,6 +1325,22 @@ packages:
       url: "https://pub.tarazerp.ir"
     source: hosted
     version: "5.15.0"
+  win32_registry:
+    dependency: transitive
+    description:
+      name: win32_registry
+      sha256: "2782c238205f098041b74e8a06ee6e9d385fcb1023086cfb6cd5ea44c1552604"
+      url: "https://pub.tarazerp.ir"
+    source: hosted
+    version: "2.1.0"
+  window_to_front:
+    dependency: transitive
+    description:
+      name: window_to_front
+      sha256: "5d07fa64590e6554b1cd67f0244db88c9d9e812b802ee7371004455a63c1d636"
+      url: "https://pub.tarazerp.ir"
+    source: hosted
+    version: "0.0.3"
   xdg_directories:
     dependency: transitive
     description:

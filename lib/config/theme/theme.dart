@@ -7,7 +7,7 @@ ThemeData buildThemeData({
 }) {
   return ThemeData(
     useMaterial3: true,
-    fontFamily: 'vb',
+    fontFamily: 'vz',
     brightness: isDarkTheme ? Brightness.dark : Brightness.light,
     colorScheme: isDarkTheme ? flexSchemeDark : flexSchemeLight,
     // textTheme: GoogleFonts.interTextTheme(

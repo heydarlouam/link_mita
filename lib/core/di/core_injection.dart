@@ -7,3 +7,5 @@ abstract class CoreInjectionModule {
   @lazySingleton
   ApiClient get apiClient => ApiClient();
 }
+
+

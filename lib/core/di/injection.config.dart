@@ -11,10 +11,10 @@
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 
-import '../data/datasource/home_remote_datasource.dart' as _i724;
+import '../data/datasource/domain_remote_datasource.dart' as _i701;
 import '../data/network/api_client.dart' as _i1013;
-import '../data/repositories/home_repository.dart' as _i116;
-import '../presentation/home/bloc/home_bloc.dart' as _i355;
+import '../data/repositories/domain_repository.dart' as _i167;
+import '../presentation/home/bloc/profile_bloc.dart' as _i631;
 import 'core_injection.dart' as _i331;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -30,12 +30,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     final coreInjectionModule = _$CoreInjectionModule();
     gh.lazySingleton<_i1013.ApiClient>(() => coreInjectionModule.apiClient);
-    gh.lazySingleton<_i724.HomeRemoteDataSource>(
-        () => _i724.HomeRemoteDataSourceImpl(gh<_i1013.ApiClient>()));
-    gh.lazySingleton<_i116.HomeRepository>(
-        () => _i116.HomeRepositoryImpl(gh<_i724.HomeRemoteDataSource>()));
-    gh.factory<_i355.HomeBloc>(
-        () => _i355.HomeBloc(gh<_i116.HomeRepository>()));
+    gh.lazySingleton<_i701.DomainRemoteDataSource>(
+        () => _i701.DomainRemoteDataSourceImpl(gh<_i1013.ApiClient>()));
+    gh.lazySingleton<_i167.DomainRepository>(
+        () => _i167.DomainRepositoryImpl(gh<_i701.DomainRemoteDataSource>()));
+    gh.factory<_i631.ProfileBloc>(
+        () => _i631.ProfileBloc(gh<_i167.DomainRepository>()));
     return this;
   }
 }
