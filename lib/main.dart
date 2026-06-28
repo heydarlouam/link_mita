@@ -46,6 +46,7 @@ class MyApp extends StatelessWidget
       light: buildThemeData(context: context),
       dark: buildThemeData(context: context, isDarkTheme: true),
       initial: AdaptiveThemeMode.dark,
+
       builder: (theme, darkTheme) => MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'TmLink',

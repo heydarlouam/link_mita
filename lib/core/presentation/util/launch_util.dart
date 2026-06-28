@@ -1,13 +1,192 @@
+import 'package:flutter/services.dart';
+import 'package:open_file/open_file.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
+import 'dart:io';
+import 'dart:convert';
+import 'package:path_provider/path_provider.dart';
+import 'package:universal_html/html.dart' as html;
 
 class LaunchUtil {
-  static Future<void> launchWeb(String? url) async {
-    if (url == null) return;
+  static Future<void> launchWeb(String? url,String id) async {
+    if (url == null || url.isEmpty) return;
 
-    final uri = Uri.parse(url);
+    try {
+      final uri = Uri.parse(url);
+      if (await canLaunchUrl(uri)) {
+        print('inam hast');
+        print(id);
+        await launchUrl(uri, webOnlyWindowName: '_blank');
+      }
+    } catch (e) {
+      debugPrint('Error launching web: $e');
+    }
+  }
 
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, webOnlyWindowName: '_blank');
+  static Future<void> launchWebMe(String? url) async {
+    if (url == null || url.isEmpty) return;
+
+    try {
+      final uri = Uri.parse(url);
+      if (await canLaunchUrl(uri)) {
+        print('inam hast');
+        await launchUrl(uri, webOnlyWindowName: '_blank');
+      }
+    } catch (e) {
+      debugPrint('Error launching web: $e');
+    }
+  }
+
+  static Future<void> launchEmail(String? email) async {
+    if (email == null || email.isEmpty) return;
+
+    try {
+      final uri = Uri.parse('mailto:$email');
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri);
+      }
+    } catch (e) {
+      debugPrint('Error launching email: $e');
+    }
+  }
+
+  static Future<void> launchPhone(String? phoneNumber) async {
+    if (phoneNumber == null || phoneNumber.isEmpty) return;
+
+    try {
+      final uri = Uri(scheme: 'tel', path: phoneNumber);
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri);
+      }
+    } catch (e) {
+      debugPrint('Error launching phone: $e');
+    }
+  }
+
+  static Future<void> launchSms(String? phoneNumber) async {
+    if (phoneNumber == null || phoneNumber.isEmpty) return;
+
+    try {
+      final uri = Uri(scheme: 'sms', path: phoneNumber);
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri);
+      }
+    } catch (e) {
+      debugPrint('Error launching SMS: $e');
+    }
+  }
+
+  static void copyToClipboard(BuildContext context, String? text, String label) {
+    if (text == null || text.isEmpty) return;
+
+    Clipboard.setData(ClipboardData(text: text));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('$label کپی شد!'),
+        duration: const Duration(seconds: 2),
+      ),
+    );
+  }
+
+  static Future<void> shareContact(BuildContext context, String vcfContent, String fileName) async {
+    try {
+      if (kIsWeb) {
+        // ===== وب =====
+        final bytes = utf8.encode(vcfContent);
+        final blob = html.Blob([bytes], 'text/vcard;charset=utf-8');
+        final url = html.Url.createObjectUrlFromBlob(blob);
+
+        final anchor = html.AnchorElement(href: url)
+          ..setAttribute('download', fileName)
+          ..style.display = 'none';
+        html.document.body!.append(anchor);
+        anchor.click();
+
+        html.Url.revokeObjectUrl(url);
+        anchor.remove();
+
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('✅ فایل vcf دانلود شد'),
+              duration: Duration(seconds: 3),
+            ),
+          );
+        }
+      } else {
+        // ===== موبایل و دسکتاپ =====
+        final directory = await getTemporaryDirectory();
+        final file = File('${directory.path}/$fileName');
+        await file.writeAsString(vcfContent);
+
+        // اندروید: سعی کن با OpenFile باز کنی
+        if (Platform.isAndroid) {
+          try {
+            final result = await OpenFile.open(
+              file.path,
+              type: 'text/vcard',
+            );
+
+            if (result.type != ResultType.done && context.mounted) {
+              await Share.shareXFiles(
+                [XFile(file.path, mimeType: 'text/vcard')],
+                text: 'ذخیره تماس',
+              );
+            }
+
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('✅ مخاطب ذخیره شد'),
+                  duration: Duration(seconds: 2),
+                ),
+              );
+            }
+          } catch (e) {
+            // اگر OpenFile کار نکرد، از Share استفاده کن
+            await Share.shareXFiles(
+              [XFile(file.path, mimeType: 'text/vcard')],
+              text: 'ذخیره تماس',
+            );
+
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('✅ فایل vcf به اشتراک گذاشته شد'),
+                  duration: Duration(seconds: 2),
+                ),
+              );
+            }
+          }
+        } else {
+          // iOS و سایر پلتفرم‌ها
+          await Share.shareXFiles(
+            [XFile(file.path, mimeType: 'text/vcard')],
+            text: 'ذخیره تماس',
+          );
+
+          if (context.mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('✅ فایل vcf به اشتراک گذاشته شد'),
+                duration: Duration(seconds: 2),
+              ),
+            );
+          }
+        }
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('❌ خطا: $e'),
+            duration: const Duration(seconds: 3),
+          ),
+        );
+      }
+      debugPrint('Error sharing contact: $e');
     }
   }
 }

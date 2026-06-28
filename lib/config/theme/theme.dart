@@ -7,7 +7,7 @@ ThemeData buildThemeData({
 }) {
   return ThemeData(
     useMaterial3: true,
-    fontFamily: 'vz',
+    fontFamily: 'vazir',
     brightness: isDarkTheme ? Brightness.dark : Brightness.light,
     colorScheme: isDarkTheme ? flexSchemeDark : flexSchemeLight,
     // textTheme: GoogleFonts.interTextTheme(
@@ -17,9 +17,21 @@ ThemeData buildThemeData({
   );
 }
 
-TextTheme _darkTextTheme = ThemeData.dark(useMaterial3: true).textTheme;
-TextTheme _lightextTheme = ThemeData.light(useMaterial3: true).textTheme;
+// TextTheme _darkTextTheme = ThemeData.dark(useMaterial3: true).textTheme;
+// TextTheme _lightextTheme = ThemeData.light(useMaterial3: true).textTheme;
 
+// ✅ اصلاح TextTheme با فونت Vazir
+TextTheme _darkTextTheme = ThemeData.dark(useMaterial3: true).textTheme.apply(
+  fontFamily: 'vazir',
+  bodyColor: Colors.white,
+  displayColor: Colors.white,
+);
+
+TextTheme _lightextTheme = ThemeData.light(useMaterial3: true).textTheme.apply(
+  fontFamily: 'vazir',
+  bodyColor: Colors.black87,
+  displayColor: Colors.black87,
+);
 const ColorScheme flexSchemeLight = ColorScheme(
   brightness: Brightness.light,
   primary: Color(0xff1460a5),

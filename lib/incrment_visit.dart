@@ -81,22 +81,7 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  Future<void> listDocuments() async {
-    try {
-      final result = await databases.listDocuments(
-        databaseId: databaseId,
-        collectionId: collectionId,
-      );
 
-      print('Documents Count = ${result.documents.length}');
-
-      for (final d in result.documents) {
-        print(d.$id);
-      }
-    } on AppwriteException catch (e) {
-      print(e.message);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -108,10 +93,7 @@ class _HomePageState extends State<HomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            ElevatedButton(
-              onPressed: listDocuments,
-              child: const Text('List Documents'),
-            ),
+
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () async {

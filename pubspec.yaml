@@ -55,11 +55,11 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/data/
     - assets/icons/
     - assets/animations/
     - assets/lottie/
     - assets/image/
+    - assets/fonts/
 
 flutter_native_splash:
   android: false
@@ -71,9 +71,12 @@ flutter_native_splash:
   image_dark_web: assets/image/TM_logo_design.jpeg
 
   fonts:
-    - family: vb
+    - family: dm
       fonts:
-        - asset: assets/fonts/vb.ttf
-    - family: vz
+        - asset: assets/fonts/dm.ttf
+    - family: vazir
       fonts:
         - asset: assets/fonts/vazir_fd_medium_wol.ttf
+    - family: mh
+      fonts:
+        - asset: assets/fonts/mh.ttf

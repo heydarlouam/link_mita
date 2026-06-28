@@ -1,22 +1,4 @@
-// import 'package:equatable/equatable.dart';
-//
-// abstract class ProfileEvent extends Equatable {
-//   const ProfileEvent();
-//
-//   @override
-//   List<Object> get props => [];
-// }
-//
-// class GetProfileEvent extends ProfileEvent {
-//   final String domain;
-//
-//   const GetProfileEvent(this.domain);
-//
-//   @override
-//   List<Object> get props => [domain];
-// }
 
-// profile_event.dart
 import 'package:equatable/equatable.dart';
 
 abstract class ProfileEvent extends Equatable {
