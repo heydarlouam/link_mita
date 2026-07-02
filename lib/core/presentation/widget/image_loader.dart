@@ -9,18 +9,8 @@ import 'package:lottie/lottie.dart';
 
 import 'package:dio/dio.dart';
 
-
-import 'dart:convert';
-import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
-import 'package:dio/dio.dart';
 import 'package:adaptive_theme/adaptive_theme.dart';
 
-import 'dart:convert';
-import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
-import 'package:dio/dio.dart';
-import 'package:adaptive_theme/adaptive_theme.dart';
 
 class ImageLoader extends StatefulWidget {
   final String url;

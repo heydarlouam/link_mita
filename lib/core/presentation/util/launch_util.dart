@@ -1,4 +1,7 @@
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:link_mita/core/presentation/home/bloc/visit_bloc.dart';
+import 'package:link_mita/core/presentation/home/bloc/visit_event.dart';
 import 'package:open_file/open_file.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/foundation.dart';
@@ -10,18 +13,40 @@ import 'package:path_provider/path_provider.dart';
 import 'package:universal_html/html.dart' as html;
 
 class LaunchUtil {
-  static Future<void> launchWeb(String? url,String id) async {
+  static Future<void> launchWeb(String? url, String id) async {
     if (url == null || url.isEmpty) return;
 
     try {
       final uri = Uri.parse(url);
       if (await canLaunchUrl(uri)) {
-        print('inam hast');
-        print(id);
+        print('🚀 Launching web with ID: $id');
         await launchUrl(uri, webOnlyWindowName: '_blank');
       }
     } catch (e) {
       debugPrint('Error launching web: $e');
+    }
+  }
+
+  // متد جدید با پشتیبانی از بازدید (بیصدا)
+  static Future<void> launchWebWithVisit(
+      BuildContext context,
+      String? url,
+      String linkId,
+      ) async {
+    if (url == null || url.isEmpty) return;
+
+    try {
+      final visitBloc = context.read<VisitBloc>();
+
+      // اضافه کردن رویداد افزایش بازدید (کاربر چیزی نمی‌بینه)
+      visitBloc.add(IncreaseVisitEvent(
+        linkId: linkId,
+        linkUrl: url,
+      ));
+    } catch (e) {
+      // اگر Bloc در دسترس نبود، فقط لینک را باز کن
+      await launchWeb(url, linkId);
+      debugPrint('VisitBloc not available: $e');
     }
   }
 

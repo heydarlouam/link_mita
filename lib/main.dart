@@ -11,8 +11,7 @@ import 'config/theme/theme.dart';
 import 'package:flutter/services.dart';
 
 
-
-
+// flutter build web --release --pwa-strategy offline-first
 // flutter build web --release
 // cd ~/Public/project_flutter/link_mita
 
@@ -22,10 +21,6 @@ import 'package:flutter/services.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-// یک تغییر کوچیک برای تغییر هش بیلد
-//   const String version = 'v2-2026-06-23'; // ← این خط رو اضافه کن
-
- // setPathUrlStrategy(); // ← این رو کامنت کن یا حذف کن
 
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(['dummy'], '');
