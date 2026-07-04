@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:link_mita/core/di/injection.dart';
 import 'package:responsive_framework/responsive_framework.dart';
-import 'package:link_mita/core/presentation/home/page/profile_page.dart';
+import 'package:link_mita/core/presentation/home/profile/profile_page.dart';
 
 import 'config/theme/theme.dart';
 
@@ -18,6 +18,11 @@ import 'package:flutter/services.dart';
 //ssh root@87.107.12.194 -p 9011 "rm -rf /var/www/tmlinks/*"
 // scp -P 9011 -r build/web/* root@87.107.12.194:/var/www/tmlinks/
 
+// # به فایل اجرایی تبدیل کنید
+// chmod +x deploy.sh
+//
+// # اجرا کنید
+//     ./deploy.sh
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();

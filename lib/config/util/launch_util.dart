@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:link_mita/core/presentation/home/bloc/visit_bloc.dart';
-import 'package:link_mita/core/presentation/home/bloc/visit_event.dart';
+import 'package:link_mita/core/presentation/home/profile/all_links/bloc/visit_bloc.dart';
+import 'package:link_mita/core/presentation/home/profile/all_links/bloc/visit_event.dart';
 import 'package:open_file/open_file.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/foundation.dart';

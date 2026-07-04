@@ -2,12 +2,13 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'profile_response_model.g.dart';
 
-// ✅ Enum برای page_type
 enum PageType {
   @JsonValue('menu')
   menu,
   @JsonValue('portfolio')
   portfolio,
+  @JsonValue('reserve')
+  reserve,
   @JsonValue('Empty')
   empty,
 }
@@ -76,6 +77,7 @@ class ProfileModel {
         switch(s) {
           case 'menu': return PageType.menu;
           case 'portfolio': return PageType.portfolio;
+          case 'reserve': return PageType.reserve;
           case 'Empty': return PageType.empty;
           default: return PageType.empty;
         }
@@ -87,6 +89,7 @@ class ProfileModel {
           switch(e) {
             case 'menu': return PageType.menu;
             case 'portfolio': return PageType.portfolio;
+            case 'reserve': return PageType.reserve;
             case 'Empty': return PageType.empty;
             default: return PageType.empty;
           }
@@ -180,7 +183,7 @@ class ProfileLinkModel {
   final String? name_fa;
   final String? link_url;
   final String? type;
-  final int? visit; // ✅ فیلد بازدید برای هر لینک
+  final int? visit;
   final String? $id;
   final String? $createdAt;
   final String? $updatedAt;

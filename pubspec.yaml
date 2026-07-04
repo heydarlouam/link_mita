@@ -11,7 +11,7 @@ dependencies:
   adaptive_theme: ^3.4.0
   auto_route: ^7.8.3
   collection: ^1.17.2
-  cupertino_icons: ^1.0.8
+#  cupertino_icons: ^1.0.8
   dartz: ^0.10.1
   dio: ^5.3.2
   dio_http_formatter: ^3.1.0
@@ -41,6 +41,7 @@ dependencies:
   scrollable_positioned_list: ^0.3.8
   appwrite: ^22.0.0
   flutter_native_splash: ^2.4.7
+  fluttericon: ^2.0.0
 
 dev_dependencies:
   flutter_launcher_icons: ^0.14.4
@@ -86,7 +87,7 @@ flutter_launcher_icons:
       image_path: "assets/image/link_tm_luncher.png"
       background_color: "#0f1115"
 flutter:
-  uses-material-design: true
+  uses-material-design: false
 
   assets:
     - assets/icons/

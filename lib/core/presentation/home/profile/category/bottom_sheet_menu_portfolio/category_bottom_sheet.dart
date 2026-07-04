@@ -2,12 +2,15 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fluttericon/entypo_icons.dart';
+import 'package:fluttericon/typicons_icons.dart';
 import 'package:intl/intl.dart';
+import 'package:link_mita/config/util/launch_util.dart';
 import 'package:link_mita/core/data/models/category_model.dart';
-import 'package:link_mita/core/presentation/home/bloc/category_bloc.dart';
-import 'package:link_mita/core/presentation/home/bloc/category_event.dart';
-import 'package:link_mita/core/presentation/home/bloc/category_state.dart';
-import 'package:link_mita/core/presentation/util/launch_util.dart';
+import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_bloc.dart';
+import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_event.dart';
+import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_state.dart';
+
 
 
 
@@ -337,7 +340,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
                 // ✅ دکمه حالت لیست
                 _buildToggleButton(
                   context: context,
-                  icon: Icons.view_list,
+                  icon: Typicons.th_list,
                   isSelected: _isListView,
                   onTap: () {
                     setState(() {
@@ -348,7 +351,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
                 // ✅ دکمه حالت گرید
                 _buildToggleButton(
                   context: context,
-                  icon: Icons.grid_view,
+                  icon: Typicons.th,
                   isSelected: !_isListView,
                   onTap: () {
                     setState(() {
@@ -416,7 +419,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.inbox_outlined,
+                Entypo.inbox,
                 size: 60,
                 color: colorScheme.onSurfaceVariant,
               ),
@@ -473,7 +476,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                Icons.inbox_outlined,
+                Entypo.inbox,
                 size: 60,
                 color: colorScheme.onSurfaceVariant,
               ),
@@ -650,7 +653,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(
-                              Icons.attach_money,
+                              Typicons.tag,
                               size: 14,
                               color: Colors.green,
                             ),
@@ -675,7 +678,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  Icons.arrow_forward_ios,
+                  Typicons.right_open,
                   size: 18,
                   color: colorScheme.primary,
                 ),
@@ -730,7 +733,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
         borderRadius: BorderRadius.circular(12),
       ),
       child: Icon(
-        Icons.image_not_supported,
+        Typicons.picture,
         color: colorScheme.onSurfaceVariant,
         size: 30,
       ),
@@ -851,7 +854,7 @@ class CategoryItemDetail extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(
-                          Icons.attach_money,
+                          Typicons.tag,
                           size: 16,
                           color: Colors.green,
                         ),
@@ -920,7 +923,7 @@ class CategoryItemDetail extends StatelessWidget {
                           item.$id ?? '',
                         );
                       },
-                      icon: const Icon(Icons.open_in_browser),
+                      icon: const Icon(Entypo.link),
                       label: const Text('باز کردن لینک'),
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 14),
@@ -1063,7 +1066,7 @@ class _ImageWithNaturalSizeState extends State<_ImageWithNaturalSize> {
           borderRadius: BorderRadius.circular(16),
         ),
         child: Icon(
-          Icons.broken_image,
+          Typicons.picture,
           color: colorScheme.onSurfaceVariant,
           size: 60,
         ),
@@ -1086,14 +1089,14 @@ class _ImageWithNaturalSizeState extends State<_ImageWithNaturalSize> {
           width: double.infinity,
           height: finalHeight,
           fit: BoxFit.contain,
-          errorBuilder: (_, __, ___) => Container(
+          errorBuilder: (_, _, ___) => Container(
             height: 250,
             decoration: BoxDecoration(
               color: colorScheme.surfaceVariant,
               borderRadius: BorderRadius.circular(16),
             ),
             child: Icon(
-              Icons.broken_image,
+              Typicons.picture,
               color: colorScheme.onSurfaceVariant,
               size: 60,
             ),

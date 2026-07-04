@@ -2,7 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 // import 'package:link_mita/core/presentation/home/page/home_page.dart';
 
-import '../../core/presentation/home/page/profile_page.dart';
+import '../../core/presentation/home/profile/profile_page.dart';
 
 
 // part 'router.gr.dart';

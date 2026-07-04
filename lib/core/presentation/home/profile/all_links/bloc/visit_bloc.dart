@@ -1,10 +1,11 @@
 // lib/core/presentation/home/bloc/visit_bloc.dart
 import 'package:bloc/bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:link_mita/config/util/launch_util.dart';
 import 'package:link_mita/core/data/repositories/visit_repository.dart';
-import 'package:link_mita/core/presentation/home/bloc/visit_event.dart';
-import 'package:link_mita/core/presentation/home/bloc/visit_state.dart';
-import 'package:link_mita/core/presentation/util/launch_util.dart';
+import 'package:link_mita/core/presentation/home/profile/all_links/bloc/visit_event.dart';
+import 'package:link_mita/core/presentation/home/profile/all_links/bloc/visit_state.dart';
+
 
 
 @injectable

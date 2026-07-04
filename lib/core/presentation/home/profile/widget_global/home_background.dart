@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:link_mita/core/presentation/extensions/responsive_extension.dart';
-import '../../../../core/presentation/constant/size_constant.dart';
+import 'package:link_mita/core/presentation/home/extensions/responsive_extension.dart';
+import '../../constant/size_constant.dart';
 
 
 class HomeBackground extends StatelessWidget {

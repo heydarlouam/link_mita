@@ -6,8 +6,8 @@ import 'package:injectable/injectable.dart';
 
 import 'package:link_mita/core/data/models/category_model.dart';
 import 'package:link_mita/core/data/repositories/category_repository.dart';
-import 'package:link_mita/core/presentation/home/bloc/category_event.dart';
-import 'package:link_mita/core/presentation/home/bloc/category_state.dart';
+import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_event.dart';
+import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_state.dart';
 
 @injectable
 class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
@@ -40,8 +40,15 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
         errorMessage: failure.message,
       )),
           (categories) {
-        final menuCategories = categories.where((c) => c.type == 'menu').toList();
-        final portfolioCategories = categories.where((c) => c.type == 'portfolio').toList();
+        // final menuCategories = categories.where((c) => c.type == 'menu').toList();
+        // final portfolioCategories = categories.where((c) => c.type == 'portfolio').toList();
+            final menuCategories = categories.where((c) =>
+            c.type == 'menu' || c.type == 'reserve'
+            ).toList();
+
+            final portfolioCategories = categories.where((c) =>
+            c.type == 'portfolio'
+            ).toList();
 
         emit(state.copyWith(
           status: CategoryStatus.loaded,

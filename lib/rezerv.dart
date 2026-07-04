@@ -1034,97 +1034,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
       ));
     }
   }
-  //
-  // Future<void> _onSubmitReservation(
-  //     SubmitReservation event,
-  //     Emitter<AppointmentState> emit,
-  //     ) async {
-  //   AppwriteLogger.section('SUBMIT RESERVATION');
-  //   AppwriteLogger.info('User: ${event.fullname}');
-  //   AppwriteLogger.info('Time: ${event.time}');
-  //
-  //   emit(state.copyWith(
-  //     isSubmitting: true,
-  //     errorMessage: null,
-  //     successMessage: null,
-  //   ));
-  //
-  //   try {
-  //     final result = await _appwrite.createAppointment(
-  //       profileId: event.profileId,
-  //       fullname: event.fullname,
-  //       phone: event.phone,
-  //       date: event.date,
-  //       time: event.time,
-  //     );
-  //
-  //     if (result.containsKey('error')) {
-  //       AppwriteLogger.warning('Reservation failed: ${result['error']}');
-  //       emit(state.copyWith(
-  //         isSubmitting: false,
-  //         errorMessage: result['error'] as String,
-  //       ));
-  //       return;
-  //     }
-  //
-  //     AppwriteLogger.success('✅ Appointment created successfully!');
-  //
-  //     final appointmentData = result['appointment'] as Map<String, dynamic>;
-  //     final appointmentTime = appointmentData['appointment_time'] as String;
-  //     final appointmentDate = appointmentData['appointment_date_only'] as String;
-  //     final appointmentId = appointmentData['\$id'] as String;
-  //
-  //     final updatedBookedSlots = List<String>.from(state.bookedSlots)..add(appointmentTime);
-  //     final updatedAvailableSlots = state.allSlots
-  //         .where((slot) => !updatedBookedSlots.contains(slot))
-  //         .toList();
-  //
-  //     final updatedMonthlyAppointments = Map<String, List<Document>>.from(state.monthlyAppointments);
-  //
-  //     final newDoc = Document.fromMap({
-  //       '\$id': appointmentId,
-  //       '\$collectionId': 'appointments',
-  //       '\$databaseId': AppwriteService.databaseId,
-  //       '\$createdAt': DateTime.now().toIso8601String(),
-  //       '\$updatedAt': DateTime.now().toIso8601String(),
-  //       '\$permissions': [],
-  //       '\$sequence': 0,
-  //       'appointment_time': appointmentTime,
-  //       'appointment_date_only': appointmentDate,
-  //       'user_fullname': event.fullname,
-  //       'user_phone': event.phone,
-  //       'status': ['registered'],
-  //       'profile_id': event.profileId,
-  //     });
-  //
-  //     if (updatedMonthlyAppointments.containsKey(appointmentDate)) {
-  //       updatedMonthlyAppointments[appointmentDate]!.add(newDoc);
-  //     } else {
-  //       updatedMonthlyAppointments[appointmentDate] = [newDoc];
-  //     }
-  //
-  //     final updatedDaysWithAppointments = Set<String>.from(state.daysWithAppointments)
-  //       ..add(appointmentDate);
-  //
-  //     emit(state.copyWith(
-  //       isSubmitting: false,
-  //       availableSlots: updatedAvailableSlots,
-  //       bookedSlots: updatedBookedSlots,
-  //       monthlyAppointments: updatedMonthlyAppointments,
-  //       daysWithAppointments: updatedDaysWithAppointments,
-  //       selectedTime: null,
-  //       showForm: false,
-  //       successMessage: '✅ رزرو شما با موفقیت ثبت شد',
-  //     ));
-  //
-  //   } catch (e) {
-  //     AppwriteLogger.error('Reservation error', e);
-  //     emit(state.copyWith(
-  //       isSubmitting: false,
-  //       errorMessage: 'خطا در ثبت رزرو: $e',
-  //     ));
-  //   }
-  // }
+
 
   void _onResetError(
       ResetError event,
@@ -1143,55 +1053,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
 
 }
 
-// =============== روش جایگزین: استفاده از Overlay ===============
-void _showCustomSnackbar(BuildContext context, String message, Color color) {
-  final overlay = Overlay.of(context);
-  if (overlay == null) return;
 
-  final entry = OverlayEntry(
-    builder: (context) => Positioned(
-      bottom: MediaQuery.of(context).size.height * 0.35,
-      left: 20,
-      right: 20,
-      child: Material(
-        color: Colors.transparent,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.2),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Icon(
-                color == Colors.red ? Icons.error_outline : Icons.check_circle,
-                color: Colors.white,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  message,
-                  style: const TextStyle(color: Colors.white, fontSize: 14),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
-
-  overlay.insert(entry);
-  Future.delayed(const Duration(seconds: 3), entry.remove);
-}
-// ============================================================
 // 7. Appointment Bottom Sheet با Tab
 // ============================================================
 class AppointmentBottomSheet extends StatefulWidget {
