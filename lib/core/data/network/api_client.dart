@@ -27,10 +27,8 @@ class ApiClient {
       ..options = BaseOptions(
         baseUrl: baseUrl,
         headers: {
-
           'Content-Type': 'application/json',
           'X-Appwrite-Project': '6a33c3ab002a69762b8d',
-          'X-Appwrite-Key': 'standard_53bd34ab07a4b84de782759cf6a226866b0bbc4a8ae5f82f001a485c034a75e29ffdcab39c98b2f72e5f09cded878d8967fee2e4be1737748fe0ae577dcda11724fdcdf15f8318b3af3479cd9f1a4fe90513af4f83c10e529564fc755e97e4c038bc97c20e4527cf833e55d7c0136cc00cf9109f1fa27d46b6257a7f6a4a0a06',
         },
       )
       ..interceptors.addAll([

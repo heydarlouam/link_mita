@@ -22,6 +22,8 @@ ProfileModel _$ProfileModelFromJson(Map<String, dynamic> json) => ProfileModel(
       change_logo_color: json['change_logo_color'] as bool?,
       save_contact: json['save_contact'] as bool?,
       view_phone_number: json['view_phone_number'] as bool?,
+      fonts:
+          (json['fonts'] as List<dynamic>?)?.map((e) => e as String).toList(),
       bank_cards: (json['bank_cards'] as List<dynamic>?)
           ?.map((e) => BankCardModel.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -53,6 +55,7 @@ Map<String, dynamic> _$ProfileModelToJson(ProfileModel instance) =>
       'change_logo_color': instance.change_logo_color,
       'save_contact': instance.save_contact,
       'view_phone_number': instance.view_phone_number,
+      'fonts': instance.fonts,
       'bank_cards': instance.bank_cards,
       'custom': instance.custom,
       'address': instance.address,

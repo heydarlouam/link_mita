@@ -18,7 +18,7 @@ class DomainRemoteDataSourceImpl implements DomainRemoteDataSource {
   @override
   Future<DomainResponseModel> sendDomainRequest(String domain) {
 
-    print('az domain mizaneh');
+   // print('az domain mizaneh');
     print(domain);
     return apiClient.postTM(
       ApiConstant.executions,
@@ -30,7 +30,7 @@ class DomainRemoteDataSourceImpl implements DomainRemoteDataSource {
   @override
   Future<DomainResponseModel> sendPathRequest(String path) {
 
-    print('az path mizaneh');
+  //  print('az path mizaneh');
     print(path);
     return apiClient.postTM(
 

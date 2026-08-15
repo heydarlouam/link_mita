@@ -1,6 +1,9 @@
 // lib/core/data/services/appwrite_service.dart
 import 'package:appwrite/appwrite.dart';
 import 'package:injectable/injectable.dart';
+import 'package:link_mita/core/data/models/appointment_domain.dart';
+import 'package:link_mita/core/data/models/appointment_models.dart';
+import 'package:link_mita/core/data/models/working_hour_model.dart';
 import 'package:shamsi_date/shamsi_date.dart';
 
 @lazySingleton
@@ -16,11 +19,224 @@ class AppwriteService {
   static const String collectionAppointmentsId = 'appointments';
   static const String categoriesCollection = 'profile_categories';
   static const String itemsCollection = 'category_items';
+  static const String collectionWorkingHoursId = 'working_hours';
 
   AppwriteService() {
     _client = Client().setEndpoint(endpoint).setProject(projectId);
     _databases = Databases(_client);
   }
+
+  Future<List<WorkingHour>> getWorkingHours(String profileId) async {
+    try {
+
+      final response = await _databases.listDocuments(
+        databaseId: databaseId,
+        collectionId: collectionWorkingHoursId,
+        queries: [
+          Query.equal('profile_id', profileId),
+          Query.equal('is_active', 1),
+        ],
+      );
+
+
+      if (response.documents.isEmpty) {
+
+        return [];
+      }
+
+      final models = response.documents
+          .map((doc) {
+
+        return WorkingHourModel.fromJson(doc.data);
+      })
+          .toList();
+
+      final result = models.map((model) => WorkingHour.fromModel(model)).toList();
+
+      return result;
+    } catch (e) {
+
+      throw Exception('خطا در دریافت ساعات کاری: $e');
+    }
+  }
+
+
+  Future<List<Appointment>> getAppointmentsByDate(
+      String profileId,
+      String date,
+      ) async {
+    try {
+      List<AppointmentModel> allModels = [];
+      String? cursor;
+      bool hasMore = true;
+      const int limit = 100;
+
+      while (hasMore) {
+        final queries = [
+          Query.equal('profile_id', profileId),
+          Query.equal('appointment_date_only', date),
+          Query.limit(limit),
+        ];
+
+        if (cursor != null) {
+          queries.add(Query.cursorAfter(cursor));
+        }
+
+        final result = await _databases.listDocuments(
+          databaseId: databaseId,
+          collectionId: collectionAppointmentsId,
+          queries: queries,
+        );
+
+        final filteredDocs = result.documents.where((doc) {
+          final status = doc.data['status'];
+          if (status is List) {
+            return status.contains('registered') ||
+                status.contains('confirmed');
+          }
+          if (status is String) {
+            return status == 'registered' || status == 'confirmed';
+          }
+          return false;
+        }).toList();
+
+        final models = filteredDocs
+            .map((doc) => AppointmentModel.fromJson(doc.data))
+            .toList();
+
+        allModels.addAll(models);
+
+        if (result.documents.length < limit) {
+          hasMore = false;
+        } else {
+          cursor = result.documents.last.$id;
+        }
+      }
+
+      return allModels
+          .map((model) => Appointment.fromModel(model))
+          .where((app) => app.isRegistered)
+          .toList();
+    } catch (e) {
+      return [];
+    }
+  }
+
+  Future<Appointment> createAppointment({
+    required String profileId,
+    required String userFullname,
+    required String userPhone,
+    required String appointmentDate,
+    required String appointmentTimeStart,
+    required String appointmentTimeEnd,
+    required int serviceDuration,
+  }) async {
+    final data = {
+      'profile_id': profileId,
+      'user_fullname': userFullname,
+      'user_phone': userPhone,
+      'appointment_date_only': appointmentDate,
+      'appointment_time_start': appointmentTimeStart,
+      'appointment_time_end': appointmentTimeEnd,
+      'status': ['registered'],
+      'service_duration': serviceDuration,
+    };
+
+    final response = await _databases.createDocument(
+      databaseId: databaseId,
+      collectionId: collectionAppointmentsId,
+      documentId: ID.unique(),
+      data: data,
+    );
+
+    final model = AppointmentModel.fromJson(response.data);
+    return Appointment.fromModel(model);
+  }
+
+  // ============================================================
+  // SEARCH APPOINTMENTS
+  // ============================================================
+
+  Future<List<Appointment>> searchAppointments({
+    required String profileId,
+    required String phone,
+  }) async {
+    try {
+      List<AppointmentModel> allModels = [];
+      String? cursor;
+      bool hasMore = true;
+      const int limit = 100;
+
+      while (hasMore) {
+        final queries = [
+          Query.equal('profile_id', profileId),
+          Query.equal('user_phone', phone),
+          Query.orderDesc('appointment_date_only'),
+          Query.orderDesc('appointment_time_start'),
+          Query.limit(limit),
+        ];
+
+        if (cursor != null) {
+          queries.add(Query.cursorAfter(cursor));
+        }
+
+        final result = await _databases.listDocuments(
+          databaseId: databaseId,
+          collectionId: collectionAppointmentsId,
+          queries: queries,
+        );
+
+        final filteredDocs = result.documents.where((doc) {
+          final status = doc.data['status'];
+          if (status is List) {
+            return status.contains('registered') ||
+                status.contains('confirmed');
+          }
+          if (status is String) {
+            return status == 'registered' || status == 'confirmed';
+          }
+          return false;
+        }).toList();
+
+        final models = filteredDocs
+            .map((doc) => AppointmentModel.fromJson(doc.data))
+            .toList();
+
+        allModels.addAll(models);
+
+        if (result.documents.length < limit) {
+          hasMore = false;
+        } else {
+          cursor = result.documents.last.$id;
+        }
+      }
+
+      return allModels
+          .map((model) => Appointment.fromModel(model))
+          .where((app) => app.isRegistered)
+          .toList();
+    } catch (e) {
+      throw Exception('خطا در جستجوی رزروها: $e');
+    }
+  }
+
+  // ============================================================
+  // PROFILE
+  // ============================================================
+
+  Future<Map<String, dynamic>> getProfile(String profileId) async {
+    try {
+      final result = await _databases.getDocument(
+        databaseId: databaseId,
+        collectionId: collectionProfilesId,
+        documentId: profileId,
+      );
+      return result.data;
+    } catch (e) {
+      throw Exception('خطا در دریافت پروفایل: $e');
+    }
+  }
+
 
   Future<void> increaseVisit(String documentId) async {
     try {
@@ -32,9 +248,9 @@ class AppwriteService {
         value: 1,
       );
     } on AppwriteException catch (e) {
-      print('❌ Appwrite ERROR: ${e.message}');
+
     } catch (e) {
-      print('❌ Unknown ERROR: $e');
+
     }
   }
 
@@ -51,7 +267,7 @@ class AppwriteService {
       );
       return response.documents.map((e) => e.data).toList();
     } catch (e) {
-      print('❌ Error fetching categories: $e');
+
       return [];
     }
   }
@@ -74,14 +290,14 @@ class AppwriteService {
       );
       return response.documents.map((e) => e.data).toList();
     } catch (e) {
-      print('❌ Error fetching category items: $e');
+
       return [];
     }
   }
 
 
   // ✅ متد getProfile برگرداندن Document.data به جای خود Document
-  Future<Map<String, dynamic>> getProfile(String profileId) async {
+  Future<Map<String, dynamic>> getProfiles(String profileId) async {
     try {
       final result = await _databases.getDocument(
         databaseId: databaseId,
@@ -229,200 +445,5 @@ class AppwriteService {
     }
   }
 
-  Future<Map<String, dynamic>> getAvailableSlots(
-    String profileId,
-    String date,
-  ) async {
-    try {
-      // ✅ استفاده از getProfile که حالا Map برمی‌گرداند
-      final profile = await getProfile(profileId);
 
-      if (!(profile['is_active_reserve'] ?? false)) {
-        return {'error': 'سیستم رزرو غیرفعال است'};
-      }
-
-      final dateTime = DateTime.parse(date);
-      final dayName = _getDayName(dateTime);
-      final workDays = List<String>.from(profile['work_days'] ?? []);
-
-      if (!workDays.contains(dayName)) {
-        return {'error': 'این روز تعطیل است'};
-      }
-
-      final appointments = await getAppointmentsForDate(profileId, date);
-
-      final startTime = profile['work_start_time'] ?? '09:00';
-      final endTime = profile['work_end_time'] ?? '18:00';
-
-      dynamic slotDurationDynamic = profile['slot_duration'] ?? 1;
-      int slotDuration;
-      if (slotDurationDynamic is String) {
-        slotDuration = int.tryParse(slotDurationDynamic) ?? 1;
-      } else if (slotDurationDynamic is int) {
-        slotDuration = slotDurationDynamic;
-      } else {
-        slotDuration = 1;
-      }
-
-      final allSlots = _generateTimeSlots(startTime, endTime, slotDuration);
-      final bookedSlots = appointments
-          .map((doc) => doc['appointment_time'] as String)
-          .toList();
-      final availableSlots = allSlots
-          .where((slot) => !bookedSlots.contains(slot))
-          .toList();
-
-      return {
-        'availableSlots': availableSlots,
-        'allSlots': allSlots,
-        'bookedSlots': bookedSlots,
-        'workStart': startTime,
-        'workEnd': endTime,
-        'slotDuration': slotDuration,
-        'profile': profile,
-      };
-    } catch (e) {
-      return {'error': 'خطا: $e'};
-    }
-  }
-
-  Future<Map<String, dynamic>> createAppointment({
-    required String profileId,
-    required String fullname,
-    required String phone,
-    required String date,
-    required String time,
-  }) async {
-    try {
-      final availability = await getAvailableSlots(profileId, date);
-      if (availability.containsKey('error')) {
-        return {'error': availability['error']};
-      }
-
-      final availableSlots = List<String>.from(
-        availability['availableSlots'] ?? [],
-      );
-      if (!availableSlots.contains(time)) {
-        return {'error': 'این زمان قبلاً رزرو شده است'};
-      }
-
-      final dateTime = DateTime.parse('$date $time:00.000Z');
-      final appointment = await _databases.createDocument(
-        databaseId: databaseId,
-        collectionId: collectionAppointmentsId,
-        documentId: ID.unique(),
-        data: {
-          'profile_id': profileId,
-          'user_fullname': fullname,
-          'user_phone': phone,
-          'appointment_date': dateTime.toIso8601String(),
-          'appointment_date_only': date,
-          'appointment_time': time,
-          'status': ['registered'],
-        },
-      );
-
-      return {'success': true, 'appointment': appointment.data};
-    } catch (e) {
-      return {'error': 'خطا در ثبت رزرو: $e'};
-    }
-  }
-
-  // متدهای کمکی
-  String _getDayName(DateTime date) {
-    const days = [
-      'saturday',
-      'sunday',
-      'monday',
-      'tuesday',
-      'wednesday',
-      'thursday',
-      'friday',
-    ];
-    return days[date.weekday % 7];
-  }
-
-  List<String> _generateTimeSlots(
-    String startTime,
-    String endTime,
-    int slotDuration,
-  ) {
-    final slots = <String>[];
-    final startMinutes = _parseTimeToMinutes(startTime);
-    final endMinutes = _parseTimeToMinutes(endTime);
-
-    int current = startMinutes;
-    while (current < endMinutes) {
-      final hours = current ~/ 60;
-      final minutes = current % 60;
-      final timeString =
-          '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}';
-      slots.add(timeString);
-      current += slotDuration * 60;
-    }
-    return slots;
-  }
-
-  int _parseTimeToMinutes(String time) {
-    final parts = time.split(':');
-    return int.parse(parts[0]) * 60 + int.parse(parts[1]);
-  }
-
-  // ✅ متد جستجوی رزروها بر اساس شماره تلفن
-
-  Future<List<Map<String, dynamic>>> searchAppointments({
-    required String profileId,
-    required String phone,
-  }) async {
-    try {
-      List<Map<String, dynamic>> allDocuments = [];
-      String? cursor;
-      bool hasMore = true;
-      const int limit = 100;
-
-      while (hasMore) {
-        final queries = [
-          Query.equal('profile_id', profileId),
-          Query.equal('user_phone', phone),
-          Query.orderDesc('appointment_date_only'),
-          Query.orderDesc('appointment_time'),
-          Query.limit(limit),
-        ];
-
-        if (cursor != null) {
-          queries.add(Query.cursorAfter(cursor));
-        }
-
-        final result = await _databases.listDocuments(
-          databaseId: databaseId,
-          collectionId: collectionAppointmentsId,
-          queries: queries,
-        );
-
-        final filteredDocs = result.documents.where((doc) {
-          final status = doc.data['status'];
-          if (status is List) {
-            return status.contains('registered') ||
-                status.contains('confirmed');
-          }
-          if (status is String) {
-            return status == 'registered' || status == 'confirmed';
-          }
-          return false;
-        }).toList();
-
-        allDocuments.addAll(filteredDocs.map((e) => e.data).toList());
-
-        if (result.documents.length < limit) {
-          hasMore = false;
-        } else {
-          cursor = result.documents.last.$id;
-        }
-      }
-
-      return allDocuments;
-    } catch (e) {
-      throw Exception('خطا در جستجوی رزروها: $e');
-    }
-  }
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fluttericon/typicons_icons.dart';
+import 'package:link_mita/config/util/font_utils.dart';
 import 'package:link_mita/core/data/models/profile_response_model.dart';
 import 'package:link_mita/core/di/injection.dart';
 import 'package:link_mita/core/presentation/home/constant/gap_constant.dart';
@@ -28,7 +30,6 @@ import 'package:link_mita/core/presentation/home/constant/size_constant.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:flutter/foundation.dart';
 import 'category/bottom_sheet_appointment/bloc/appointment_bloc.dart';
-
 
 class ProfilePage extends StatefulWidget {
   final String domain;
@@ -77,29 +78,74 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     return BlocProvider.value(value: _profileBloc, child: _buildContent());
   }
-
   Widget _buildContent() {
     return MultiBlocProvider(
       providers: [
         BlocProvider.value(value: _profileBloc),
         BlocProvider(create: (context) => getIt<VisitBloc>()),
         BlocProvider(create: (context) => getIt<CategoryBloc>()),
-        // ✅ اینجا CategoryBloc را ایجاد می‌کنیم
         BlocProvider(create: (context) => getIt<AppointmentBloc>()),
-        // ✅ اضافه کنید
       ],
-      child: ValueListenableBuilder(
-        valueListenable: AdaptiveTheme.of(context).modeChangeNotifier,
-        builder: (context, _, __) {
-          return Scaffold(
-            appBar: _appBar(context),
-            body: _body(context),
-            endDrawer: _drawer(context),
-          );
+      child: BlocListener<ProfileBloc, ProfileState>(
+        listener: (context, state) {
+          if (state is GetProfileLoaded) {
+            final raw = state.data.data['profile'];
+            if (raw is Map<String, dynamic>) {
+              final profile = ProfileModel.fromJson(raw);
+              FontUtils.apply(context, profile.fonts);
+            }
+          }
         },
+        child: ValueListenableBuilder(
+          valueListenable: AdaptiveTheme.of(context).modeChangeNotifier,
+          builder: (context, _, __) {
+            return Scaffold(
+              key: _scaffoldKey,
+              appBar: _appBar(context),
+              body: _body(context),
+              endDrawer: _drawer(context),
+            );
+          },
+        ),
       ),
     );
   }
+  // Widget _buildContent() {
+  //   return MultiBlocProvider(
+  //     providers: [
+  //       BlocProvider.value(value: _profileBloc),
+  //       BlocProvider(create: (context) => getIt<VisitBloc>()),
+  //       BlocProvider(create: (context) => getIt<CategoryBloc>()),
+  //       BlocProvider(create: (context) => getIt<AppointmentBloc>()),
+  //
+  //     ],
+  //     child: ValueListenableBuilder(
+  //       valueListenable: AdaptiveTheme.of(context).modeChangeNotifier,
+  //       builder: (context, _, __) {
+  //         return Scaffold(
+  //           key: _scaffoldKey,
+  //           appBar: _appBar(context),
+  //           body: _body(context),
+  //           endDrawer: _drawer(context),
+  //         );
+  //       },
+  //     ),
+  //   );
+  // }
+
+  // AppBar _appBar(BuildContext context) {
+  //   return AppBar(
+  //     centerTitle: false,
+  //     automaticallyImplyLeading: false,
+  //     titleSpacing: 32,
+  //     titleTextStyle: Theme.of(context).textTheme.titleSmall,
+  //     scrolledUnderElevation: 4,
+  //     shadowColor: Colors.grey.shade50.withOpacity(0.2),
+  //     title: _appBarContent(context),
+  //
+  //   );
+  // }
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   AppBar _appBar(BuildContext context) {
     return AppBar(
@@ -110,6 +156,17 @@ class _ProfilePageState extends State<ProfilePage> {
       scrolledUnderElevation: 4,
       shadowColor: Colors.grey.shade50.withOpacity(0.2),
       title: _appBarContent(context),
+      actions: [
+        if (!context.isDisplayLargeThanTablet)
+          IconButton(
+            icon: Icon(Typicons.menu, size: 28),
+            onPressed: () {
+              _scaffoldKey.currentState?.openEndDrawer();
+            },
+            tooltip: 'منو',
+            color: Theme.of(context).iconTheme.color, // ✅ رنگ از Theme
+          ),
+      ],
     );
   }
 

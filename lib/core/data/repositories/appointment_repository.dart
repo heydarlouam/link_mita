@@ -1,43 +1,32 @@
-// lib/core/data/repositories/appointment_repository.dart
+
+
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
-import 'package:link_mita/core/data/datasource/appointment_remote_datasource.dart';
-import 'package:link_mita/core/data/error/failures.dart';
-import 'package:link_mita/core/data/models/appointment_model.dart';
-import 'package:link_mita/core/data/util/repository_util.dart';
+import '../datasource/appointment_remote_datasource.dart';
+import '../error/failures.dart';
+import '../models/appointment_domain.dart';
+import '../util/repository_util.dart';
 
 abstract class AppointmentRepository {
+  Future<Either<Failure, List<WorkingHour>>> getWorkingHours(String profileId);
+  Future<Either<Failure, List<Appointment>>> getAppointmentsByDate(
+      String profileId,
+      String date,
+      );
+  Future<Either<Failure, Appointment>> createAppointment({
+    required String profileId,
+    required String userFullname,
+    required String userPhone,
+    required String appointmentDate,
+    required String appointmentTimeStart,
+    required String appointmentTimeEnd,
+    required int serviceDuration,
+  });
+  Future<Either<Failure, List<Appointment>>> searchAppointments({
+    required String profileId,
+    required String phone,
+  });
   Future<Either<Failure, Map<String, dynamic>>> getProfile(String profileId);
-
-  Future<Either<Failure, Map<String, dynamic>>> getMonthlyAppointments(
-      String profileId,
-      int year,
-      int month,
-      );
-
-  Future<Either<Failure, List<AppointmentModel>>> getAppointmentsForDate(
-      String profileId,
-      String date,
-      );
-
-  Future<Either<Failure, AvailableSlotsResponse>> getAvailableSlots(
-      String profileId,
-      String date,
-      );
-
-  Future<Either<Failure, CreateAppointmentResponse>> createAppointment({
-    required String profileId,
-    required String fullname,
-    required String phone,
-    required String date,
-    required String time,
-  });
-
-  // ✅ اضافه کردن متد جستجو
-  Future<Either<Failure, List<AppointmentModel>>> searchAppointments({
-    required String profileId,
-    required String phone,
-  });
 }
 
 @LazySingleton(as: AppointmentRepository)
@@ -47,76 +36,49 @@ class AppointmentRepositoryImpl implements AppointmentRepository {
   const AppointmentRepositoryImpl(this._remoteDataSource);
 
   @override
-  Future<Either<Failure, Map<String, dynamic>>> getProfile(
+  Future<Either<Failure, List<WorkingHour>>> getWorkingHours(
       String profileId,
       ) async {
     return RepositoryUtil.catchOrThrow(
-      body: () => _remoteDataSource.getProfile(profileId),
+      body: () => _remoteDataSource.getWorkingHours(profileId),
     );
   }
 
   @override
-  Future<Either<Failure, Map<String, dynamic>>> getMonthlyAppointments(
-      String profileId,
-      int year,
-      int month,
-      ) async {
-    return RepositoryUtil.catchOrThrow(
-      body: () => _remoteDataSource.getMonthlyAppointments(
-        profileId,
-        year,
-        month,
-      ),
-    );
-  }
-
-  @override
-  Future<Either<Failure, List<AppointmentModel>>> getAppointmentsForDate(
+  Future<Either<Failure, List<Appointment>>> getAppointmentsByDate(
       String profileId,
       String date,
       ) async {
     return RepositoryUtil.catchOrThrow(
-      body: () => _remoteDataSource.getAppointmentsForDate(
-        profileId,
-        date,
-      ),
+      body: () => _remoteDataSource.getAppointmentsByDate(profileId, date),
     );
   }
 
   @override
-  Future<Either<Failure, AvailableSlotsResponse>> getAvailableSlots(
-      String profileId,
-      String date,
-      ) async {
-    return RepositoryUtil.catchOrThrow(
-      body: () => _remoteDataSource.getAvailableSlots(
-        profileId,
-        date,
-      ),
-    );
-  }
-
-  @override
-  Future<Either<Failure, CreateAppointmentResponse>> createAppointment({
+  Future<Either<Failure, Appointment>> createAppointment({
     required String profileId,
-    required String fullname,
-    required String phone,
-    required String date,
-    required String time,
+    required String userFullname,
+    required String userPhone,
+    required String appointmentDate,
+    required String appointmentTimeStart,
+    required String appointmentTimeEnd,
+    required int serviceDuration,
   }) async {
     return RepositoryUtil.catchOrThrow(
       body: () => _remoteDataSource.createAppointment(
         profileId: profileId,
-        fullname: fullname,
-        phone: phone,
-        date: date,
-        time: time,
+        userFullname: userFullname,
+        userPhone: userPhone,
+        appointmentDate: appointmentDate,
+        appointmentTimeStart: appointmentTimeStart,
+        appointmentTimeEnd: appointmentTimeEnd,
+        serviceDuration: serviceDuration,
       ),
     );
   }
 
   @override
-  Future<Either<Failure, List<AppointmentModel>>> searchAppointments({
+  Future<Either<Failure, List<Appointment>>> searchAppointments({
     required String profileId,
     required String phone,
   }) async {
@@ -125,6 +87,15 @@ class AppointmentRepositoryImpl implements AppointmentRepository {
         profileId: profileId,
         phone: phone,
       ),
+    );
+  }
+
+  @override
+  Future<Either<Failure, Map<String, dynamic>>> getProfile(
+      String profileId,
+      ) async {
+    return RepositoryUtil.catchOrThrow(
+      body: () => _remoteDataSource.getProfile(profileId),
     );
   }
 }

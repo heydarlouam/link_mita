@@ -18,17 +18,20 @@ class ContactActions extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
         _ContactButton(
+
           imagePath: 'assets/icons/call_icon.png', // استفاده از مسیر تصویر
-          label: 'تماس',
-          onTap: () => LaunchUtil.launchPhone(phoneNumber),
-          color: Colors.green,
-        ),
-        GapConstant.w16,
-        _ContactButton(
-          imagePath: 'assets/icons/calling_icon.png', // استفاده از مسیر تصویر
+
           label: 'پیامک',
           onTap: () => LaunchUtil.launchSms(phoneNumber),
           color: Colors.blue,
+        ),
+
+        GapConstant.w16,
+        _ContactButton(
+          imagePath: 'assets/icons/calling_icon.png', // استفاده از مسیر تصویر
+          label: 'تماس',
+          onTap: () => LaunchUtil.launchPhone(phoneNumber),
+          color: Colors.green,
         ),
       ],
     );

@@ -11,7 +11,21 @@ import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_m
 import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_event.dart';
 import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_state.dart';
 
+enum ItemsViewMode { mixed, list, grid }
 
+
+class _MixedRow {
+  final bool isText;
+  final List<CategoryItemModel> items;
+
+  _MixedRow.text(CategoryItemModel item)
+      : isText = true,
+        items = [item];
+
+  _MixedRow.images(List<CategoryItemModel> imgs)
+      : isText = false,
+        items = imgs;
+}
 
 
 class CategoryBottomSheet extends StatefulWidget {
@@ -58,14 +72,14 @@ class CategoryBottomSheet extends StatefulWidget {
 class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
   final ScrollController _scrollController = ScrollController();
   bool _isLoadingMore = false;
+// داخل State:
+  ItemsViewMode _viewMode = ItemsViewMode.mixed; // دیفالت ترکیبی
 
-  // ✅ حالت نمایش: true = لیست، false = گرید
-  bool _isListView = true;
 
   // ✅ متد کمکی برای بررسی null یا خالی بودن
-  bool _isValid(String? value) {
-    return value != null && value.isNotEmpty && value != 'NULL';
-  }
+  // bool _isValid(String? value) {
+  //   return value != null && value.isNotEmpty && value != 'NULL';
+  // }
 
   @override
   void initState() {
@@ -73,11 +87,26 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
     _scrollController.addListener(_onScroll);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        context.read<CategoryBloc>().add(LoadCategoriesEvent(widget.profileId));
-      }
+      if (!mounted) return;
+      context.read<CategoryBloc>().add(
+        OpenCategorySheetEvent(
+          profileId: widget.profileId,
+          type: widget.type,
+        ),
+      );
     });
   }
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   _scrollController.addListener(_onScroll);
+  //
+  //   WidgetsBinding.instance.addPostFrameCallback((_) {
+  //     if (mounted) {
+  //       context.read<CategoryBloc>().add(LoadCategoriesEvent(widget.profileId));
+  //     }
+  //   });
+  // }
 
   @override
   void dispose() {
@@ -163,16 +192,17 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
           );
         }
 
-        if (state.selectedCategoryId == null && categories.isNotEmpty) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) {
-              context.read<CategoryBloc>().add(SelectCategoryEvent(
-                categoryId: categories.first.$id!,
-                type: widget.type,
-              ));
-            }
-          });
-        }
+
+        // if (state.selectedCategoryId == null && categories.isNotEmpty) {
+        //   WidgetsBinding.instance.addPostFrameCallback((_) {
+        //     if (mounted) {
+        //       context.read<CategoryBloc>().add(SelectCategoryEvent(
+        //         categoryId: categories.first.$id!,
+        //         type: widget.type,
+        //       ));
+        //     }
+        //   });
+        // }
 
         String? selectedId = state.selectedCategoryId;
         if (selectedId != null &&
@@ -322,6 +352,50 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
   }
 
   // ✅ دکمه تغییر حالت نمایش
+  // Widget _buildViewToggle(BuildContext context) {
+  //   final colorScheme = Theme.of(context).colorScheme;
+  //
+  //   return Padding(
+  //     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+  //     child: Row(
+  //       mainAxisAlignment: MainAxisAlignment.end,
+  //       children: [
+  //         Container(
+  //           decoration: BoxDecoration(
+  //             color: colorScheme.surfaceVariant.withOpacity(0.5),
+  //             borderRadius: BorderRadius.circular(8),
+  //           ),
+  //           child: Row(
+  //             children: [
+  //               // ✅ دکمه حالت لیست
+  //               _buildToggleButton(
+  //                 context: context,
+  //                 icon: Typicons.th_list,
+  //                 isSelected: _isListView,
+  //                 onTap: () {
+  //                   setState(() {
+  //                     _isListView = true;
+  //                   });
+  //                 },
+  //               ),
+  //               // ✅ دکمه حالت گرید
+  //               _buildToggleButton(
+  //                 context: context,
+  //                 icon: Typicons.th,
+  //                 isSelected: !_isListView,
+  //                 onTap: () {
+  //                   setState(() {
+  //                     _isListView = false;
+  //                   });
+  //                 },
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
   Widget _buildViewToggle(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -337,27 +411,23 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
             ),
             child: Row(
               children: [
-                // ✅ دکمه حالت لیست
+                _buildToggleButton(
+                  context: context,
+                  icon: Typicons.th_large, // ترکیبی
+                  isSelected: _viewMode == ItemsViewMode.mixed,
+                  onTap: () => setState(() => _viewMode = ItemsViewMode.mixed),
+                ),
                 _buildToggleButton(
                   context: context,
                   icon: Typicons.th_list,
-                  isSelected: _isListView,
-                  onTap: () {
-                    setState(() {
-                      _isListView = true;
-                    });
-                  },
+                  isSelected: _viewMode == ItemsViewMode.list,
+                  onTap: () => setState(() => _viewMode = ItemsViewMode.list),
                 ),
-                // ✅ دکمه حالت گرید
                 _buildToggleButton(
                   context: context,
                   icon: Typicons.th,
-                  isSelected: !_isListView,
-                  onTap: () {
-                    setState(() {
-                      _isListView = false;
-                    });
-                  },
+                  isSelected: _viewMode == ItemsViewMode.grid,
+                  onTap: () => setState(() => _viewMode = ItemsViewMode.grid),
                 ),
               ],
             ),
@@ -366,7 +436,27 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
       ),
     );
   }
+  bool _isValid(String? value) {
+    if (value == null) return false;
+    final v = value.trim();
+    if (v.isEmpty) return false;
+    final u = v.toUpperCase();
+    if (u == 'NULL' || u == 'UNDEFINED') return false;
+    return true;
+  }
 
+  bool _hasPrice(CategoryItemModel item) {
+    if (!_isValid(item.price)) return false;
+    final digits = item.price!.replaceAll(RegExp(r'[^0-9]'), '');
+    return digits.isNotEmpty && digits != '0';
+  }
+
+  bool _isImageOnly(CategoryItemModel item) {
+    final hasImage = _isValid(item.image_url);
+    final hasText =
+        _isValid(item.title) || _isValid(item.description) || _hasPrice(item);
+    return hasImage && !hasText;
+  }
   Widget _buildToggleButton({
     required BuildContext context,
     required IconData icon,
@@ -418,11 +508,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Entypo.inbox,
-                size: 60,
-                color: colorScheme.onSurfaceVariant,
-              ),
+              Icon(Entypo.inbox, size: 60, color: colorScheme.onSurfaceVariant),
               const SizedBox(height: 12),
               Text(
                 'هیچ آیتمی در این دسته‌بندی وجود ندارد',
@@ -437,65 +523,171 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
       );
     }
 
-    // ✅ برای حالت لیست: همه آیتم‌ها
-    if (_isListView) {
-      int childCount = state.categoryItems.length;
-      if (state.hasMore) childCount += 1;
+    switch (_viewMode) {
+      case ItemsViewMode.mixed:
+        return _buildMixedList(context, state);
+      case ItemsViewMode.list:
+        return _buildPureList(context, state);
+      case ItemsViewMode.grid:
+        return _buildPureGrid(context, state);
+    }
+  }
+  /// ترتیب API حفظ می‌شود.
+  /// متن → ردیف لیست
+  /// عکس‌های متوالی → جفت‌جفت (باقیمانده ۱ تا = تمام‌عرض)
+  List<_MixedRow> _buildMixedRows(List<CategoryItemModel> items) {
+    final rows = <_MixedRow>[];
+    final pendingImages = <CategoryItemModel>[];
 
-      return Expanded(
-        child: ListView.builder(
-          controller: _scrollController,
-          physics: const BouncingScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          itemCount: childCount,
-          itemBuilder: (context, index) {
-            if (index >= state.categoryItems.length) {
-              return const Padding(
-                padding: EdgeInsets.symmetric(vertical: 16),
-                child: Center(
-                  child: CircularProgressIndicator.adaptive(),
-                ),
-              );
-            }
-            final item = state.categoryItems[index];
-            return _buildItemCard(context, item);
-          },
-        ),
-      );
+    void flushImages() {
+      for (var i = 0; i < pendingImages.length; i += 2) {
+        final end =
+        (i + 2 <= pendingImages.length) ? i + 2 : pendingImages.length;
+        rows.add(_MixedRow.images(pendingImages.sublist(i, end)));
+      }
+      pendingImages.clear();
     }
 
-    // ✅ برای حالت گرید: فقط آیتم‌هایی که عکس دارند
-    final itemsWithImage = state.categoryItems
-        .where((item) => _isValid(item.image_url))
-        .toList();
+    for (final item in items) {
+      if (_isImageOnly(item)) {
+        pendingImages.add(item);
+      } else {
+        flushImages();
+        rows.add(_MixedRow.text(item));
+      }
+    }
+    flushImages();
+
+    return rows;
+  }
+// ----- ترکیبی (پیش‌فرض) -----
+  Widget _buildMixedList(BuildContext context, CategoryState state) {
+    final rows = _buildMixedRows(state.categoryItems);
+    final showLoader = state.hasMore;
+
+    return Expanded(
+      child: ListView.builder(
+        controller: _scrollController,
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        itemCount: rows.length + (showLoader ? 1 : 0),
+        itemBuilder: (context, index) {
+          if (index >= rows.length) {
+            return const Padding(
+              padding: EdgeInsets.symmetric(vertical: 16),
+              child: Center(child: CircularProgressIndicator.adaptive()),
+            );
+          }
+
+          final row = rows[index];
+
+          // ----- کارت متنی -----
+          if (row.isText) {
+            return _buildItemCard(context, row.items.first);
+          }
+
+          // ----- یک عکس تنها → تمام‌عرض -----
+          if (row.items.length == 1) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: SizedBox(
+                height: 170,
+                width: double.infinity,
+                child: _buildGridItemCard(context, row.items[0]),
+              ),
+            );
+          }
+
+          // ----- دو عکس → کنار هم -----
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: SizedBox(
+              height: 170,
+              child: Row(
+                children: [
+                  Expanded(child: _buildGridItemCard(context, row.items[0])),
+                  const SizedBox(width: 12),
+                  Expanded(child: _buildGridItemCard(context, row.items[1])),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+//   Widget _buildMixedList(BuildContext context, CategoryState state) {
+//     final items = state.categoryItems;
+//     final showLoader = state.hasMore;
+//
+//     return Expanded(
+//       child: ListView.builder(
+//         controller: _scrollController,
+//         physics: const BouncingScrollPhysics(),
+//         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+//         itemCount: items.length + (showLoader ? 1 : 0),
+//         itemBuilder: (context, index) {
+//           if (index >= items.length) {
+//             return const Padding(
+//               padding: EdgeInsets.symmetric(vertical: 16),
+//               child: Center(child: CircularProgressIndicator.adaptive()),
+//             );
+//           }
+//
+//           final item = items[index];
+//
+//           // فقط عکس → مربعی تمام‌عرض (یا دو تا کنار هم اگر خواستی بعداً)
+//           if (_isImageOnly(item)) {
+//             return _buildImageOnlyListCard(context, item);
+//           }
+//
+//           // بقیه → کارت لیستی
+//           return _buildItemCard(context, item);
+//         },
+//       ),
+//     );
+//   }
+
+// ----- فقط لیست -----
+  Widget _buildPureList(BuildContext context, CategoryState state) {
+    final items = state.categoryItems;
+    final showLoader = state.hasMore;
+
+    return Expanded(
+      child: ListView.builder(
+        controller: _scrollController,
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        itemCount: items.length + (showLoader ? 1 : 0),
+        itemBuilder: (context, index) {
+          if (index >= items.length) {
+            return const Padding(
+              padding: EdgeInsets.symmetric(vertical: 16),
+              child: Center(child: CircularProgressIndicator.adaptive()),
+            );
+          }
+          return _buildItemCard(context, items[index]);
+        },
+      ),
+    );
+  }
+
+// ----- فقط مربعی -----
+  Widget _buildPureGrid(BuildContext context, CategoryState state) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final itemsWithImage =
+    state.categoryItems.where((e) => _isValid(e.image_url)).toList();
 
     if (itemsWithImage.isEmpty) {
       return Expanded(
         child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(
-                Entypo.inbox,
-                size: 60,
-                color: colorScheme.onSurfaceVariant,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                'هیچ آیتمی با عکس وجود ندارد',
-                style: TextStyle(
-                  color: colorScheme.onSurfaceVariant,
-                  fontSize: 14,
-                ),
-              ),
-            ],
+          child: Text(
+            'هیچ آیتمی با عکس وجود ندارد',
+            style: TextStyle(color: colorScheme.onSurfaceVariant),
           ),
         ),
       );
     }
-
-    int childCount = itemsWithImage.length;
-    if (state.hasMore) childCount += 1;
 
     return Expanded(
       child: GridView.builder(
@@ -506,21 +698,195 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
           crossAxisCount: 2,
           crossAxisSpacing: 12,
           mainAxisSpacing: 12,
-          childAspectRatio: 1.0,
+          childAspectRatio: 1,
         ),
-        itemCount: childCount,
+        itemCount: itemsWithImage.length + (state.hasMore ? 1 : 0),
         itemBuilder: (context, index) {
           if (index >= itemsWithImage.length) {
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
+            return const Center(child: CircularProgressIndicator.adaptive());
           }
-          final item = itemsWithImage[index];
-          return _buildGridItemCard(context, item);
+          return _buildGridItemCard(context, itemsWithImage[index]);
         },
       ),
     );
   }
+
+// کارت فقط‌عکس برای حالت ترکیبی (ارتفاع ثابت)
+  Widget _buildImageOnlyListCard(BuildContext context, CategoryItemModel item) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return GestureDetector(
+      onTap: () => CategoryItemDetail.show(context, item),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        height: 220,
+        decoration: BoxDecoration(
+          color: colorScheme.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: colorScheme.outlineVariant.withOpacity(0.3),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Image.network(
+          item.image_url!,
+          width: double.infinity,
+          height: double.infinity,
+          fit: BoxFit.cover,
+          errorBuilder: (_, __, ___) => ColoredBox(
+            color: colorScheme.surfaceVariant,
+            child: Icon(Typicons.picture, color: colorScheme.onSurfaceVariant),
+          ),
+          loadingBuilder: (context, child, progress) {
+            if (progress == null) return child;
+            return ColoredBox(
+              color: colorScheme.surfaceVariant,
+              child: const Center(
+                child: CircularProgressIndicator.adaptive(strokeWidth: 2),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+  // Widget _buildItemsList(BuildContext context, CategoryState state) {
+  //   final colorScheme = Theme.of(context).colorScheme;
+  //
+  //   if (state.status == CategoryStatus.loadingFirstPage) {
+  //     return Expanded(
+  //       child: Center(
+  //         child: Column(
+  //           mainAxisAlignment: MainAxisAlignment.center,
+  //           children: [
+  //             const CircularProgressIndicator.adaptive(),
+  //             const SizedBox(height: 16),
+  //             Text(
+  //               'در حال بارگذاری آیتم‌ها...',
+  //               style: TextStyle(color: colorScheme.onBackground),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     );
+  //   }
+  //
+  //   if (state.categoryItems.isEmpty) {
+  //     return Expanded(
+  //       child: Center(
+  //         child: Column(
+  //           mainAxisAlignment: MainAxisAlignment.center,
+  //           children: [
+  //             Icon(
+  //               Entypo.inbox,
+  //               size: 60,
+  //               color: colorScheme.onSurfaceVariant,
+  //             ),
+  //             const SizedBox(height: 12),
+  //             Text(
+  //               'هیچ آیتمی در این دسته‌بندی وجود ندارد',
+  //               style: TextStyle(
+  //                 color: colorScheme.onSurfaceVariant,
+  //                 fontSize: 14,
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     );
+  //   }
+  //
+  //   // ✅ برای حالت لیست: همه آیتم‌ها
+  //   if (_isListView) {
+  //     int childCount = state.categoryItems.length;
+  //     if (state.hasMore) childCount += 1;
+  //
+  //     return Expanded(
+  //       child: ListView.builder(
+  //         controller: _scrollController,
+  //         physics: const BouncingScrollPhysics(),
+  //         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+  //         itemCount: childCount,
+  //         itemBuilder: (context, index) {
+  //           if (index >= state.categoryItems.length) {
+  //             return const Padding(
+  //               padding: EdgeInsets.symmetric(vertical: 16),
+  //               child: Center(
+  //                 child: CircularProgressIndicator.adaptive(),
+  //               ),
+  //             );
+  //           }
+  //           final item = state.categoryItems[index];
+  //           return _buildItemCard(context, item);
+  //         },
+  //       ),
+  //     );
+  //   }
+  //
+  //   // ✅ برای حالت گرید: فقط آیتم‌هایی که عکس دارند
+  //   final itemsWithImage = state.categoryItems
+  //       .where((item) => _isValid(item.image_url))
+  //       .toList();
+  //
+  //   if (itemsWithImage.isEmpty) {
+  //     return Expanded(
+  //       child: Center(
+  //         child: Column(
+  //           mainAxisAlignment: MainAxisAlignment.center,
+  //           children: [
+  //             Icon(
+  //               Entypo.inbox,
+  //               size: 60,
+  //               color: colorScheme.onSurfaceVariant,
+  //             ),
+  //             const SizedBox(height: 12),
+  //             Text(
+  //               'هیچ آیتمی با عکس وجود ندارد',
+  //               style: TextStyle(
+  //                 color: colorScheme.onSurfaceVariant,
+  //                 fontSize: 14,
+  //               ),
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     );
+  //   }
+  //
+  //   int childCount = itemsWithImage.length;
+  //   if (state.hasMore) childCount += 1;
+  //
+  //   return Expanded(
+  //     child: GridView.builder(
+  //       controller: _scrollController,
+  //       physics: const BouncingScrollPhysics(),
+  //       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+  //       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+  //         crossAxisCount: 2,
+  //         crossAxisSpacing: 12,
+  //         mainAxisSpacing: 12,
+  //         childAspectRatio: 1.0,
+  //       ),
+  //       itemCount: childCount,
+  //       itemBuilder: (context, index) {
+  //         if (index >= itemsWithImage.length) {
+  //           return const Center(
+  //             child: CircularProgressIndicator.adaptive(),
+  //           );
+  //         }
+  //         final item = itemsWithImage[index];
+  //         return _buildGridItemCard(context, item);
+  //       },
+  //     ),
+  //   );
+  // }
 
 // ✅ کارت حالت گرید (فقط عکس)
   Widget _buildGridItemCard(BuildContext context, CategoryItemModel item) {
@@ -603,7 +969,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,  // ← اینجا
             children: [
               if (hasImage)
                 ClipRRect(
@@ -657,6 +1023,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
                               size: 14,
                               color: Colors.green,
                             ),
+                            SizedBox(width: 7,),
                             Text(
                               _formatPrice(item.price),
                               style: const TextStyle(

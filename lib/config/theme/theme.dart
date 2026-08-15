@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 
-
 ThemeData buildThemeData({
   required BuildContext context,
   bool isDarkTheme = false,
+  String fontFamily = 'mh',
 }) {
   return ThemeData(
     // useMaterial3: true,
-    fontFamily: 'mh',
+    fontFamily: fontFamily,
     brightness: isDarkTheme ? Brightness.dark : Brightness.light,
     colorScheme: isDarkTheme ? flexSchemeDark : flexSchemeLight,
-    textTheme: isDarkTheme ? _darkTextTheme : _lightextTheme,
+    textTheme: isDarkTheme
+        ? _darkTextTheme(fontFamily)
+        : _lightextTheme(fontFamily),
   );
 }
 
-TextTheme get _darkTextTheme {
+TextTheme _darkTextTheme(String fontFamily) {
   return const TextTheme(
     displayLarge: TextStyle(fontSize: 57, fontWeight: FontWeight.w300, letterSpacing: -0.25),
     displayMedium: TextStyle(fontSize: 45, fontWeight: FontWeight.w400),
@@ -32,13 +34,13 @@ TextTheme get _darkTextTheme {
     labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, letterSpacing: 0.5),
     labelSmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, letterSpacing: 0.5),
   ).apply(
-    fontFamily: 'mh',  // ← فونت رو اینجا هم اعمال کن
+    fontFamily: fontFamily,
     bodyColor: Colors.white,
     displayColor: Colors.white,
   );
 }
 
-TextTheme get _lightextTheme {
+TextTheme _lightextTheme(String fontFamily) {
   return const TextTheme(
     displayLarge: TextStyle(fontSize: 57, fontWeight: FontWeight.w300, letterSpacing: -0.25),
     displayMedium: TextStyle(fontSize: 45, fontWeight: FontWeight.w400),
@@ -56,7 +58,7 @@ TextTheme get _lightextTheme {
     labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, letterSpacing: 0.5),
     labelSmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, letterSpacing: 0.5),
   ).apply(
-    fontFamily: 'mh',
+    fontFamily: fontFamily,
     bodyColor: Colors.black87,
     displayColor: Colors.black87,
   );

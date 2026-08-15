@@ -116,7 +116,12 @@ class _BankCardItem extends StatelessWidget {
                       cardNumber,
                       'شماره کارت',
                     ),
-                    icon: const Icon(Icons.copy, size: 20),
+                    icon: Image.asset(
+                      'assets/icons/copy_icon.png',
+                      width: 20,
+                      height: 20,
+                      color: Theme.of(context).iconTheme.color, // ✅ تغییر رنگ با تم
+                    ),
                     tooltip: 'کپی شماره کارت',
                     constraints: const BoxConstraints(),
                     padding: const EdgeInsets.all(4),
@@ -144,7 +149,12 @@ class _BankCardItem extends StatelessWidget {
                       shabaNumber,
                       'شماره شبا',
                     ),
-                    icon: const Icon(Icons.copy, size: 20),
+                    icon: Image.asset(
+                      'assets/icons/copy_icon.png',
+                      width: 20,
+                      height: 20,
+                      color: Theme.of(context).iconTheme.color, // ✅ تغییر رنگ با تم
+                    ),
                     tooltip: 'کپی شماره شبا',
                     constraints: const BoxConstraints(),
                     padding: const EdgeInsets.all(4),

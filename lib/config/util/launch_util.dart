@@ -13,10 +13,34 @@ import 'package:path_provider/path_provider.dart';
 import 'package:universal_html/html.dart' as html;
 
 class LaunchUtil {
+  // static Future<void> launchWeb(String? url, String id) async {
+  //   if (url == null || url.isEmpty) return;
+  //
+  //   try {
+  //     final uri = Uri.parse(url);
+  //     if (await canLaunchUrl(uri)) {
+  //       print('🚀 Launching web with ID: $id');
+  //       await launchUrl(uri, webOnlyWindowName: '_blank');
+  //     }
+  //   } catch (e) {
+  //     debugPrint('Error launching web: $e');
+  //   }
+  // }
   static Future<void> launchWeb(String? url, String id) async {
     if (url == null || url.isEmpty) return;
 
     try {
+      // پاک کردن mailto: اگر وجود داشته باشد
+      String cleanUrl = url.replaceFirst('mailto:', '').trim();
+
+      // تشخیص ایمیل
+      if (isEmail(cleanUrl)) {
+        print('📧 Email detected: $cleanUrl');
+        await launchEmailApp(cleanUrl, id);
+        return;
+      }
+
+      // اگر ایمیل نبود، وب باز کن
       final uri = Uri.parse(url);
       if (await canLaunchUrl(uri)) {
         print('🚀 Launching web with ID: $id');
@@ -27,6 +51,54 @@ class LaunchUtil {
     }
   }
 
+  static bool isEmail(String input) {
+    // پشتیبانی از همه دامنه‌های ایمیل
+    return RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$').hasMatch(input);
+  }
+
+  static Future<void> launchEmailApp(String? email, String id) async {
+    if (email == null || email.isEmpty) return;
+
+    try {
+      // تشخیص سرویس ایمیل برای باز کردن اپ خاص
+      String emailLower = email.toLowerCase();
+
+      String? customScheme;
+      if (emailLower.contains('@gmail.com')) {
+        customScheme = 'googlegmail://co?to=$email'; // جیمیل
+      } else if (emailLower.contains('@outlook.com') || emailLower.contains('@hotmail.com')) {
+        customScheme = 'ms-outlook://compose?to=$email'; // اوت‌لوک
+      } else if (emailLower.contains('@yahoo.com')) {
+        customScheme = 'ymail://mail/compose?to=$email'; // یاهو
+      }
+
+      // اگر سرویس خاص شناسایی شد، ابتدا اپ مخصوص را امتحان کن
+      if (customScheme != null) {
+        try {
+          final customUri = Uri.parse(customScheme);
+          if (await canLaunchUrl(customUri)) {
+            print('📧 Opening specific email app for: $email');
+            await launchUrl(customUri);
+            return;
+          }
+        } catch (e) {
+          print('⚠️ Custom email app not available, falling back to mailto');
+        }
+      }
+
+      // Fallback به mailto عمومی
+      final mailtoUri = Uri.parse('mailto:$email');
+      if (await canLaunchUrl(mailtoUri)) {
+        print('📧 Opening default email app for: $email (ID: $id)');
+        await launchUrl(mailtoUri);
+      } else {
+        print('❌ No email app found');
+        // در صورت نبود اپ ایمیل، می‌توانید پیام دهید
+      }
+    } catch (e) {
+      debugPrint('Error launching email: $e');
+    }
+  }
   // متد جدید با پشتیبانی از بازدید (بیصدا)
   static Future<void> launchWebWithVisit(
       BuildContext context,

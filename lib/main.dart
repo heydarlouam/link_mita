@@ -1,4 +1,7 @@
 
+//
+// 1334|5ECgQ1PpVYD1QcurmnwWc3IeO691Go5xVkXHjdhDbcb1f7b2
+
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -10,12 +13,18 @@ import 'config/theme/theme.dart';
 
 import 'package:flutter/services.dart';
 
+//# برای اسپلش
+//dart run flutter_native_splash:create
+//
+//# برای آیکن لانچر
+//dart run flutter_launcher_icons:main
+
 
 // flutter build web --release --pwa-strategy offline-first
 // flutter build web --release
 // cd ~/Public/project_flutter/link_mita
 
-//ssh root@87.107.12.194 -p 9011 "rm -rf /var/www/tmlinks/*"
+// ssh root@87.107.12.194 -p 9011 "rm -rf /var/www/tmlinks/*"
 // scp -P 9011 -r build/web/* root@87.107.12.194:/var/www/tmlinks/
 
 // # به فایل اجرایی تبدیل کنید
@@ -26,13 +35,10 @@ import 'package:flutter/services.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(['dummy'], '');
   });
-
   configureDependencies();
-
   runApp(const MyApp());
 }
 class MyApp extends StatelessWidget
@@ -49,11 +55,11 @@ class MyApp extends StatelessWidget
 
       builder: (theme, darkTheme) => MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: 'TmLink',
+        title: '',
         theme: theme,
         darkTheme: darkTheme,
 
-       home: const DomainResolverScreen(),
+        home: const DomainResolverScreen(),
 
         builder: (context, child) => ResponsiveBreakpoints.builder(
           breakpoints: const [

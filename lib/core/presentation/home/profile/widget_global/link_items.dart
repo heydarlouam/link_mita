@@ -1,6 +1,7 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:fluttericon/typicons_icons.dart';
 import 'package:link_mita/config/util/launch_util.dart';
 import 'package:link_mita/core/data/models/profile_response_model.dart';
 import 'package:link_mita/core/presentation/home/constant/gap_constant.dart';
@@ -74,7 +75,7 @@ class LinkItem extends StatelessWidget {
                           : phoneSize,
                       color: Colors.grey.shade300,
                       child: const Icon(
-                        Icons.link,
+                        Typicons.link,
                         size: 24,
                         color: Colors.grey,
                       ),

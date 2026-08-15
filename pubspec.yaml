@@ -42,7 +42,8 @@ dependencies:
   appwrite: ^22.0.0
   flutter_native_splash: ^2.4.7
   fluttericon: ^2.0.0
-
+  persian_horizontal_date_picker: ^2.0.0
+  wolt_modal_sheet: ^0.11.0
 dev_dependencies:
   flutter_launcher_icons: ^0.14.4
   auto_route_generator: ^7.3.1
@@ -75,16 +76,16 @@ flutter_native_splash:
 flutter_launcher_icons:
 
   # مسیر درست - توجه به "image" نه "images"
-  image_path: "assets/image/link_tm_luncher.png"
+  image_path: "assets/image/frozencoffee.png"
 
   web:
     generate: true
-    image_path: "assets/image/link_tm_luncher.png"
+    image_path: "assets/image/frozencoffee.png"
     background_color: "#0f1115"
     theme_color: "#0f1115"
     favicon:
       generate: true
-      image_path: "assets/image/link_tm_luncher.png"
+      image_path: "assets/image/frozencoffee.png"
       background_color: "#0f1115"
 flutter:
   uses-material-design: false
@@ -106,3 +107,6 @@ flutter:
     - family: mh
       fonts:
         - asset: assets/fonts/mh.ttf
+    - family: vb
+      fonts:
+        - asset: assets/fonts/vb.ttf

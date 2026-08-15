@@ -26,7 +26,6 @@ class ProfileModel {
   final String? $createdAt;
   final String? $updatedAt;
 
-  // ✅ فیلدهای جدید از دیتابیس
   @JsonKey(fromJson: _pageTypeFromJson, toJson: _pageTypeToJson)
   final List<PageType>? page_type;
 
@@ -34,6 +33,9 @@ class ProfileModel {
   final bool? change_logo_color;
   final bool? save_contact;
   final bool? view_phone_number;
+
+  /// فونت پروفایل از سرور — مثلاً ["vazir"]
+  final List<String>? fonts;
 
   final List<BankCardModel>? bank_cards;
   final List<ProfileLinkModel>? custom;
@@ -56,6 +58,7 @@ class ProfileModel {
     this.change_logo_color,
     this.save_contact,
     this.view_phone_number,
+    this.fonts,
     this.bank_cards,
     this.custom,
     this.address,
@@ -67,31 +70,39 @@ class ProfileModel {
 
   Map<String, dynamic> toJson() => _$ProfileModelToJson(this);
 
-  // ✅ Converters برای page_type
   static List<PageType>? _pageTypeFromJson(dynamic value) {
     if (value == null) return null;
     if (value is String) {
-      // اگه رشته بود (مثل "portfolio, menu")
-      final types = value.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty);
+      final types =
+      value.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty);
       return types.map((s) {
-        switch(s) {
-          case 'menu': return PageType.menu;
-          case 'portfolio': return PageType.portfolio;
-          case 'reserve': return PageType.reserve;
-          case 'Empty': return PageType.empty;
-          default: return PageType.empty;
+        switch (s) {
+          case 'menu':
+            return PageType.menu;
+          case 'portfolio':
+            return PageType.portfolio;
+          case 'reserve':
+            return PageType.reserve;
+          case 'Empty':
+            return PageType.empty;
+          default:
+            return PageType.empty;
         }
       }).toList();
     } else if (value is List) {
-      // اگه لیست بود
       return value.map((e) {
         if (e is String) {
-          switch(e) {
-            case 'menu': return PageType.menu;
-            case 'portfolio': return PageType.portfolio;
-            case 'reserve': return PageType.reserve;
-            case 'Empty': return PageType.empty;
-            default: return PageType.empty;
+          switch (e) {
+            case 'menu':
+              return PageType.menu;
+            case 'portfolio':
+              return PageType.portfolio;
+            case 'reserve':
+              return PageType.reserve;
+            case 'Empty':
+              return PageType.empty;
+            default:
+              return PageType.empty;
           }
         }
         return PageType.empty;
