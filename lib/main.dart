@@ -13,6 +13,9 @@ import 'config/theme/theme.dart';
 
 import 'package:flutter/services.dart';
 
+
+//github token
+// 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
 //# برای اسپلش
 //dart run flutter_native_splash:create
 //

@@ -1,9 +1,20 @@
 name: Deploy to ArvanCloud
 
 on:
-  push:
-    branches: [ main, master ]
   workflow_dispatch:
+    inputs:
+      access_key:
+        description: 'ARVAN_ACCESS_KEY'
+        required: true
+      secret_key:
+        description: 'ARVAN_SECRET_KEY'
+        required: true
+      endpoint:
+        description: 'Endpoint (مثال: hot.ir-central1.arvanstorage.ir)'
+        required: true
+      bucket:
+        description: 'نام صندوقچه (Bucket)'
+        required: true
 
 jobs:
   deploy:
@@ -37,19 +48,15 @@ jobs:
           echo "type = s3" >> ~/.config/rclone/rclone.conf
           echo "provider = Other" >> ~/.config/rclone/rclone.conf
           echo "env_auth = false" >> ~/.config/rclone/rclone.conf
-          echo "access_key_id = ${{ secrets.ARVAN_ACCESS_KEY }}" >> ~/.config/rclone/rclone.conf
-          echo "secret_access_key = ${{ secrets.ARVAN_SECRET_KEY }}" >> ~/.config/rclone/rclone.conf
-          echo "endpoint = https://hot.ir-central1.arvanstorage.ir" >> ~/.config/rclone/rclone.conf
+          echo "access_key_id = ${{ github.event.inputs.access_key }}" >> ~/.config/rclone/rclone.conf
+          echo "secret_access_key = ${{ github.event.inputs.secret_key }}" >> ~/.config/rclone/rclone.conf
+          echo "endpoint = https://${{ github.event.inputs.endpoint }}" >> ~/.config/rclone/rclone.conf
           echo "acl = public-read" >> ~/.config/rclone/rclone.conf
 
-      - name: 🔍 Test rclone connection (debug)
-        run: |
-          timeout 30 rclone lsd arvancloud:fuckinsheets -vv || echo "⚠️ Connection test failed or timed out — see log above"
-
       - name: ☁️ Sync to ArvanCloud
-        timeout-minutes: 5
+        timeout-minutes: 10
         run: |
-          rclone sync build/web/ arvancloud:fuckinsheets \
+          rclone sync build/web/ arvancloud:${{ github.event.inputs.bucket }} \
             --progress \
             -vv \
             --s3-no-check-bucket \
@@ -58,4 +65,4 @@ jobs:
 
       - name: ✅ Done
         run: |
-          echo "🚀 Deployed to: https://fuckinsheets.hot.ir-central1.arvanstorage.ir"
+          echo "🚀 Deployed to: https://${{ github.event.inputs.bucket }}.${{ github.event.inputs.endpoint }}"
