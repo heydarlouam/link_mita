@@ -117,8 +117,6 @@ jobs:
           alternate_names = to_list(seo.get("alternate_names") or [])
           knows_about = to_list(seo.get("knows_about") or [])
           scope = seo.get("scope") or "/"
-          splash_light = seo.get("splash_light") or ""
-          splash_dark = seo.get("splash_dark") or ""
 
           # Fix scope format
           if not scope.startswith("/"):
@@ -136,59 +134,6 @@ jobs:
           index_path = "build/web/index.html"
           with open(index_path, encoding="utf-8") as f:
               content = f.read()
-
-          # ==== Replace splash screen images ====
-          if splash_light:
-              content = re.sub(
-                  r'splash/img/light-1x\.png',
-                  splash_light,
-                  content,
-                  flags=re.IGNORECASE
-              )
-              content = re.sub(
-                  r'splash/img/light-2x\.png',
-                  splash_light,
-                  content,
-                  flags=re.IGNORECASE
-              )
-              content = re.sub(
-                  r'splash/img/light-3x\.png',
-                  splash_light,
-                  content,
-                  flags=re.IGNORECASE
-              )
-              content = re.sub(
-                  r'splash/img/light-4x\.png',
-                  splash_light,
-                  content,
-                  flags=re.IGNORECASE
-              )
-
-          if splash_dark:
-              content = re.sub(
-                  r'splash/img/dark-1x\.png',
-                  splash_dark,
-                  content,
-                  flags=re.IGNORECASE
-              )
-              content = re.sub(
-                  r'splash/img/dark-2x\.png',
-                  splash_dark,
-                  content,
-                  flags=re.IGNORECASE
-              )
-              content = re.sub(
-                  r'splash/img/dark-3x\.png',
-                  splash_dark,
-                  content,
-                  flags=re.IGNORECASE
-              )
-              content = re.sub(
-                  r'splash/img/dark-4x\.png',
-                  splash_dark,
-                  content,
-                  flags=re.IGNORECASE
-              )
 
           # ==== Remove default/flutter meta tags ====
           # Remove default description
