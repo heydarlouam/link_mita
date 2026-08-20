@@ -14,9 +14,6 @@ jobs:
       - name: 📥 Checkout code
         uses: actions/checkout@v4
 
-      # فقط payload‌ای که از اپ اومده رو parse می‌کنه؛ هیچ تماسی با
-      # Appwrite نمی‌گیره. آدرس عکس‌ها/فایل‌ها همینجا برای مراحل بعدی
-      # به‌صورت output آماده می‌شن.
       - name: 🧩 Parse payload from app
         id: fetch
         env:
@@ -52,7 +49,6 @@ jobs:
           out("robots_url", payload.get("robots_url", ""))
           out("sitemap_url", payload.get("sitemap_url", ""))
 
-          # کل payload رو نگه می‌داریم برای مرحله‌ی تزریق SEO/manifest
           with open("seo_data.json", "w", encoding="utf-8") as f:
               json.dump(payload, f, ensure_ascii=False)
           PYEOF
@@ -65,9 +61,7 @@ jobs:
       - name: 📦 Install dependencies
         run: flutter pub get
 
-      # عکس‌ها همیشه در همین مسیرهای ثابت ذخیره می‌شن، چون pubspec.yaml
-      # از قبل به این مسیرها اشاره می‌کند — نیازی به ادیت pubspec در runtime نیست.
-      - name: 🖼️ Download branding images (from links sent by the app)
+      - name: 🖼️ Download branding images
         run: |
           mkdir -p assets/image
           curl -fsSL "${{ steps.fetch.outputs.launcher_icon }}" -o assets/image/link_tm_luncher.png
@@ -107,7 +101,6 @@ jobs:
                   return [v]
               return []
 
-          # ==== استخراج مقادیر با fallback ====
           title = seo.get("seo_title") or seo.get("display_name") or "TmLinks"
           description = seo.get("seo_description") or seo.get("description") or ""
           canonical = seo.get("canonical_url") or seo.get("profile_url") or ""
@@ -122,11 +115,8 @@ jobs:
           seo_description = seo.get("seo_description") or ""
           seo_title = seo.get("seo_title") or ""
 
-          # اصلاح profile_url اگر با https:// شروع نشده باشد
           if profile_url and not profile_url.startswith(("http://", "https://")):
               profile_url = "https://" + profile_url
-
-          # اصلاح canonical اگر با https:// شروع نشده باشد
           if canonical and not canonical.startswith(("http://", "https://")):
               canonical = "https://" + canonical
 
@@ -141,13 +131,11 @@ jobs:
               count=1,
           )
 
-          # ==== ساخت JSON-LD کامل ====
           jsonld = {
               "@context": "https://schema.org",
               "@type": "Person",
               "name": display_name or brand,
           }
-          
           if alternate_names:
               jsonld["alternateName"] = alternate_names
           if job_title:
@@ -162,55 +150,34 @@ jobs:
                   "addressLocality": location
               }
 
-          # ==== ساخت متا تگ‌های اضافی ====
           extra_tags = []
 
-          # متا تگ‌های اصلی
           extra_tags.append(f'<meta name="description" content="{esc(seo_description or description)}">')
           extra_tags.append(f'<link rel="canonical" href="{esc(canonical or profile_url)}">')
-          
-          # Open Graph
           extra_tags.append(f'<meta property="og:title" content="{esc(seo_title or title)}">')
           extra_tags.append(f'<meta property="og:description" content="{esc(seo_description or description)}">')
           extra_tags.append(f'<meta property="og:url" content="{esc(canonical or profile_url)}">')
           extra_tags.append(f'<meta property="og:site_name" content="{esc(display_name or brand)}">')
           extra_tags.append(f'<meta property="og:locale" content="fa_IR">')
           extra_tags.append(f'<meta property="og:type" content="profile">')
-
-          # Twitter Cards
           extra_tags.append(f'<meta name="twitter:card" content="summary">')
           extra_tags.append(f'<meta name="twitter:title" content="{esc(seo_title or title)}">')
           extra_tags.append(f'<meta name="twitter:description" content="{esc(seo_description or description)}">')
 
-          # ===== فیلدهای گمشده اضافه شدند =====
-          
-          # 1. location
           if location:
               extra_tags.append(f'<meta name="location" content="{esc(location)}">')
               extra_tags.append(f'<meta name="geo.placename" content="{esc(location)}">')
-          
-          # 2. displayName (به عنوان author)
           if display_name:
               extra_tags.append(f'<meta name="author" content="{esc(display_name)}">')
-          
-          # 3. searchTerms (به عنوان keywords)
           if search_terms:
-              keywords = ", ".join(search_terms)
-              extra_tags.append(f'<meta name="keywords" content="{esc(keywords)}">')
-          
-          # 4. profileUrl (تکمیل شده با https)
+              extra_tags.append(f'<meta name="keywords" content="{esc(", ".join(search_terms))}">')
           if profile_url:
               extra_tags.append(f'<meta name="profile-url" content="{esc(profile_url)}">')
-          
-          # 5. jobTitle
           if job_title:
               extra_tags.append(f'<meta name="job-title" content="{esc(job_title)}">')
-          
-          # 6. brandName
           if brand:
               extra_tags.append(f'<meta name="brand" content="{esc(brand)}">')
 
-          # اضافه کردن JSON-LD
           extra_tags.append(
               f'<script type="application/ld+json">\n'
               f'{json.dumps(jsonld, ensure_ascii=False, indent=2)}'
@@ -222,10 +189,6 @@ jobs:
           with open(index_path, "w", encoding="utf-8") as f:
               f.write(content)
 
-          # ============================================================
-          # ==== ساخت manifest.json با اطلاعات کامل‌تر ====
-          # ============================================================
-          
           manifest = {
               "name": display_name or brand,
               "short_name": (display_name or brand)[:15],
@@ -247,7 +210,6 @@ jobs:
               ],
           }
 
-          # اضافه کردن screenshot ها به manifest اگر وجود داشته باشند
           screenshots = seo.get("screenshots") or seo.get("screenshot_urls") or []
           if screenshots:
               manifest["screenshots"] = [
@@ -255,7 +217,6 @@ jobs:
                   for s in screenshots[:2]
               ]
 
-          # اضافه کردن scope اگر مشخص شده باشد
           scope = seo.get("scope") or "/"
           if scope:
               manifest["scope"] = scope
@@ -263,111 +224,45 @@ jobs:
           with open("build/web/manifest.json", "w", encoding="utf-8") as f:
               json.dump(manifest, f, ensure_ascii=False, indent=2)
 
-          # ============================================================
-          # ==== ایجاد فایل _headers برای ArvanCloud ====
-          # ============================================================
-          headers_content = """/*
-  Content-Type: text/html; charset=utf-8
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  X-Frame-Options: DENY
-  X-XSS-Protection: 1; mode=block
+          print("✅ SEO tags and manifest.json injected successfully")
+          PYEOF
 
-  /*.json
-Content-Type: application/json; charset=utf-8
-  
-  /*.xml
-Content-Type: application/xml; charset=utf-8
-  
-  /*.txt
-Content-Type: text/plain; charset=utf-8
-  
-  /*.js
-Content-Type: application/javascript; charset=utf-8
-  
-  /*.css
-Content-Type: text/css; charset=utf-8
-  
-  /*.png
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.jpg
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.jpeg
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.svg
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.ico
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.woff
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.woff2
-Cache-Control: public, max-age=31536000, immutable
-  """
-          with open("build/web/_headers", "w", encoding="utf-8") as f:
-                           f.write(headers_content)
-  
-  # ============================================================
-  # ==== ایجاد فایل _redirects برای مدیریت مسیرها ====
-  # ============================================================
-                           redirects_content = """# Redirect all routes to index.html for SPA
-  /*  /index.html  200
-  """
-          with open("build/web/_redirects", "w", encoding="utf-8") as f:
-                           f.write(redirects_content)
-                           
-                           print("✅ SEO tags, manifest.json, _headers, and _redirects injected successfully")
-                           PYEOF
+      - name: 📄 Fetch SEO verification / robots / sitemap files
+        run: |
+          set -e
+          GV="${{ steps.fetch.outputs.google_verification_url }}"
+          RB="${{ steps.fetch.outputs.robots_url }}"
+          SM="${{ steps.fetch.outputs.sitemap_url }}"
+          [ -n "$GV" ] && curl -fsSL "$GV" -o "build/web/$(basename "$GV")" || echo "no google verification file"
+          [ -n "$RB" ] && curl -fsSL "$RB" -o "build/web/robots.txt" || echo "no robots.txt"
+          [ -n "$SM" ] && curl -fsSL "$SM" -o "build/web/sitemap.xml" || echo "no sitemap.xml"
 
-                           - name: 📄 Fetch SEO verification / robots / sitemap files (from links sent by the app)
-                             run: |
-                               set -e
-                               GV="${{ steps.fetch.outputs.google_verification_url }}"
-                               RB="${{ steps.fetch.outputs.robots_url }}"
-                               SM="${{ steps.fetch.outputs.sitemap_url }}"
-                               [ -n "$GV" ] && curl -fsSL "$GV" -o "build/web/$(basename "$GV")" || echo "no google verification file"
-                               [ -n "$RB" ] && curl -fsSL "$RB" -o "build/web/robots.txt" || echo "no robots.txt"
-                               [ -n "$SM" ] && curl -fsSL "$SM" -o "build/web/sitemap.xml" || echo "no sitemap.xml"
+      - name: 📥 Install rclone
+        run: curl https://rclone.org/install.sh | sudo bash
 
-                           - name: 📥 Install rclone
-                             run: curl https://rclone.org/install.sh | sudo bash
+      - name: ⚙️ Configure rclone
+        run: |
+          RAW_ENDPOINT="${{ steps.fetch.outputs.bucket_endpoint }}"
+          CLEAN_ENDPOINT="${RAW_ENDPOINT#https://}"
+          CLEAN_ENDPOINT="${CLEAN_ENDPOINT#http://}"
+          mkdir -p ~/.config/rclone
+          {
+            echo "[arvancloud]"
+            echo "type = s3"
+            echo "provider = Other"
+            echo "env_auth = false"
+            echo "access_key_id = ${{ steps.fetch.outputs.access_key }}"
+            echo "secret_access_key = ${{ steps.fetch.outputs.secret_key }}"
+            echo "endpoint = https://$CLEAN_ENDPOINT"
+            echo "acl = public-read"
+          } > ~/.config/rclone/rclone.conf
 
-                           - name: ⚙️ Configure rclone
-                             run: |
-                               # هر پیشوند http(s):// احتمالی رو پاک می‌کنیم تا اگه مقدار
-                               # ذخیره‌شده تو Appwrite خودش با https:// شروع بشه، دوبار
-                               # تکرار نشه (باعث خطای "dial tcp: lookup https" میشه).
-                               RAW_ENDPOINT="${{ steps.fetch.outputs.bucket_endpoint }}"
-                               CLEAN_ENDPOINT="${RAW_ENDPOINT#https://}"
-                               CLEAN_ENDPOINT="${CLEAN_ENDPOINT#http://}"
-                               
-                               mkdir -p ~/.config/rclone
-                               {
-                                 echo "[arvancloud]"
-                                 echo "type = s3"
-                                 echo "provider = Other"
-                                 echo "env_auth = false"
-                                 echo "access_key_id = ${{ steps.fetch.outputs.access_key }}"
-                                 echo "secret_access_key = ${{ steps.fetch.outputs.secret_key }}"
-                                 echo "endpoint = https://$CLEAN_ENDPOINT"
-                                 echo "acl = public-read"
-                               } > ~/.config/rclone/rclone.conf
+      - name: ☁️ Sync to ArvanCloud
+        timeout-minutes: 10
+        run: |
+          rclone sync build/web/ "arvancloud:${{ steps.fetch.outputs.bucket_name }}" \
+            --progress -vv --s3-no-check-bucket --retries 2 --low-level-retries 3
 
-                           - name: ☁️ Sync to ArvanCloud
-                             timeout-minutes: 10
-                             run: |
-                               rclone sync build/web/ "arvancloud:${{ steps.fetch.outputs.bucket_name }}" \
-                                 --progress \
-                                 -vv \
-                                 --s3-no-check-bucket \
-                                 --retries 2 \
-                                 --low-level-retries 3
-
-                           - name: ✅ Done
-                             run: |
-                               echo "🚀 Deployed profile ${{ steps.fetch.outputs.profile_id }} to https://${{ steps.fetch.outputs.bucket_name }}.${{ steps.fetch.outputs.bucket_endpoint }}"
+      - name: ✅ Done
+        run: |
+          echo "🚀 Deployed profile ${{ steps.fetch.outputs.profile_id }} to https://${{ steps.fetch.outputs.bucket_name }}.${{ steps.fetch.outputs.bucket_endpoint }}"
