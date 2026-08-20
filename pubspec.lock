@@ -6,7 +6,7 @@ packages:
     description:
       name: _fe_analyzer_shared
       sha256: "0b2f2bd91ba804e53a61d757b986f89f1f9eaed5b11e4b2f5a2468d86d6c9fc7"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "67.0.0"
   adaptive_theme:
@@ -14,7 +14,7 @@ packages:
     description:
       name: adaptive_theme
       sha256: "5caccff82e40ef6d3ebb28caaa091ab1865b0e35bd2ab2ddccf49cd336331012"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.7.2"
   analyzer:
@@ -22,7 +22,7 @@ packages:
     description:
       name: analyzer
       sha256: "37577842a27e4338429a1cbc32679d508836510b056f1eedf0c8d20e39c1383d"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "6.4.1"
   ansicolor:
@@ -30,7 +30,7 @@ packages:
     description:
       name: ansicolor
       sha256: "50e982d500bc863e1d703448afdbf9e5a72eb48840a4f766fa361ffd6877055f"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.0.3"
   appwrite:
@@ -38,23 +38,23 @@ packages:
     description:
       name: appwrite
       sha256: "7e8f58d4221758884f17933ea9b5d1fdce8a14e0a6702664dbfc76a3611ceeb6"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "22.0.0"
   archive:
     dependency: transitive
     description:
       name: archive
-      sha256: a96e8b390886ee8abb49b7bd3ac8df6f451c621619f52a26e815fdcf568959ff
-      url: "https://pub.dev"
+      sha256: be169cf6ac481e052c4538715d88841d567150dfe1df38aaec76461a4e7b39f2
+      url: "https://pub.tarazerp.ir"
     source: hosted
-    version: "4.0.9"
+    version: "4.1.0"
   args:
     dependency: transitive
     description:
       name: args
-      sha256: d0481093c50b1da8910eb0bb301626d4d8eb7284aa739614d2b394ee09e3ea04
-      url: "https://pub.dev"
+      sha256: "34b67ce1a3e41a875dc9007a2f44afcab84cb38264d33671dc50271cb93d9c2b"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.7.0"
   async:
@@ -62,7 +62,7 @@ packages:
     description:
       name: async
       sha256: e2eb0491ba5ddb6177742d2da23904574082139b07c1e33b8503b9f46f3e1a37
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.13.1"
   auto_route:
@@ -70,7 +70,7 @@ packages:
     description:
       name: auto_route
       sha256: eb33554581a0a4aa7e6da0f13a44291a55bf71359012f1d9feb41634ff908ff8
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "7.9.2"
   auto_route_generator:
@@ -78,7 +78,7 @@ packages:
     description:
       name: auto_route_generator
       sha256: "11067a3bcd643812518fe26c0c9ec073990286cabfd9d74b6da9ef9b913c4d22"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "7.3.2"
   bloc:
@@ -86,15 +86,15 @@ packages:
     description:
       name: bloc
       sha256: "106842ad6569f0b60297619e9e0b1885c2fb9bf84812935490e6c5275777804e"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "8.1.4"
   boolean_selector:
     dependency: transitive
     description:
       name: boolean_selector
-      sha256: "8aab1771e1243a5063b8b0ff68042d67334e3feab9e95b9490f9a6ebf73b42ea"
-      url: "https://pub.dev"
+      sha256: ecafba3f5e48cd971483fe79d36f493d3220863211d78692b433d40c4f2260e1
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.1.2"
   build:
@@ -102,15 +102,15 @@ packages:
     description:
       name: build
       sha256: "80184af8b6cb3e5c1c4ec6d8544d27711700bc3e6d2efad04238c7b5290889f0"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.4.1"
   build_config:
     dependency: transitive
     description:
       name: build_config
-      sha256: "4ae2de3e1e67ea270081eaee972e1bd8f027d459f249e0f1186730784c2e7e33"
-      url: "https://pub.dev"
+      sha256: da20a9dc5c522fbe1c449524ea23fc7703ac6a711b4d872ca0846439a8431fb3
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.1.2"
   build_daemon:
@@ -118,7 +118,7 @@ packages:
     description:
       name: build_daemon
       sha256: fd754058c342243718d5171a95f352cfc9fcf0cba8cfa26df67cb13a5836db78
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "4.1.2"
   build_resolvers:
@@ -126,7 +126,7 @@ packages:
     description:
       name: build_resolvers
       sha256: "339086358431fa15d7eca8b6a36e5d783728cf025e559b834f4609a1fcfb7b0a"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.4.2"
   build_runner:
@@ -134,7 +134,7 @@ packages:
     description:
       name: build_runner
       sha256: "028819cfb90051c6b5440c7e574d1896f8037e3c96cf17aaeb054c9311cfbf4d"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.4.13"
   build_runner_core:
@@ -142,63 +142,63 @@ packages:
     description:
       name: build_runner_core
       sha256: f8126682b87a7282a339b871298cc12009cb67109cfa1614d6436fb0289193e0
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "7.3.2"
   built_collection:
     dependency: transitive
     description:
       name: built_collection
-      sha256: "376e3dd27b51ea877c28d525560790aee2e6fbb5f20e2f85d5081027d94e2100"
-      url: "https://pub.dev"
+      sha256: "7706bf8f2effaeea76c0debf0cccc473efd10d4a11a60fb1c87f6c875a83a79a"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "5.1.1"
   built_value:
     dependency: transitive
     description:
       name: built_value
-      sha256: "34e4067d30ce212937df995f03b69992eea683539ceeac7f679a1f1eba055b56"
-      url: "https://pub.dev"
+      sha256: "31b24be6615ec7fcf70b3aa5a7469fe35826485e639a16dd7eb83ba30e4cc6a8"
+      url: "https://pub.tarazerp.ir"
     source: hosted
-    version: "8.12.6"
+    version: "8.12.7"
   characters:
     dependency: transitive
     description:
       name: characters
-      sha256: f71061c654a3380576a52b451dd5532377954cf9dbd272a78fc8479606670803
-      url: "https://pub.dev"
+      sha256: "071d7ebf34b396b3d030535cb1b584db9e0f85c5617b0c99b805537981a79b14"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.4.0"
   charcode:
     dependency: transitive
     description:
       name: charcode
-      sha256: fb0f1107cac15a5ea6ef0a6ef71a807b9e4267c713bb93e00e92d737cc8dbd8a
-      url: "https://pub.dev"
+      sha256: "1b6ea6c33c8f5eae5571230d85002474c0b2d0d2a4c0fe8faa20fe67cdfd6fe8"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.4.0"
   checked_yaml:
     dependency: transitive
     description:
       name: checked_yaml
-      sha256: "959525d3162f249993882720d52b7e0c833978df229be20702b33d48d91de70f"
-      url: "https://pub.dev"
+      sha256: "9903b1dc0278edba2c8ede693dcacdfc22ba3b18d1dc5c55f13bed617b5a25e8"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.0.4"
   cli_util:
     dependency: transitive
     description:
       name: cli_util
-      sha256: ff6785f7e9e3c38ac98b2fb035701789de90154024a75b6cb926445e83197d1c
-      url: "https://pub.dev"
+      sha256: "8bb6829eeb0dd36e4397afd06c4be49f458d4a3b5b177ec59542241bb4713b5f"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.4.2"
   clock:
     dependency: transitive
     description:
       name: clock
-      sha256: fddb70d9b5277016c77a80201021d40a2247104d9f4aa7bab7157b7e3f05b84b
-      url: "https://pub.dev"
+      sha256: b58524664d681fb915b754a05008ae3f3418109d991a154083cee84262e6a7ec
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.1.2"
   code_assets:
@@ -206,23 +206,23 @@ packages:
     description:
       name: code_assets
       sha256: bf394f466ba9205f1812a0433b392d6af280f155f56651eda7c18cc32ed493b8
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.2.1"
   code_builder:
     dependency: transitive
     description:
       name: code_builder
-      sha256: "6a6cab2ba4680d6423f34a9b972a4c9a94ebe1b62ecec4e1a1f2cba91fd1319d"
-      url: "https://pub.dev"
+      sha256: "97abfc5412002715be06928114a64e2fe3b3f8896062b518aa666bf3ee608fd8"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "4.11.1"
   collection:
     dependency: "direct main"
     description:
       name: collection
-      sha256: "2f5709ae4d3d59dd8f7cd309b4e023046b57d8a6c82130785d2b0e5868084e76"
-      url: "https://pub.dev"
+      sha256: "5d71ff3ceecc30fbb8c4c9e3386cd6d1b5be2b03de53713f7c0fef65d013bbf5"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.19.1"
   contact_add:
@@ -230,7 +230,7 @@ packages:
     description:
       name: contact_add
       sha256: "4040db328c9bdd875a04c926adb83437765d2c3e1797e091525e0a6ed691418a"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.0.3"
   contact_card_flutter:
@@ -238,15 +238,15 @@ packages:
     description:
       name: contact_card_flutter
       sha256: "7cc1ea57a9c39a1c39f611a23a5f7a8c326da6a482072d7df4e71a82437d5bd2"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.1.1"
   convert:
     dependency: transitive
     description:
       name: convert
-      sha256: b30acd5944035672bc15c6b7a8b47d773e41e2f17de064350988c5d02adb1c68
-      url: "https://pub.dev"
+      sha256: a7267cd75a7aa85772e3cb6d359b8cc16a5c44b2e0bcb9ed4cb48179b6d6170b
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.1.2"
   cookie_jar:
@@ -254,7 +254,7 @@ packages:
     description:
       name: cookie_jar
       sha256: "963da02c1ef64cb5ac20de948c9e5940aa351f1e34a12b1d327c83d85b7e8fff"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "4.0.9"
   cross_file:
@@ -262,23 +262,23 @@ packages:
     description:
       name: cross_file
       sha256: "92c9c43c383bfa1c32079d3bc492d55d6d4318044b7b47edaff8971cbb555c51"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.3.5+4"
   crypto:
     dependency: transitive
     description:
       name: crypto
-      sha256: c8ea0233063ba03258fbcf2ca4d6dadfefe14f02fab57702265467a19f27fadf
-      url: "https://pub.dev"
+      sha256: "31b97ff448664342d57e8a4a32101c39bf44db05fd7420fe2f4c24e0638d47e7"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.0.7"
   csslib:
     dependency: transitive
     description:
       name: csslib
-      sha256: "09bad715f418841f976c77db72d5398dc1253c21fb9c0c7f0b0b985860b2d58e"
-      url: "https://pub.dev"
+      sha256: "99189237daf64db6d33fe2b19cd2109182fe4b1a2325a31332479633afa7fdf9"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.0.2"
   dart_style:
@@ -286,15 +286,15 @@ packages:
     description:
       name: dart_style
       sha256: "99e066ce75c89d6b29903d788a7bb9369cf754f7b24bf70bf4b6d6d6b26853b9"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.3.6"
   dartz:
     dependency: "direct main"
     description:
       name: dartz
-      sha256: e6acf34ad2e31b1eb00948692468c30ab48ac8250e0f0df661e29f12dd252168
-      url: "https://pub.dev"
+      sha256: e4d55ecc3b2b43c2fc32ae09194c8103c228cc722297da67074f56718a501e2c
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.10.1"
   desktop_webview_window:
@@ -302,7 +302,7 @@ packages:
     description:
       name: desktop_webview_window
       sha256: b6fdae2cbf9571879b1761c12f27facaf82e22d0bdc74d049907c2a09a432957
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.3.0"
   device_info_plus:
@@ -310,15 +310,15 @@ packages:
     description:
       name: device_info_plus
       sha256: b4fed1b2835da9d670d7bed7db79ae2a94b0f5ad6312268158a9b5479abbacdd
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "12.4.0"
   device_info_plus_platform_interface:
     dependency: transitive
     description:
       name: device_info_plus_platform_interface
-      sha256: e1ea89119e34903dca74b883d0dd78eb762814f97fb6c76f35e9ff74d261a18f
-      url: "https://pub.dev"
+      sha256: "30bdcbf7deb3dc6746f804def2774bf8d1f4b12598906cac3b9d3a4f49ff04e3"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "7.0.3"
   dio:
@@ -326,7 +326,7 @@ packages:
     description:
       name: dio
       sha256: "0df44ebba85e503958eb75d07eedd3c86275a58c1d3eda2f2ce8f0a2c3abbb3c"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "5.11.0"
   dio_http_formatter:
@@ -334,7 +334,7 @@ packages:
     description:
       name: dio_http_formatter
       sha256: "05e3f7c839f291acc9bd1df33d5314905da677375007d71437914ed66c8823be"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.3.1"
   dio_web_adapter:
@@ -342,7 +342,7 @@ packages:
     description:
       name: dio_web_adapter
       sha256: "0786d0b7295a373de356fc0af4f6f1d0ab2844ed31b19dfc5e7556b70e24212c"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.2.1"
   equatable:
@@ -350,15 +350,15 @@ packages:
     description:
       name: equatable
       sha256: "3bce007a596ff8b3119c45d68aaef631272537c03d30e5d4534dd24bf4c5eaa2"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.1.0"
   fake_async:
     dependency: transitive
     description:
       name: fake_async
-      sha256: "5368f224a74523e8d2e7399ea1638b37aecfca824a3cc4dfdf77bf1fa905ac44"
-      url: "https://pub.dev"
+      sha256: "8547de021ebe5d3cf0f3b956c9981a846eb8d529f4e6f005d235913c8ea73d01"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.3.3"
   ffi:
@@ -366,23 +366,23 @@ packages:
     description:
       name: ffi
       sha256: "6d7fd89431262d8f3125e81b50d3847a091d846eafcd4fdb88dd06f36d705a45"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.2.0"
   file:
     dependency: transitive
     description:
       name: file
-      sha256: a3b4f84adafef897088c160faf7dfffb7696046cb13ae90b508c2cbc95d3b8d4
-      url: "https://pub.dev"
+      sha256: "2b9724f313622f2f3144b69a4820bb2db7a0a9eb0c14277d763f443ed58e04e6"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "7.0.1"
   fixnum:
     dependency: transitive
     description:
       name: fixnum
-      sha256: b6dc7065e46c974bc7c5f143080a6764ec7a4be6da1285ececdc37be96de53be
-      url: "https://pub.dev"
+      sha256: "6c15e1adca2bb3288a41b09e3dc4fb240a9ebcbff492f94e4d3450a438d84827"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.1.1"
   flutter:
@@ -395,7 +395,7 @@ packages:
     description:
       name: flutter_bloc
       sha256: b594505eac31a0518bdcb4b5b79573b8d9117b193cc80cc12e17d639b10aa27a
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "8.1.6"
   flutter_launcher_icons:
@@ -403,15 +403,15 @@ packages:
     description:
       name: flutter_launcher_icons
       sha256: "10f13781741a2e3972126fae08393d3c4e01fa4cd7473326b94b72cf594195e7"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.14.4"
   flutter_lints:
     dependency: "direct dev"
     description:
       name: flutter_lints
-      sha256: "3105dc8492f6183fb076ccf1f351ac3d60564bff92e20bfc4af9cc1651f4e7e1"
-      url: "https://pub.dev"
+      sha256: "2bf3b46e83325cf1327e3537b8d5ec223fbe9d8d6208498a277ff90cbdcfa950"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "6.0.0"
   flutter_markdown:
@@ -419,7 +419,7 @@ packages:
     description:
       name: flutter_markdown
       sha256: "04c4722cc36ec5af38acc38ece70d22d3c2123c61305d555750a091517bbe504"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.6.23"
   flutter_native_splash:
@@ -427,7 +427,7 @@ packages:
     description:
       name: flutter_native_splash
       sha256: "4fb9f4113350d3a80841ce05ebf1976a36de622af7d19aca0ca9a9911c7ff002"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.4.7"
   flutter_svg:
@@ -435,7 +435,7 @@ packages:
     description:
       name: flutter_svg
       sha256: "35882981abcbfb8c15b286f0cd690ff25bac12d95eff3e25ee207f37d4c42e7f"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.3.0"
   flutter_test:
@@ -448,7 +448,7 @@ packages:
     description:
       name: flutter_web_auth_2
       sha256: "8f9303471dcd96670878c9b7c0c4e14c37595b2add67465f6a868f17a5872dfc"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "5.0.3"
   flutter_web_auth_2_platform_interface:
@@ -456,7 +456,7 @@ packages:
     description:
       name: flutter_web_auth_2_platform_interface
       sha256: ba0fbba55bffb47242025f96852ad1ffba34bc451568f56ef36e613612baffab
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "5.0.0"
   flutter_web_plugins:
@@ -469,15 +469,15 @@ packages:
     description:
       name: fluttericon
       sha256: "252fa8043826e93d972a602497a260cb3d62b5aea6d045793e4381590f2c1e99"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.0.0"
   frontend_server_client:
     dependency: transitive
     description:
       name: frontend_server_client
-      sha256: f64a0333a82f30b0cca061bc3d143813a486dc086b574bfb233b7c1372427694
-      url: "https://pub.dev"
+      sha256: "20b9a34f5f855558558d5dfb86f9c20c455d2868434baed3b2e1549e9a933e7a"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "4.0.0"
   get_it:
@@ -485,23 +485,23 @@ packages:
     description:
       name: get_it
       sha256: d85128a5dae4ea777324730dc65edd9c9f43155c109d5cc0a69cab74139fbac1
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "7.7.0"
   glob:
     dependency: transitive
     description:
       name: glob
-      sha256: c3f1ee72c96f8f78935e18aa8cecced9ab132419e8625dc187e1c2408efc20de
-      url: "https://pub.dev"
+      sha256: "72c1ae5d261e5fac3d90637bf4dad11fd3f5635d29e0b418835ad4cc0be83833"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.1.3"
   graphs:
     dependency: transitive
     description:
       name: graphs
-      sha256: "741bbf84165310a68ff28fe9e727332eef1407342fca52759cb21ad8177bb8d0"
-      url: "https://pub.dev"
+      sha256: "52fc47953c5919c4f9e5f121ae984d118e5d98185ad3a8fd5b64555c5214556d"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.3.2"
   hooks:
@@ -509,55 +509,55 @@ packages:
     description:
       name: hooks
       sha256: "9a62a50b50b769a737bc0a8ff381f333529df3ab746b2f6b02e83760231455ba"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.0.2"
   html:
     dependency: transitive
     description:
       name: html
-      sha256: "6d1264f2dffa1b1101c25a91dff0dc2daee4c18e87cd8538729773c073dbf602"
-      url: "https://pub.dev"
+      sha256: "01e60a69257b79b1b6e08f134b370ee8fbfc1055eaa5d36a163aaa9b5fdde87c"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.15.6"
   http:
     dependency: transitive
     description:
       name: http
-      sha256: "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412"
-      url: "https://pub.dev"
+      sha256: "8628ce839226ce411a227267566ccc3147f3a24d6d66b63938b5fa48d9c405ae"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.6.0"
   http_multi_server:
     dependency: transitive
     description:
       name: http_multi_server
-      sha256: aa6199f908078bb1c5efb8d8638d4ae191aac11b311132c3ef48ce352fb52ef8
-      url: "https://pub.dev"
+      sha256: "6ce608f3b6416948c818f44bed864025df756f03c14b5989aa544ec087de5be5"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.2.2"
   http_parser:
     dependency: transitive
     description:
       name: http_parser
-      sha256: "178d74305e7866013777bab2c3d8726205dc5a4dd935297175b19a23a2e66571"
-      url: "https://pub.dev"
+      sha256: f38ffa72ab33b9a5f99ca9bdfbc65af6d52267760377788c4b04b06f1c1c06a1
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "4.1.2"
   image:
     dependency: transitive
     description:
       name: image
-      sha256: f9881ff4998044947ec38d098bc7c8316ae1186fa786eddffdb867b9bc94dfce
-      url: "https://pub.dev"
+      sha256: "1976370a4df3091bb0f72409c187ad1f9132a818bc6b95ca59c0bae1c75c688e"
+      url: "https://pub.tarazerp.ir"
     source: hosted
-    version: "4.8.0"
+    version: "4.9.2"
   injectable:
     dependency: "direct main"
     description:
       name: injectable
       sha256: "29559f7e3daebf0084597de86a825ae7f149d9e30264b7fbc71d1069ae82697d"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.6.0"
   injectable_generator:
@@ -565,7 +565,7 @@ packages:
     description:
       name: injectable_generator
       sha256: af403d76c7b18b4217335e0075e950cd0579fd7f8d7bd47ee7c85ada31680ba1
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.6.2"
   intl:
@@ -573,15 +573,15 @@ packages:
     description:
       name: intl
       sha256: "3bc132a9dbce73a7e4a21a17d06e1878839ffbf975568bc875c60537824b0c4d"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.18.1"
   io:
     dependency: transitive
     description:
       name: io
-      sha256: dfd5a80599cf0165756e3181807ed3e77daf6dd4137caaad72d0b7931597650b
-      url: "https://pub.dev"
+      sha256: c9d858f8ad26a8035ab6eb7095e42c061cb4c1488c4cdbc70bdb445ca9144eb1
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.0.5"
   jalali_table_calendar_plus:
@@ -589,7 +589,7 @@ packages:
     description:
       name: jalali_table_calendar_plus
       sha256: ce572963d0ac8e04444608f184fe2db301ef009d210985053f906b3e3df68e12
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.1.3"
   jni:
@@ -597,7 +597,7 @@ packages:
     description:
       name: jni
       sha256: f038e58b4dc2c9037f50e233175086337e0b305e356d28211bf55f21c504cbd3
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.0.3"
   jni_flutter:
@@ -605,7 +605,7 @@ packages:
     description:
       name: jni_flutter
       sha256: "7b717011ea40d04fd47c2731d3d1d36eb99eba3435c2753d62489e8c3c9991d5"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.0.2"
   jni_util:
@@ -613,23 +613,23 @@ packages:
     description:
       name: jni_util
       sha256: "1ba86da04a5f2bf18fde2edb235587e70c5b0fc5bd4ba955f46b00942c3fc35f"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.0.0"
   js:
     dependency: transitive
     description:
       name: js
-      sha256: "53385261521cc4a0c4658fd0ad07a7d14591cf8fc33abbceae306ddb974888dc"
-      url: "https://pub.dev"
+      sha256: "0b6ee9de42f96d550a7e3c408450bd4057f890dce8da5b5f924b7dca01a82e34"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.7.2"
   json_annotation:
     dependency: "direct main"
     description:
       name: json_annotation
-      sha256: "1ce844379ca14835a50d2f019a3099f419082cfdd231cd86a142af94dd5c6bb1"
-      url: "https://pub.dev"
+      sha256: "0471e485bb11a8ed4bd9818e0554673ef6e1e32ffe01ef336740d8482e273730"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "4.9.0"
   json_serializable:
@@ -637,31 +637,31 @@ packages:
     description:
       name: json_serializable
       sha256: ea1432d167339ea9b5bb153f0571d0039607a873d6e04e0117af043f14a1fd4b
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "6.8.0"
   leak_tracker:
     dependency: transitive
     description:
       name: leak_tracker
-      sha256: "33e2e26bdd85a0112ec15400c8cbffea70d0f9c3407491f672a2fad47915e2de"
-      url: "https://pub.dev"
+      sha256: "182f2b7b157b8f2504793e3ecd66b8a4e322e1698ef7ab00a9453ef047e95b10"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "11.0.2"
   leak_tracker_flutter_testing:
     dependency: transitive
     description:
       name: leak_tracker_flutter_testing
-      sha256: "1dbc140bb5a23c75ea9c4811222756104fbcd1a27173f0c34ca01e16bea473c1"
-      url: "https://pub.dev"
+      sha256: "33ba21dd2e0aebdb829b1c87817c37c0c8957fc2689837189305fd35acdd6f8a"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.0.10"
   leak_tracker_testing:
     dependency: transitive
     description:
       name: leak_tracker_testing
-      sha256: "8d5a2d49f4a66b49744b23b018848400d23e54caf9463f4eb20df3eb8acb2eb1"
-      url: "https://pub.dev"
+      sha256: "1c8c9f8288a8498abc17d86224b4ea6c54e2a74b7df272b580c7c35b7e94a0e9"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.0.2"
   lints:
@@ -669,7 +669,7 @@ packages:
     description:
       name: lints
       sha256: "12f842a479589fea194fe5c5a3095abc7be0c1f2ddfa9a0e76aed1dbd26a87df"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "6.1.0"
   logger:
@@ -677,15 +677,15 @@ packages:
     description:
       name: logger
       sha256: "25aee487596a6257655a1e091ec2ae66bc30e7af663592cc3a27e6591e05035c"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.7.0"
   logging:
     dependency: transitive
     description:
       name: logging
-      sha256: c8245ada5f1717ed44271ed1c26b8ce85ca3228fd2ffdb75468ab01979309d61
-      url: "https://pub.dev"
+      sha256: "127e09b93ceefa2e268a422288520511e468662778993ec12b5e51e8a0cb68c4"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.3.0"
   lottie:
@@ -693,7 +693,7 @@ packages:
     description:
       name: lottie
       sha256: "8b6359a7422167014aa73ce763fa133fb832065dcc0ac4d1dec1f603a5cef7d0"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.3.3"
   markdown:
@@ -701,47 +701,47 @@ packages:
     description:
       name: markdown
       sha256: ee85086ad7698b42522c6ad42fe195f1b9898e4d974a1af4576c1a3a176cada9
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "7.3.1"
   matcher:
     dependency: transitive
     description:
       name: matcher
-      sha256: dc58c723c3c24bf8d3e2d3ad3f2f9d7bd9cf43ec6feaa64181775e60190153f2
-      url: "https://pub.dev"
+      sha256: "3e55f41f496871210a7f6a0a8b890a00c7d5923ad80333adc1b8eb879629fc85"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.12.17"
   material_color_utilities:
     dependency: transitive
     description:
       name: material_color_utilities
-      sha256: f7142bb1154231d7ea5f96bc7bde4bda2a0945d2806bb11670e30b850d56bdec
-      url: "https://pub.dev"
+      sha256: a7dcfcdc9e0b40915490c1b0db9b28cf035db788e9aa43d3786c3ebb93c30498
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.11.1"
   meta:
     dependency: transitive
     description:
       name: meta
-      sha256: "23f08335362185a5ea2ad3a4e597f1375e78bce8a040df5c600c8d3552ef2394"
-      url: "https://pub.dev"
+      sha256: "4152ac43e97bc2d6293d8279044dfd69dc0ff993aa38dd0707120fa3692da3d9"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.17.0"
   mime:
     dependency: transitive
     description:
       name: mime
-      sha256: "41a20518f0cb1256669420fdba0cd90d21561e560ac240f26ef8322e45bb7ed6"
-      url: "https://pub.dev"
+      sha256: "2eb8c649b955456137a254994c2eafdbc70da6fdffac1b12613d9739a3d2bea3"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.0.0"
   nested:
     dependency: transitive
     description:
       name: nested
-      sha256: "03bac4c528c64c95c722ec99280375a6f2fc708eec17c7b3f07253b626cd2a20"
-      url: "https://pub.dev"
+      sha256: "804c4ca7b6a49f96415d0eab4481f985ea3cb28fd3ffdd25ac391b592a96115d"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.0.0"
   objective_c:
@@ -749,79 +749,79 @@ packages:
     description:
       name: objective_c
       sha256: b7fb95a6d9a4f009edd63dc5ac69f07420b23a16161c6dd8660290b59c602e8e
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "9.5.0"
   open_file:
     dependency: "direct main"
     description:
       name: open_file
-      sha256: b22decdae85b459eac24aeece48f33845c6f16d278a9c63d75c5355345ca236b
-      url: "https://pub.dev"
+      sha256: "6b209b7aa497259d2e471dce57aa7ed08985032bede11c29730837767b5f479d"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.5.11"
   open_file_android:
     dependency: transitive
     description:
       name: open_file_android
-      sha256: "58141fcaece2f453a9684509a7275f231ac0e3d6ceb9a5e6de310a7dff9084aa"
-      url: "https://pub.dev"
+      sha256: f15d640a145324307fb70f59a39021e422d0d84b32d965e87763646c3da36d88
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.0.6"
   open_file_ios:
     dependency: transitive
     description:
       name: open_file_ios
-      sha256: a5acd07ba1f304f807a97acbcc489457e1ad0aadff43c467987dd9eef814098f
-      url: "https://pub.dev"
+      sha256: "48a85c93fe31f76fb63eafad471de62bd9da3d32e3c7455e7a63101f040330ae"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.0.4"
   open_file_linux:
     dependency: transitive
     description:
       name: open_file_linux
-      sha256: d189f799eecbb139c97f8bc7d303f9e720954fa4e0fa1b0b7294767e5f2d7550
-      url: "https://pub.dev"
+      sha256: c80fb7d4f8eda2620d38f76e2e1fb340b4207f9d7c01cce4fa542d8ff822b3f0
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.0.5"
   open_file_mac:
     dependency: transitive
     description:
       name: open_file_mac
-      sha256: cd293f6750de6438ab2390513c99128ade8c974825d4d8128886d1cda8c64d01
-      url: "https://pub.dev"
+      sha256: "0bf3d719df50626ab7029776f2479b0c0552e7529d0193b648ae268ea6e4763a"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.0.4"
   open_file_platform_interface:
     dependency: transitive
     description:
       name: open_file_platform_interface
-      sha256: "101b424ca359632699a7e1213e83d025722ab668b9fd1412338221bf9b0e5757"
-      url: "https://pub.dev"
+      sha256: f12a8200ad1724739a376a8d2cb15c8fe121332a2717422771e1e801d01d49fa
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.0.3"
   open_file_web:
     dependency: transitive
     description:
       name: open_file_web
-      sha256: e3dbc9584856283dcb30aef5720558b90f88036360bd078e494ab80a80130c4f
-      url: "https://pub.dev"
+      sha256: f86b3e39460043dbf654f7507d4a6ce358a1fee1ad122cc82a250047cce2311e
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.0.4"
   open_file_windows:
     dependency: transitive
     description:
       name: open_file_windows
-      sha256: d26c31ddf935a94a1a3aa43a23f4fff8a5ff4eea395fe7a8cb819cf55431c875
-      url: "https://pub.dev"
+      sha256: a58035610a04060245c136d34e670e28ef27c1049d0bf3029dcdadfdd9dbf3bf
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.0.3"
   package_config:
     dependency: transitive
     description:
       name: package_config
-      sha256: f096c55ebb7deb7e384101542bfba8c52696c1b56fca2eb62827989ef2353bbc
-      url: "https://pub.dev"
+      sha256: bebe769c47c34d0846c5b4252c6d85b4c0d50c4e18bc816995fb4fc49d5fd1b8
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.2.0"
   package_info_plus:
@@ -829,31 +829,31 @@ packages:
     description:
       name: package_info_plus
       sha256: "468c26b4254ab01979fa5e4a98cb343ea3631b9acee6f21028997419a80e1a20"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "9.0.1"
   package_info_plus_platform_interface:
     dependency: transitive
     description:
       name: package_info_plus_platform_interface
-      sha256: "202a487f08836a592a6bd4f901ac69b3a8f146af552bbd14407b6b41e1c3f086"
-      url: "https://pub.dev"
+      sha256: ef03d889372e7ab7a7bf3505877d3cf06168d9e687bf1c45814fffaa2e095815
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.2.1"
   path:
     dependency: transitive
     description:
       name: path
-      sha256: "75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5"
-      url: "https://pub.dev"
+      sha256: f2ddc9037096de7b32a4343e48813d4641eae7f9d0359a058e412e3dac12ff97
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.9.1"
   path_parsing:
     dependency: transitive
     description:
       name: path_parsing
-      sha256: "883402936929eac138ee0a45da5b0f2c80f89913e6dc3bf77eb65b84b409c6ca"
-      url: "https://pub.dev"
+      sha256: "63732b2bd10c50d319a7023ee4399a799d2625fe49bd90e8b214a94f93301320"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.1.0"
   path_provider:
@@ -861,7 +861,7 @@ packages:
     description:
       name: path_provider
       sha256: a7f4874f987173da295a61c181b8ee71dab59b332a486b391babf26a1b884825
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.1.6"
   path_provider_android:
@@ -869,15 +869,15 @@ packages:
     description:
       name: path_provider_android
       sha256: "69cbd515a62b94d32a7944f086b2f82b4ac40a1d45bebfc00813a430ab2dabcd"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.3.1"
   path_provider_foundation:
     dependency: transitive
     description:
       name: path_provider_foundation
-      sha256: "2a376b7d6392d80cd3705782d2caa734ca4727776db0b6ec36ef3f1855197699"
-      url: "https://pub.dev"
+      sha256: "4531f82d97f2c308c7905637b7bd7b7fae3827085c2c728b0ddbca721c5581e1"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.6.0"
   path_provider_linux:
@@ -885,7 +885,7 @@ packages:
     description:
       name: path_provider_linux
       sha256: "58c2005f147315b11e9b4a7bc889cd5203e250cba8e3f012dae259b4972b5c16"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.2.2"
   path_provider_platform_interface:
@@ -893,15 +893,15 @@ packages:
     description:
       name: path_provider_platform_interface
       sha256: "484838772624c3a4b94f1e44a3e19897fee738f2d5c4ce448443b0417f7c9dda"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.1.3"
   path_provider_windows:
     dependency: transitive
     description:
       name: path_provider_windows
-      sha256: bd6f00dbd873bfb70d0761682da2b3a2c2fccc2b9e84c495821639601d81afe7
-      url: "https://pub.dev"
+      sha256: "13bee4bcd6cd297d699da6f6aa5d7a62cb1e12199002c24b1e4b7b8bfe1e75d4"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.3.0"
   persian_horizontal_date_picker:
@@ -909,7 +909,7 @@ packages:
     description:
       name: persian_horizontal_date_picker
       sha256: "5df949686e30849da5ea23eb977912be86a02c484e6b70d8de7c2168da6a2e92"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.0.0"
   petitparser:
@@ -917,31 +917,31 @@ packages:
     description:
       name: petitparser
       sha256: "91bd59303e9f769f108f8df05e371341b15d59e995e6806aefab827b58336675"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "7.0.2"
   platform:
     dependency: transitive
     description:
       name: platform
-      sha256: "5d6b1b0036a5f331ebc77c850ebc8506cbc1e9416c27e59b439f917a902a4984"
-      url: "https://pub.dev"
+      sha256: "872be4110138e562b6da10ccdc02a0e5d706f3029831847fd520f4a4a0a6c4fc"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.1.6"
   plugin_platform_interface:
     dependency: transitive
     description:
       name: plugin_platform_interface
-      sha256: "4820fbfdb9478b1ebae27888254d445073732dae3d6ea81f0b7e06d5dedc3f02"
-      url: "https://pub.dev"
+      sha256: "9791231257169a04f67ee2fdad587217c313b77e2476eda4cd7c76ed9c93b331"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.1.8"
   pool:
     dependency: transitive
     description:
       name: pool
-      sha256: "978783255c543aa3586a1b3c21f6e9d720eb315376a915872c61ef8b5c20177d"
-      url: "https://pub.dev"
+      sha256: "59dc3174486179e27c1957a2f5dc19120b12eea19df601e145359ec69425d1e0"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.5.2"
   posix:
@@ -949,39 +949,39 @@ packages:
     description:
       name: posix
       sha256: bc1bad54ad2b735816e31f8d4600cfde6c7839975085ddfbca48b6c9f7c4044e
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "6.5.2"
   provider:
     dependency: transitive
     description:
       name: provider
-      sha256: "4e82183fa20e5ca25703ead7e05de9e4cceed1fbd1eadc1ac3cb6f565a09f272"
-      url: "https://pub.dev"
+      sha256: "4d9e15ebe6a4d0a93d8acf22380b5de29d14eb8f31991d404b96600ef1e6db49"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "6.1.5+1"
   pub_semver:
     dependency: transitive
     description:
       name: pub_semver
-      sha256: "5bfcf68ca79ef689f8990d1160781b4bad40a3bd5e5218ad4076ddb7f4081585"
-      url: "https://pub.dev"
+      sha256: "37e0498a1ceb6a5245b98021dc2efe9fb681bade0d7ff00c824c2769785c26df"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.2.0"
   pubspec_parse:
     dependency: transitive
     description:
       name: pubspec_parse
-      sha256: "0560ba233314abbed0a48a2956f7f022cce7c3e1e73df540277da7544cad4082"
-      url: "https://pub.dev"
+      sha256: a50bcb10c65558dd8a3cb5eb325707f619c546e290ba7452672ca042faddcc9a
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.5.0"
   recase:
     dependency: transitive
     description:
       name: recase
-      sha256: e4eb4ec2dcdee52dcf99cb4ceabaffc631d7424ee55e56f280bc039737f89213
-      url: "https://pub.dev"
+      sha256: "66e974e215e2402f6807a086c8d3fbc63feb8364eaf7482d9668e40f99fb3c85"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "4.1.0"
   record_use:
@@ -989,39 +989,39 @@ packages:
     description:
       name: record_use
       sha256: "2551bd8eecfe95d14ae75f6021ad0248be5c27f138c2ec12fcb52b500b3ba1ed"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.6.0"
   responsive_framework:
     dependency: "direct main"
     description:
       name: responsive_framework
-      sha256: a8e1c13d4ba980c60cbf6fa1e9907cd60662bf2585184d7c96ca46c43de91552
-      url: "https://pub.dev"
+      sha256: a7f6e9ba329eea53d212ab50642889c56f75584da3e8fe92ce714b56ca184f3d
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.5.1"
   scroll_to_index:
     dependency: transitive
     description:
       name: scroll_to_index
-      sha256: b707546e7500d9f070d63e5acf74fd437ec7eeeb68d3412ef7b0afada0b4f176
-      url: "https://pub.dev"
+      sha256: f37ffd43439ab9957c3e695e1252aea9b283233752d04d559a55573b2d8c7939
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.0.1"
   scrollable_positioned_list:
     dependency: "direct main"
     description:
       name: scrollable_positioned_list
-      sha256: "1b54d5f1329a1e263269abc9e2543d90806131aa14fe7c6062a8054d57249287"
-      url: "https://pub.dev"
+      sha256: "708cc9c431d66a6564eda3d7ca2c54e1bff5ad81cf8e27fc86b4d939f3124c9b"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.3.8"
   shamsi_date:
     dependency: "direct main"
     description:
       name: shamsi_date
-      sha256: "0383fddc9bce91e9e08de0c909faf93c3ab3a0e532abd271fb0dcf5d0617487b"
-      url: "https://pub.dev"
+      sha256: "96ee24409426b3e39badefb0d2e9a833d640391ccf714368bfce18ec48b01294"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.1.1"
   share_plus:
@@ -1029,7 +1029,7 @@ packages:
     description:
       name: share_plus
       sha256: "223873d106614442ea6f20db5a038685cc5b32a2fba81cdecaefbbae0523f7fa"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "12.0.2"
   share_plus_platform_interface:
@@ -1037,7 +1037,7 @@ packages:
     description:
       name: share_plus_platform_interface
       sha256: "88023e53a13429bd65d8e85e11a9b484f49d4c190abbd96c7932b74d6927cc9a"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "6.1.0"
   shared_preferences:
@@ -1045,7 +1045,7 @@ packages:
     description:
       name: shared_preferences
       sha256: c3025c5534b01739267eb7d76959bbc25a6d10f6988e1c2a3036940133dd10bf
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.5.5"
   shared_preferences_android:
@@ -1053,23 +1053,23 @@ packages:
     description:
       name: shared_preferences_android
       sha256: e8d4762b1e2e8578fc4d0fd548cebf24afd24f49719c08974df92834565e2c53
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.4.23"
   shared_preferences_foundation:
     dependency: transitive
     description:
       name: shared_preferences_foundation
-      sha256: "4e7eaffc2b17ba398759f1151415869a34771ba11ebbccd1b0145472a619a64f"
-      url: "https://pub.dev"
+      sha256: "4a8d8e7c7a85f4a3c351cf9517dcb2abce89381f204a6d3a85eef72b2af95a67"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.5.6"
   shared_preferences_linux:
     dependency: transitive
     description:
       name: shared_preferences_linux
-      sha256: "580abfd40f415611503cae30adf626e6656dfb2f0cee8f465ece7b6defb40f2f"
-      url: "https://pub.dev"
+      sha256: "8bacf89e0554c453c7b692a1477cf2667a992acffa98dc6e6159579dbb3e2011"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.4.1"
   shared_preferences_platform_interface:
@@ -1077,39 +1077,39 @@ packages:
     description:
       name: shared_preferences_platform_interface
       sha256: "649dc798a33931919ea356c4305c2d1f81619ea6e92244070b520187b5140ef9"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.4.2"
   shared_preferences_web:
     dependency: transitive
     description:
       name: shared_preferences_web
-      sha256: c49bd060261c9a3f0ff445892695d6212ff603ef3115edbb448509d407600019
-      url: "https://pub.dev"
+      sha256: "3ad2c8b8d9bb6bd60aee9b3a35148bd2ce9de513ecdb794d18b78ba5c9100a0e"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.4.3"
   shared_preferences_windows:
     dependency: transitive
     description:
       name: shared_preferences_windows
-      sha256: "94ef0f72b2d71bc3e700e025db3710911bd51a71cefb65cc609dd0d9a982e3c1"
-      url: "https://pub.dev"
+      sha256: "8776f819f57ca5fe4bb9e2e3436753b655b0ec3e97bf187ac578ee9d8d7e2edb"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.4.1"
   shelf:
     dependency: transitive
     description:
       name: shelf
-      sha256: e7dd780a7ffb623c57850b33f43309312fc863fb6aa3d276a754bb299839ef12
-      url: "https://pub.dev"
+      sha256: "28716bcb5f3a6c844d856de423b2f7948468dfbcd02e71ed5ae5872a2dc63698"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.4.2"
   shelf_web_socket:
     dependency: transitive
     description:
       name: shelf_web_socket
-      sha256: cc36c297b52866d203dbf9332263c94becc2fe0ceaa9681d07b6ef9807023b67
-      url: "https://pub.dev"
+      sha256: e92be98ed0e493951da02df902f1df74f36a6d4c7b0efd490e6f697596d8ec99
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.0.1"
   sky_engine:
@@ -1122,7 +1122,7 @@ packages:
     description:
       name: source_gen
       sha256: "14658ba5f669685cd3d63701d01b31ea748310f7ab854e471962670abcf57832"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.5.0"
   source_helper:
@@ -1130,7 +1130,7 @@ packages:
     description:
       name: source_helper
       sha256: "86d247119aedce8e63f4751bd9626fc9613255935558447569ad42f9f5b48b3c"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.3.5"
   source_span:
@@ -1138,71 +1138,71 @@ packages:
     description:
       name: source_span
       sha256: "56a02f1f4cd1a2d96303c0144c93bd6d909eea6bee6bf5a0e0b685edbd4c47ab"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.10.2"
   stack_trace:
     dependency: transitive
     description:
       name: stack_trace
-      sha256: "8b27215b45d22309b5cddda1aa2b19bdfec9df0e765f2de506401c071d38d1b1"
-      url: "https://pub.dev"
+      sha256: "0037d7a0e3e3c9a547c7f29661d086af41d5cc0d59951e9760647339c17da7e7"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.12.1"
   stream_channel:
     dependency: transitive
     description:
       name: stream_channel
-      sha256: "969e04c80b8bcdf826f8f16579c7b14d780458bd97f56d107d3950fdbeef059d"
-      url: "https://pub.dev"
+      sha256: "85021f7502ce19ba9bc6022b046e00d70b3b7dbc2531fbfe719ac917de9e4cad"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.1.4"
   stream_transform:
     dependency: transitive
     description:
       name: stream_transform
-      sha256: ad47125e588cfd37a9a7f86c7d6356dde8dfe89d071d293f80ca9e9273a33871
-      url: "https://pub.dev"
+      sha256: d23b6891ab09f81eb1f202baa536bd7eb5863d5a8db7b6e7e27dff473fc7ee6c
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.1.1"
   string_scanner:
     dependency: transitive
     description:
       name: string_scanner
-      sha256: "921cd31725b72fe181906c6a94d987c78e3b98c2e205b397ea399d4054872b43"
-      url: "https://pub.dev"
+      sha256: e636974dffeaf897e85e534ac4def377a2b520ee3f663ddd132f7f66e75c3d6d
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.4.1"
   term_glyph:
     dependency: transitive
     description:
       name: term_glyph
-      sha256: "7f554798625ea768a7518313e58f83891c7f5024f88e46e7182a4558850a4b8e"
-      url: "https://pub.dev"
+      sha256: d6ea57eeb1944bea325d29cc207d3c2a24b254350100eb6663f5d0eba12ecc3b
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.2.2"
   test_api:
     dependency: transitive
     description:
       name: test_api
-      sha256: ab2726c1a94d3176a45960b6234466ec367179b87dd74f1611adb1f3b5fb9d55
-      url: "https://pub.dev"
+      sha256: "7fc3d82280e692673987b561379ecc9cea63e4ccd5b61c376623feffbea95123"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.7.7"
   timing:
     dependency: transitive
     description:
       name: timing
-      sha256: "62ee18aca144e4a9f29d212f5a4c6a053be252b895ab14b5821996cff4ed90fe"
-      url: "https://pub.dev"
+      sha256: c32677c3a133f8ead489d7321f41607f845d9ee871067610b85fb1bfdb6f0d74
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.0.2"
   typed_data:
     dependency: transitive
     description:
       name: typed_data
-      sha256: f9049c039ebfeb4cf7a7104a675823cd72dba8297f264b6637062516699fa006
-      url: "https://pub.dev"
+      sha256: c48a2ee9c76c41db079cd9fd6a403900ba7452f9a2138376a8fdc30ad1c61731
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.4.0"
   universal_html:
@@ -1210,7 +1210,7 @@ packages:
     description:
       name: universal_html
       sha256: c0bcae5c733c60f26c7dfc88b10b0fd27cbcc45cb7492311cdaa6067e21c9cd4
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.3.0"
   universal_io:
@@ -1218,15 +1218,15 @@ packages:
     description:
       name: universal_io
       sha256: f63cbc48103236abf48e345e07a03ce5757ea86285ed313a6a032596ed9301e2
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.3.1"
   url_launcher:
     dependency: "direct main"
     description:
       name: url_launcher
-      sha256: f6a7e5c4835bb4e3026a04793a4199ca2d14c739ec378fdfe23fc8075d0439f8
-      url: "https://pub.dev"
+      sha256: b5bc871e750858c37ae2a5b15dca7dcbe635f7dbe4731a7d81f72c07f9c85f27
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "6.3.2"
   url_launcher_android:
@@ -1234,7 +1234,7 @@ packages:
     description:
       name: url_launcher_android
       sha256: "17bc677f0b301615530dd1d67e0a9828cafa2d0b6b6eae4cd3679b7eac4a273c"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "6.3.30"
   url_launcher_ios:
@@ -1242,31 +1242,31 @@ packages:
     description:
       name: url_launcher_ios
       sha256: "580fe5dfb51671ae38191d316e027f6b76272b026370708c2d898799750a02b0"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "6.4.1"
   url_launcher_linux:
     dependency: transitive
     description:
       name: url_launcher_linux
-      sha256: d5e14138b3bc193a0f63c10a53c94b91d399df0512b1f29b94a043db7482384a
-      url: "https://pub.dev"
+      sha256: "8e7065947317eb9c517be35fac9006f404312667fe2efafb82fa112db5a7e522"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.2.2"
   url_launcher_macos:
     dependency: transitive
     description:
       name: url_launcher_macos
-      sha256: "368adf46f71ad3c21b8f06614adb38346f193f3a59ba8fe9a2fd74133070ba18"
-      url: "https://pub.dev"
+      sha256: "470a69b362e0ec8ab1536ac09b2b6fe2d3396b974e92e27dc77212a6bf11c315"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.2.5"
   url_launcher_platform_interface:
     dependency: transitive
     description:
       name: url_launcher_platform_interface
-      sha256: "552f8a1e663569be95a8190206a38187b531910283c3e982193e4f2733f01029"
-      url: "https://pub.dev"
+      sha256: "1aea827384f054435297d53a034c184fd99db2230a1cea4893988e05a915a3ed"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.3.2"
   url_launcher_web:
@@ -1274,15 +1274,15 @@ packages:
     description:
       name: url_launcher_web
       sha256: "85c81589622fbc87c1c683aaea164d3604a7777495a79d91e39ffcdec39ddb34"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.4.3"
   url_launcher_windows:
     dependency: transitive
     description:
       name: url_launcher_windows
-      sha256: "712c70ab1b99744ff066053cbe3e80c73332b38d46e5e945c98689b2e66fc15f"
-      url: "https://pub.dev"
+      sha256: d6537433e0e78b49e7ccc36d53bcb2ac183cd169e7c7033455efc4aedf500a4e
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.1.5"
   url_strategy:
@@ -1290,7 +1290,7 @@ packages:
     description:
       name: url_strategy
       sha256: "6eff69fa0900b731a23552b38b54389f399d247dbb0998f2cbdf25bef6790a7c"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.3.0"
   uuid:
@@ -1298,7 +1298,7 @@ packages:
     description:
       name: uuid
       sha256: "9b129329f58692f6e6578329498a8fe9fbe98f090beb764ffbb8ee2eadd01dcd"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "4.6.0"
   validators:
@@ -1306,7 +1306,7 @@ packages:
     description:
       name: validators
       sha256: "884515951f831a9c669a41ed6c4d3c61c2a0e8ec6bca761a4480b28e99cecf5d"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.0.0"
   vcard_vcf:
@@ -1314,7 +1314,7 @@ packages:
     description:
       name: vcard_vcf
       sha256: "9a4db41749197fd0dfbd10fa334dca6b0c89aaeb96395b20214feca0da10dcca"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.1.5"
   vector_graphics:
@@ -1322,15 +1322,15 @@ packages:
     description:
       name: vector_graphics
       sha256: "9d0e3b9cb16542ad660daee871e726a10d13a93b7b5391677c3160e8f5e83935"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.2.3"
   vector_graphics_codec:
     dependency: transitive
     description:
       name: vector_graphics_codec
-      sha256: "99fd9fbd34d9f9a32efd7b6a6aae14125d8237b10403b422a6a6dfeac2806146"
-      url: "https://pub.dev"
+      sha256: c8d48bce3de431d67265a1231696a8efb9c1df0eff48fec3b90ec10eab82f717
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.1.13"
   vector_graphics_compiler:
@@ -1338,71 +1338,71 @@ packages:
     description:
       name: vector_graphics_compiler
       sha256: "4dca4feb77dc3ec7f6e27e49c53241eb8217f55e4f9b12599a27f8903bca5682"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.3.0"
   vector_math:
     dependency: transitive
     description:
       name: vector_math
-      sha256: d530bd74fea330e6e364cda7a85019c434070188383e1cd8d9777ee586914c5b
-      url: "https://pub.dev"
+      sha256: e2f2aa37c4ef504cba572a93f01bcf389ac10489c6e499ee5d122d274a375077
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.2.0"
   vm_service:
     dependency: transitive
     description:
       name: vm_service
-      sha256: "0016aef94fc66495ac78af5859181e3f3bf2026bd8eecc72b9565601e19ab360"
-      url: "https://pub.dev"
+      sha256: "5f37239c4851efcef929cea7824e76df7f2f0970aef85d66bbc430afa40e72f0"
+      url: "https://pub.tarazerp.ir"
     source: hosted
-    version: "15.2.0"
+    version: "15.3.0"
   watcher:
     dependency: transitive
     description:
       name: watcher
-      sha256: "1398c9f081a753f9226febe8900fce8f7d0a67163334e1c94a2438339d79d635"
-      url: "https://pub.dev"
+      sha256: "8a94cf2a70187ba61b1f0bca7086c41a7f040fc79326001d4b288f941eb99e3c"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.2.1"
   web:
     dependency: transitive
     description:
       name: web
-      sha256: "868d88a33d8a87b18ffc05f9f030ba328ffefba92d6c127917a2ba740f9cfe4a"
-      url: "https://pub.dev"
+      sha256: "5c6c9073f204d3015d106b3ab6c93034dc477d2158c338d3471b309869344662"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.1.1"
   web_socket:
     dependency: transitive
     description:
       name: web_socket
-      sha256: "34d64019aa8e36bf9842ac014bb5d2f5586ca73df5e4d9bf5c936975cae6982c"
-      url: "https://pub.dev"
+      sha256: b92a00d7fcda27c7dedac1a791c71d339b07cb5cf017fd4a8b33bbb75e5e7efd
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.0.1"
   web_socket_channel:
     dependency: transitive
     description:
       name: web_socket_channel
-      sha256: d645757fb0f4773d602444000a8131ff5d48c9e47adfe9772652dd1a4f2d45c8
-      url: "https://pub.dev"
+      sha256: "6667904561e743b61cf97e7863f2e2779c90e12dab423459d2902733be5d885d"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.0.3"
   win32:
     dependency: transitive
     description:
       name: win32
-      sha256: d7cb55e04cd34096cd3a79b3330245f54cb96a370a1c27adb3c84b917de8b08e
-      url: "https://pub.dev"
+      sha256: "7cc19e92e3776614ca652c55d1cf334238055d852813e8a9475b89d05f4998b5"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "5.15.0"
   win32_registry:
     dependency: transitive
     description:
       name: win32_registry
-      sha256: "6f1b564492d0147b330dd794fee8f512cec4977957f310f9951b5f9d83618dae"
-      url: "https://pub.dev"
+      sha256: "2782c238205f098041b74e8a06ee6e9d385fcb1023086cfb6cd5ea44c1552604"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "2.1.0"
   window_to_front:
@@ -1410,7 +1410,7 @@ packages:
     description:
       name: window_to_front
       sha256: "14fad8984db4415e2eeb30b04bb77140b180e260d6cb66b26de126a8657a9241"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.0.4"
   wolt_modal_sheet:
@@ -1418,33 +1418,33 @@ packages:
     description:
       name: wolt_modal_sheet
       sha256: "03e28e39dd4de44dc58a7c623877488a89ca3b41a62fc3e70bfc86b64be067d6"
-      url: "https://pub.dev"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "0.11.0"
   xdg_directories:
     dependency: transitive
     description:
       name: xdg_directories
-      sha256: "7a3f37b05d989967cdddcbb571f1ea834867ae2faa29725fd085180e0883aa15"
-      url: "https://pub.dev"
+      sha256: "8987dd98547b7293f302283e3bee2d95e21e53fd0e461078055fead776f35445"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "1.1.0"
   xml:
     dependency: transitive
     description:
       name: xml
-      sha256: "971043b3a0d3da28727e40ed3e0b5d18b742fa5a68665cca88e74b7876d5e025"
-      url: "https://pub.dev"
+      sha256: "04b1f2076d7abecbb3fcfca8582ce8c2ddf181ceae4b4b9df6e353de2288b1fd"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "6.6.1"
   yaml:
     dependency: transitive
     description:
       name: yaml
-      sha256: b9da305ac7c39faa3f030eccd175340f968459dae4af175130b3fc47e40d76ce
-      url: "https://pub.dev"
+      sha256: "29c45dfe7e1f2e41542ea57c46e59843e647f67c73c1d516b05fa6104b910c34"
+      url: "https://pub.tarazerp.ir"
     source: hosted
     version: "3.1.3"
 sdks:
-  dart: ">=3.10.9 <4.0.0"
+  dart: ">=3.10.3 <4.0.0"
   flutter: ">=3.38.4"
