@@ -1,0 +1,205 @@
+name: Deploy Profile Web App
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: 'JSON payload built by the admin app (bucket creds + SEO links/text)'
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      # فقط payload‌ای که از اپ اومده رو parse می‌کنه؛ هیچ تماسی با
+      # Appwrite نمی‌گیره. آدرس عکس‌ها/فایل‌ها همینجا برای مراحل بعدی
+      # به‌صورت output آماده می‌شن.
+      - name: 🧩 Parse payload from app
+        id: fetch
+        env:
+          PAYLOAD_JSON: ${{ github.event.inputs.payload }}
+        run: |
+          python3 - <<'PYEOF'
+          import os, json
+
+          payload = json.loads(os.environ["PAYLOAD_JSON"])
+
+          if payload.get("accessKey" if False else "access_key"):
+              print(f"::add-mask::{payload['access_key']}")
+          if payload.get("secret_key"):
+              print(f"::add-mask::{payload['secret_key']}")
+
+          def out(name, value):
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  safe = str(value or "").replace("\n", " ").replace("\r", " ")
+                  f.write(f"{name}={safe}\n")
+
+          out("profile_id", payload.get("profile_id", ""))
+
+          out("access_key", payload.get("access_key", ""))
+          out("secret_key", payload.get("secret_key", ""))
+          out("bucket_endpoint", payload.get("bucket_endpoint", ""))
+          out("bucket_name", payload.get("bucket_name", ""))
+
+          out("launcher_icon", payload.get("launcher_icon", ""))
+          out("splash_light", payload.get("splash_light", ""))
+          out("splash_dark", payload.get("splash_dark", ""))
+
+          out("google_verification_url", payload.get("google_verification_url", ""))
+          out("robots_url", payload.get("robots_url", ""))
+          out("sitemap_url", payload.get("sitemap_url", ""))
+
+          # کل payload رو نگه می‌داریم برای مرحله‌ی تزریق SEO/manifest
+          with open("seo_data.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f, ensure_ascii=False)
+          PYEOF
+
+      - name: 🐦 Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: 📦 Install dependencies
+        run: flutter pub get
+
+      # عکس‌ها همیشه در همین مسیرهای ثابت ذخیره می‌شن، چون pubspec.yaml
+      # از قبل به این مسیرها اشاره می‌کند — نیازی به ادیت pubspec در runtime نیست.
+      - name: 🖼️ Download branding images (from links sent by the app)
+        run: |
+          mkdir -p assets/image
+          curl -fsSL "${{ steps.fetch.outputs.launcher_icon }}" -o assets/image/link_tm_luncher.png
+          curl -fsSL "${{ steps.fetch.outputs.splash_light }}" -o assets/image/logo_bg_tm_light.png
+          curl -fsSL "${{ steps.fetch.outputs.splash_dark }}" -o assets/image/logo_bg_tm_dark.png
+
+      - name: 🎨 Generate launcher icons
+        run: dart run flutter_launcher_icons:main
+
+      - name: 💦 Generate native splash
+        run: dart run flutter_native_splash:create
+
+      - name: 🔨 Build Flutter Web
+        run: flutter build web --release
+
+      - name: 📝 Inject SEO tags + build manifest.json
+        run: |
+          python3 - <<'PYEOF'
+          import json, re, html as html_lib
+
+          with open("seo_data.json", encoding="utf-8") as f:
+              seo = json.load(f)
+
+          def esc(v):
+              return html_lib.escape(str(v or ""), quote=True)
+
+          title = seo.get("seo_title") or seo.get("display_name") or "TmLinks"
+          description = seo.get("seo_description") or seo.get("description") or ""
+          canonical = seo.get("canonical_url") or seo.get("profile_url") or ""
+          brand = seo.get("brand_name") or seo.get("display_name") or "TmLinks"
+
+          index_path = "build/web/index.html"
+          with open(index_path, encoding="utf-8") as f:
+              content = f.read()
+
+          content = re.sub(
+              r"<title>.*?</title>",
+              f"<title>{esc(title)}</title>",
+              content,
+              count=1,
+          )
+
+          jsonld = {
+              "@context": "https://schema.org",
+              "@type": "Person",
+              "name": seo.get("display_name", ""),
+              "alternateName": seo.get("alternate_names", ""),
+              "jobTitle": seo.get("job_title", ""),
+              "url": seo.get("profile_url", ""),
+              "knowsAbout": seo.get("knows_about", ""),
+          }
+
+          extra_tags = (
+              f'\n<meta name="description" content="{esc(description)}">'
+              f'\n<link rel="canonical" href="{esc(canonical)}">'
+              f'\n<meta property="og:title" content="{esc(title)}">'
+              f'\n<meta property="og:description" content="{esc(description)}">'
+              f'\n<meta property="og:url" content="{esc(canonical)}">'
+              f'\n<script type="application/ld+json">\n'
+              f'{json.dumps(jsonld, ensure_ascii=False)}'
+              f'\n</script>\n'
+          )
+          content = content.replace("</head>", extra_tags + "</head>")
+
+          with open(index_path, "w", encoding="utf-8") as f:
+              f.write(content)
+
+          manifest = {
+              "name": brand,
+              "short_name": (seo.get("display_name") or brand)[:15],
+              "start_url": "/",
+              "display": "standalone",
+              "background_color": "#0f1115",
+              "theme_color": "#0f1115",
+              "orientation": "portrait",
+              "description": description,
+              "prefer_related_applications": False,
+              "icons": [
+                  {"src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "icons/Icon-512.png", "sizes": "512x512", "type": "image/png"},
+                  {"src": "icons/Icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+                  {"src": "icons/Icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+              ],
+          }
+          with open("build/web/manifest.json", "w", encoding="utf-8") as f:
+              json.dump(manifest, f, ensure_ascii=False, indent=2)
+          PYEOF
+
+      - name: 📄 Fetch SEO verification / robots / sitemap files (from links sent by the app)
+        run: |
+          set -e
+          GV="${{ steps.fetch.outputs.google_verification_url }}"
+          RB="${{ steps.fetch.outputs.robots_url }}"
+          SM="${{ steps.fetch.outputs.sitemap_url }}"
+          [ -n "$GV" ] && curl -fsSL "$GV" -o "build/web/$(basename "$GV")" || echo "no google verification file"
+          [ -n "$RB" ] && curl -fsSL "$RB" -o "build/web/robots.txt" || echo "no robots.txt"
+          [ -n "$SM" ] && curl -fsSL "$SM" -o "build/web/sitemap.xml" || echo "no sitemap.xml"
+
+      - name: 📥 Install rclone
+        run: curl https://rclone.org/install.sh | sudo bash
+
+      - name: ⚙️ Configure rclone
+        run: |
+          # هر پیشوند http(s):// احتمالی رو پاک می‌کنیم تا اگه مقدار
+          # ذخیره‌شده تو Appwrite خودش با https:// شروع بشه، دوبار
+          # تکرار نشه (باعث خطای "dial tcp: lookup https" میشه).
+          RAW_ENDPOINT="${{ steps.fetch.outputs.bucket_endpoint }}"
+          CLEAN_ENDPOINT="${RAW_ENDPOINT#https://}"
+          CLEAN_ENDPOINT="${CLEAN_ENDPOINT#http://}"
+
+          mkdir -p ~/.config/rclone
+          {
+            echo "[arvancloud]"
+            echo "type = s3"
+            echo "provider = Other"
+            echo "env_auth = false"
+            echo "access_key_id = ${{ steps.fetch.outputs.access_key }}"
+            echo "secret_access_key = ${{ steps.fetch.outputs.secret_key }}"
+            echo "endpoint = https://$CLEAN_ENDPOINT"
+            echo "acl = public-read"
+          } > ~/.config/rclone/rclone.conf
+
+      - name: ☁️ Sync to ArvanCloud
+        timeout-minutes: 10
+        run: |
+          rclone sync build/web/ "arvancloud:${{ steps.fetch.outputs.bucket_name }}" \
+            --progress \
+            -vv \
+            --s3-no-check-bucket \
+            --retries 2 \
+            --low-level-retries 3
+
+      - name: ✅ Done
+        run: |
+          echo "🚀 Deployed profile ${{ steps.fetch.outputs.profile_id }} to https://${{ steps.fetch.outputs.bucket_name }}.${{ steps.fetch.outputs.bucket_endpoint }}"
