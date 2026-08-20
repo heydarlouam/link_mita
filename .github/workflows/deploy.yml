@@ -39,16 +39,23 @@ jobs:
           echo "env_auth = false" >> ~/.config/rclone/rclone.conf
           echo "access_key_id = ${{ secrets.ARVAN_ACCESS_KEY }}" >> ~/.config/rclone/rclone.conf
           echo "secret_access_key = ${{ secrets.ARVAN_SECRET_KEY }}" >> ~/.config/rclone/rclone.conf
-          echo "endpoint = https://s3.ir-tbz-sh1.arvanstorage.ir" >> ~/.config/rclone/rclone.conf
+          echo "endpoint = https://hot.ir-central1.arvanstorage.ir" >> ~/.config/rclone/rclone.conf
           echo "acl = public-read" >> ~/.config/rclone/rclone.conf
 
+      - name: 🔍 Test rclone connection (debug)
+        run: |
+          timeout 30 rclone lsd arvancloud:fuckinsheets -vv || echo "⚠️ Connection test failed or timed out — see log above"
+
       - name: ☁️ Sync to ArvanCloud
+        timeout-minutes: 5
         run: |
           rclone sync build/web/ arvancloud:fuckinsheets \
             --progress \
-            --verbose \
-            --checksum
+            -vv \
+            --s3-no-check-bucket \
+            --retries 2 \
+            --low-level-retries 3
 
       - name: ✅ Done
         run: |
-          echo "🚀 Deployed to: https://fuckinsheets.hot-website.ir-central1.arvanstorage.ir"
+          echo "🚀 Deployed to: https://fuckinsheets.hot.ir-central1.arvanstorage.ir"
