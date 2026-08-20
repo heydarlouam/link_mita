@@ -1,0 +1,56 @@
+name: Deploy to ArvanCloud
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      - name: 🐦 Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.x'
+          channel: 'stable'
+
+      - name: 📦 Install dependencies
+        run: flutter pub get
+
+      - name: 🔨 Build Flutter Web
+        run: |
+          flutter build web \
+            --release \
+            --web-renderer canvaskit
+
+      - name: 📥 Install rclone
+        run: |
+          curl https://rclone.org/install.sh | sudo bash
+
+      - name: ⚙️ Configure rclone
+        run: |
+          mkdir -p ~/.config/rclone
+          echo "[arvancloud]" > ~/.config/rclone/rclone.conf
+          echo "type = s3" >> ~/.config/rclone/rclone.conf
+          echo "provider = Other" >> ~/.config/rclone/rclone.conf
+          echo "env_auth = false" >> ~/.config/rclone/rclone.conf
+          echo "access_key_id = ${{ secrets.ARVAN_ACCESS_KEY }}" >> ~/.config/rclone/rclone.conf
+          echo "secret_access_key = ${{ secrets.ARVAN_SECRET_KEY }}" >> ~/.config/rclone/rclone.conf
+          echo "endpoint = https://s3.ir-tbz-sh1.arvanstorage.ir" >> ~/.config/rclone/rclone.conf
+          echo "acl = public-read" >> ~/.config/rclone/rclone.conf
+
+      - name: ☁️ Sync to ArvanCloud
+        run: |
+          rclone sync build/web/ arvancloud:fuckinsheets \
+            --progress \
+            --verbose \
+            --checksum
+
+      - name: ✅ Done
+        run: |
+          echo "🚀 Deployed to: https://fuckinsheets.hot-website.ir-central1.arvanstorage.ir"
