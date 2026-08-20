@@ -94,166 +94,57 @@ jobs:
           def esc(v):
               return html_lib.escape(str(v or ""), quote=True)
 
-          def to_list(v):
-              if isinstance(v, list):
-                  return v
-              if isinstance(v, str):
-                  try:
-                      parsed = json.loads(v)
-                      if isinstance(parsed, list):
-                          return parsed
-                  except:
-                      pass
-                  return [v]
-              return []
-
-          # ==== استخراج مقادیر با fallback ====
           title = seo.get("seo_title") or seo.get("display_name") or "TmLinks"
           description = seo.get("seo_description") or seo.get("description") or ""
           canonical = seo.get("canonical_url") or seo.get("profile_url") or ""
           brand = seo.get("brand_name") or seo.get("display_name") or "TmLinks"
-          display_name = seo.get("display_name") or ""
-          location = seo.get("location") or ""
-          job_title = seo.get("job_title") or ""
-          alternate_names = to_list(seo.get("alternate_names") or seo.get("alternateName") or [])
-          search_terms = to_list(seo.get("search_terms") or [])
-          knows_about = to_list(seo.get("knows_about") or [])
-          profile_url = seo.get("profile_url") or ""
-          profile_id = seo.get("profile_id") or ""
-          seo_description = seo.get("seo_description") or ""
-          seo_title = seo.get("seo_title") or ""
 
-          # اصلاح profile_url اگر با https:// شروع نشده باشد
-          if profile_url and not profile_url.startswith(("http://", "https://")):
-              profile_url = "https://" + profile_url
-
-          # اصلاح canonical اگر با https:// شروع نشده باشد
-          if canonical and not canonical.startswith(("http://", "https://")):
-              canonical = "https://" + canonical
-
-          # ==== خواندن فایل index.html ====
           index_path = "build/web/index.html"
           with open(index_path, encoding="utf-8") as f:
               content = f.read()
 
-          # ==== جایگزینی title ====
           content = re.sub(
               r"<title>.*?</title>",
-              f"<title>{esc(seo_title or title)}</title>",
+              f"<title>{esc(title)}</title>",
               content,
               count=1,
           )
 
-          # ==== ساخت JSON-LD کامل ====
           jsonld = {
               "@context": "https://schema.org",
               "@type": "Person",
-              "name": display_name or brand,
+              "name": seo.get("display_name", ""),
+              "alternateName": seo.get("alternate_names", ""),
+              "jobTitle": seo.get("job_title", ""),
+              "url": seo.get("profile_url", ""),
+              "knowsAbout": seo.get("knows_about", ""),
           }
-          
-          if alternate_names:
-              jsonld["alternateName"] = alternate_names
-          if job_title:
-              jsonld["jobTitle"] = job_title
-          if profile_url:
-              jsonld["url"] = profile_url
-          if knows_about:
-              jsonld["knowsAbout"] = knows_about
-          if location:
-              jsonld["address"] = {
-                  "@type": "PostalAddress",
-                  "addressLocality": location
-              }
-          if profile_id:
-              jsonld["identifier"] = {
-                  "@type": "PropertyValue",
-                  "propertyID": "profile_id",
-                  "value": profile_id
-              }
 
-          # ==== ساخت متا تگ‌های اضافی ====
-          extra_tags = []
-
-          # متا تگ‌های اصلی
-          extra_tags.append(f'<meta name="description" content="{esc(seo_description or description)}">')
-          extra_tags.append(f'<link rel="canonical" href="{esc(canonical or profile_url)}">')
-          
-          # Open Graph
-          extra_tags.append(f'<meta property="og:title" content="{esc(seo_title or title)}">')
-          extra_tags.append(f'<meta property="og:description" content="{esc(seo_description or description)}">')
-          extra_tags.append(f'<meta property="og:url" content="{esc(canonical or profile_url)}">')
-          extra_tags.append(f'<meta property="og:site_name" content="{esc(display_name or brand)}">')
-          extra_tags.append(f'<meta property="og:locale" content="fa_IR">')
-          extra_tags.append(f'<meta property="og:type" content="profile">')
-
-          # Twitter Cards
-          extra_tags.append(f'<meta name="twitter:card" content="summary">')
-          extra_tags.append(f'<meta name="twitter:title" content="{esc(seo_title or title)}">')
-          extra_tags.append(f'<meta name="twitter:description" content="{esc(seo_description or description)}">')
-
-          # ===== فیلدهای گمشده اضافه شدند =====
-          
-          # 1. location
-          if location:
-              extra_tags.append(f'<meta name="location" content="{esc(location)}">')
-              extra_tags.append(f'<meta name="geo.placename" content="{esc(location)}">')
-          
-          # 2. displayName (به عنوان author)
-          if display_name:
-              extra_tags.append(f'<meta name="author" content="{esc(display_name)}">')
-          
-          # 3. searchTerms (به عنوان keywords)
-          if search_terms:
-              keywords = ", ".join(search_terms)
-              extra_tags.append(f'<meta name="keywords" content="{esc(keywords)}">')
-          
-          # 4. profileUrl (تکمیل شده با https)
-          if profile_url:
-              extra_tags.append(f'<meta name="profile-url" content="{esc(profile_url)}">')
-          
-          # 5. jobTitle
-          if job_title:
-              extra_tags.append(f'<meta name="job-title" content="{esc(job_title)}">')
-          
-          # 6. brandName
-          if brand:
-              extra_tags.append(f'<meta name="brand" content="{esc(brand)}">')
-          
-          # 7. profile_id (برای ردیابی)
-          if profile_id:
-              extra_tags.append(f'<meta name="profile-id" content="{esc(profile_id)}">')
-
-          # اضافه کردن JSON-LD
-          extra_tags.append(
-              f'<script type="application/ld+json">\n'
-              f'{json.dumps(jsonld, ensure_ascii=False, indent=2)}'
-              f'\n</script>'
+          extra_tags = (
+              f'\n<meta name="description" content="{esc(description)}">'
+              f'\n<link rel="canonical" href="{esc(canonical)}">'
+              f'\n<meta property="og:title" content="{esc(title)}">'
+              f'\n<meta property="og:description" content="{esc(description)}">'
+              f'\n<meta property="og:url" content="{esc(canonical)}">'
+              f'\n<script type="application/ld+json">\n'
+              f'{json.dumps(jsonld, ensure_ascii=False)}'
+              f'\n</script>\n'
           )
+          content = content.replace("</head>", extra_tags + "</head>")
 
-          # ==== تزریق به head ====
-          content = content.replace("</head>", "\n".join(extra_tags) + "\n</head>")
-
-          # ==== ذخیره فایل ====
           with open(index_path, "w", encoding="utf-8") as f:
               f.write(content)
 
-          # ============================================================
-          # ==== ساخت manifest.json با اطلاعات کامل‌تر ====
-          # ============================================================
-          
           manifest = {
-              "name": display_name or brand,
-              "short_name": (display_name or brand)[:15],
+              "name": brand,
+              "short_name": (seo.get("display_name") or brand)[:15],
               "start_url": "/",
               "display": "standalone",
               "background_color": "#0f1115",
               "theme_color": "#0f1115",
               "orientation": "portrait",
-              "description": seo_description or description,
+              "description": description,
               "prefer_related_applications": False,
-              "lang": "fa-IR",
-              "dir": "rtl",
-              "categories": ["business", "portfolio", "technology"],
               "icons": [
                   {"src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png"},
                   {"src": "icons/Icon-512.png", "sizes": "512x512", "type": "image/png"},
@@ -261,128 +152,54 @@ jobs:
                   {"src": "icons/Icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
               ],
           }
-
-          # اضافه کردن screenshot ها به manifest اگر وجود داشته باشند
-          screenshots = seo.get("screenshots") or seo.get("screenshot_urls") or []
-          if screenshots:
-              manifest["screenshots"] = [
-                  {"src": s, "type": "image/png", "sizes": "1080x1920"}
-                  for s in screenshots[:2]
-              ]
-
-          # اضافه کردن scope اگر مشخص شده باشد
-          scope = seo.get("scope") or "/"
-          if scope:
-              manifest["scope"] = scope
-
           with open("build/web/manifest.json", "w", encoding="utf-8") as f:
               json.dump(manifest, f, ensure_ascii=False, indent=2)
+          PYEOF
 
-          # ============================================================
-          # ==== ایجاد فایل _headers برای ArvanCloud ====
-          # ============================================================
-          headers_content = """/*
-  Content-Type: text/html; charset=utf-8
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  X-Frame-Options: DENY
-  X-XSS-Protection: 1; mode=block
+      - name: 📄 Fetch SEO verification / robots / sitemap files (from links sent by the app)
+        run: |
+          set -e
+          GV="${{ steps.fetch.outputs.google_verification_url }}"
+          RB="${{ steps.fetch.outputs.robots_url }}"
+          SM="${{ steps.fetch.outputs.sitemap_url }}"
+          [ -n "$GV" ] && curl -fsSL "$GV" -o "build/web/$(basename "$GV")" || echo "no google verification file"
+          [ -n "$RB" ] && curl -fsSL "$RB" -o "build/web/robots.txt" || echo "no robots.txt"
+          [ -n "$SM" ] && curl -fsSL "$SM" -o "build/web/sitemap.xml" || echo "no sitemap.xml"
 
-  /*.json
-Content-Type: application/json; charset=utf-8
-  
-  /*.xml
-Content-Type: application/xml; charset=utf-8
-  
-  /*.txt
-Content-Type: text/plain; charset=utf-8
-  
-  /*.js
-Content-Type: application/javascript; charset=utf-8
-  
-  /*.css
-Content-Type: text/css; charset=utf-8
-  
-  /*.png
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.jpg
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.jpeg
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.svg
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.ico
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.woff
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.woff2
-Cache-Control: public, max-age=31536000, immutable
-  """
-          with open("build/web/_headers", "w", encoding="utf-8") as f:
-                           f.write(headers_content)
-  
-  # ============================================================
-  # ==== ایجاد فایل _redirects برای مدیریت مسیرها ====
-  # ============================================================
-                           redirects_content = """# Redirect all routes to index.html for SPA
-  /*  /index.html  200
-  """
-          with open("build/web/_redirects", "w", encoding="utf-8") as f:
-                           f.write(redirects_content)
-                           
-                           print("✅ SEO tags, manifest.json, _headers, and _redirects injected successfully")
-                           PYEOF
+      - name: 📥 Install rclone
+        run: curl https://rclone.org/install.sh | sudo bash
 
-                           - name: 📄 Fetch SEO verification / robots / sitemap files (from links sent by the app)
-                             run: |
-                               set -e
-                               GV="${{ steps.fetch.outputs.google_verification_url }}"
-                               RB="${{ steps.fetch.outputs.robots_url }}"
-                               SM="${{ steps.fetch.outputs.sitemap_url }}"
-                               [ -n "$GV" ] && curl -fsSL "$GV" -o "build/web/$(basename "$GV")" || echo "no google verification file"
-                               [ -n "$RB" ] && curl -fsSL "$RB" -o "build/web/robots.txt" || echo "no robots.txt"
-                               [ -n "$SM" ] && curl -fsSL "$SM" -o "build/web/sitemap.xml" || echo "no sitemap.xml"
+      - name: ⚙️ Configure rclone
+        run: |
+          # هر پیشوند http(s):// احتمالی رو پاک می‌کنیم تا اگه مقدار
+          # ذخیره‌شده تو Appwrite خودش با https:// شروع بشه، دوبار
+          # تکرار نشه (باعث خطای "dial tcp: lookup https" میشه).
+          RAW_ENDPOINT="${{ steps.fetch.outputs.bucket_endpoint }}"
+          CLEAN_ENDPOINT="${RAW_ENDPOINT#https://}"
+          CLEAN_ENDPOINT="${CLEAN_ENDPOINT#http://}"
 
-                           - name: 📥 Install rclone
-                             run: curl https://rclone.org/install.sh | sudo bash
+          mkdir -p ~/.config/rclone
+          {
+            echo "[arvancloud]"
+            echo "type = s3"
+            echo "provider = Other"
+            echo "env_auth = false"
+            echo "access_key_id = ${{ steps.fetch.outputs.access_key }}"
+            echo "secret_access_key = ${{ steps.fetch.outputs.secret_key }}"
+            echo "endpoint = https://$CLEAN_ENDPOINT"
+            echo "acl = public-read"
+          } > ~/.config/rclone/rclone.conf
 
-                           - name: ⚙️ Configure rclone
-                             run: |
-                               # هر پیشوند http(s):// احتمالی رو پاک می‌کنیم تا اگه مقدار
-                               # ذخیره‌شده تو Appwrite خودش با https:// شروع بشه، دوبار
-                               # تکرار نشه (باعث خطای "dial tcp: lookup https" میشه).
-                               RAW_ENDPOINT="${{ steps.fetch.outputs.bucket_endpoint }}"
-                               CLEAN_ENDPOINT="${RAW_ENDPOINT#https://}"
-                               CLEAN_ENDPOINT="${CLEAN_ENDPOINT#http://}"
-                               
-                               mkdir -p ~/.config/rclone
-                               {
-                                 echo "[arvancloud]"
-                                 echo "type = s3"
-                                 echo "provider = Other"
-                                 echo "env_auth = false"
-                                 echo "access_key_id = ${{ steps.fetch.outputs.access_key }}"
-                                 echo "secret_access_key = ${{ steps.fetch.outputs.secret_key }}"
-                                 echo "endpoint = https://$CLEAN_ENDPOINT"
-                                 echo "acl = public-read"
-                               } > ~/.config/rclone/rclone.conf
+      - name: ☁️ Sync to ArvanCloud
+        timeout-minutes: 10
+        run: |
+          rclone sync build/web/ "arvancloud:${{ steps.fetch.outputs.bucket_name }}" \
+            --progress \
+            -vv \
+            --s3-no-check-bucket \
+            --retries 2 \
+            --low-level-retries 3
 
-                           - name: ☁️ Sync to ArvanCloud
-                             timeout-minutes: 10
-                             run: |
-                               rclone sync build/web/ "arvancloud:${{ steps.fetch.outputs.bucket_name }}" \
-                                 --progress \
-                                 -vv \
-                                 --s3-no-check-bucket \
-                                 --retries 2 \
-                                 --low-level-retries 3
-
-                           - name: ✅ Done
-                             run: |
-                               echo "🚀 Deployed profile ${{ steps.fetch.outputs.profile_id }} to https://${{ steps.fetch.outputs.bucket_name }}.${{ steps.fetch.outputs.bucket_endpoint }}"
+      - name: ✅ Done
+        run: |
+          echo "🚀 Deployed profile ${{ steps.fetch.outputs.profile_id }} to https://${{ steps.fetch.outputs.bucket_name }}.${{ steps.fetch.outputs.bucket_endpoint }}"
