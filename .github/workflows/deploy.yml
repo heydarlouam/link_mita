@@ -283,98 +283,98 @@ jobs:
   X-Frame-Options: DENY
   X-XSS-Protection: 1; mode=block
 
-  /*.json
-Content-Type: application/json; charset=utf-8
-  
-  /*.xml
-Content-Type: application/xml; charset=utf-8
-  
-  /*.txt
-Content-Type: text/plain; charset=utf-8
-  
-  /*.js
-Content-Type: application/javascript; charset=utf-8
-  
-  /*.css
-Content-Type: text/css; charset=utf-8
-  
-  /*.png
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.jpg
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.jpeg
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.svg
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.ico
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.woff
-Cache-Control: public, max-age=31536000, immutable
-  
-  /*.woff2
-Cache-Control: public, max-age=31536000, immutable
-  """
+/*.json
+  Content-Type: application/json; charset=utf-8
+
+/*.xml
+  Content-Type: application/xml; charset=utf-8
+
+/*.txt
+  Content-Type: text/plain; charset=utf-8
+
+/*.js
+  Content-Type: application/javascript; charset=utf-8
+
+/*.css
+  Content-Type: text/css; charset=utf-8
+
+/*.png
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.jpeg
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.svg
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.ico
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.woff
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+"""
           with open("build/web/_headers", "w", encoding="utf-8") as f:
-                           f.write(headers_content)
-  
-  # ============================================================
-  # ==== ایجاد فایل _redirects برای مدیریت مسیرها ====
-  # ============================================================
-                           redirects_content = """# Redirect all routes to index.html for SPA
-  /*  /index.html  200
-  """
+              f.write(headers_content)
+
+          # ============================================================
+          # ==== ایجاد فایل _redirects برای مدیریت مسیرها ====
+          # ============================================================
+          redirects_content = """# Redirect all routes to index.html for SPA
+/*  /index.html  200
+"""
           with open("build/web/_redirects", "w", encoding="utf-8") as f:
-                           f.write(redirects_content)
-                           
-                           print("✅ SEO tags, manifest.json, _headers, and _redirects injected successfully")
-                           PYEOF
+              f.write(redirects_content)
 
-                           - name: 📄 Fetch SEO verification / robots / sitemap files (from links sent by the app)
-                             run: |
-                               set -e
-                               GV="${{ steps.fetch.outputs.google_verification_url }}"
-                               RB="${{ steps.fetch.outputs.robots_url }}"
-                               SM="${{ steps.fetch.outputs.sitemap_url }}"
-                               [ -n "$GV" ] && curl -fsSL "$GV" -o "build/web/$(basename "$GV")" || echo "no google verification file"
-                               [ -n "$RB" ] && curl -fsSL "$RB" -o "build/web/robots.txt" || echo "no robots.txt"
-                               [ -n "$SM" ] && curl -fsSL "$SM" -o "build/web/sitemap.xml" || echo "no sitemap.xml"
+          print("✅ SEO tags, manifest.json, _headers, and _redirects injected successfully")
+          PYEOF
 
-                           - name: 📥 Install rclone
-                             run: curl https://rclone.org/install.sh | sudo bash
+      - name: 📄 Fetch SEO verification / robots / sitemap files (from links sent by the app)
+        run: |
+          set -e
+          GV="${{ steps.fetch.outputs.google_verification_url }}"
+          RB="${{ steps.fetch.outputs.robots_url }}"
+          SM="${{ steps.fetch.outputs.sitemap_url }}"
+          [ -n "$GV" ] && curl -fsSL "$GV" -o "build/web/$(basename "$GV")" || echo "no google verification file"
+          [ -n "$RB" ] && curl -fsSL "$RB" -o "build/web/robots.txt" || echo "no robots.txt"
+          [ -n "$SM" ] && curl -fsSL "$SM" -o "build/web/sitemap.xml" || echo "no sitemap.xml"
 
-                           - name: ⚙️ Configure rclone
-                             run: |
-                               RAW_ENDPOINT="${{ steps.fetch.outputs.bucket_endpoint }}"
-                               CLEAN_ENDPOINT="${RAW_ENDPOINT#https://}"
-                               CLEAN_ENDPOINT="${CLEAN_ENDPOINT#http://}"
-                               
-                               mkdir -p ~/.config/rclone
-                               {
-                                 echo "[arvancloud]"
-                                 echo "type = s3"
-                                 echo "provider = Other"
-                                 echo "env_auth = false"
-                                 echo "access_key_id = ${{ steps.fetch.outputs.access_key }}"
-                                 echo "secret_access_key = ${{ steps.fetch.outputs.secret_key }}"
-                                 echo "endpoint = https://$CLEAN_ENDPOINT"
-                                 echo "acl = public-read"
-                               } > ~/.config/rclone/rclone.conf
+      - name: 📥 Install rclone
+        run: curl https://rclone.org/install.sh | sudo bash
 
-                           - name: ☁️ Sync to ArvanCloud
-                             timeout-minutes: 10
-                             run: |
-                               rclone sync build/web/ "arvancloud:${{ steps.fetch.outputs.bucket_name }}" \
-                                 --progress \
-                                 -vv \
-                                 --s3-no-check-bucket \
-                                 --retries 2 \
-                                 --low-level-retries 3
+      - name: ⚙️ Configure rclone
+        run: |
+          RAW_ENDPOINT="${{ steps.fetch.outputs.bucket_endpoint }}"
+          CLEAN_ENDPOINT="${RAW_ENDPOINT#https://}"
+          CLEAN_ENDPOINT="${CLEAN_ENDPOINT#http://}"
 
-                           - name: ✅ Done
-                             run: |
-                               echo "🚀 Deployed profile ${{ steps.fetch.outputs.profile_id }} to https://${{ steps.fetch.outputs.bucket_name }}.${{ steps.fetch.outputs.bucket_endpoint }}"
+          mkdir -p ~/.config/rclone
+          {
+            echo "[arvancloud]"
+            echo "type = s3"
+            echo "provider = Other"
+            echo "env_auth = false"
+            echo "access_key_id = ${{ steps.fetch.outputs.access_key }}"
+            echo "secret_access_key = ${{ steps.fetch.outputs.secret_key }}"
+            echo "endpoint = https://$CLEAN_ENDPOINT"
+            echo "acl = public-read"
+          } > ~/.config/rclone/rclone.conf
+
+      - name: ☁️ Sync to ArvanCloud
+        timeout-minutes: 10
+        run: |
+          rclone sync build/web/ "arvancloud:${{ steps.fetch.outputs.bucket_name }}" \
+            --progress \
+            -vv \
+            --s3-no-check-bucket \
+            --retries 2 \
+            --low-level-retries 3
+
+      - name: ✅ Done
+        run: |
+          echo "🚀 Deployed profile ${{ steps.fetch.outputs.profile_id }} to https://${{ steps.fetch.outputs.bucket_name }}.${{ steps.fetch.outputs.bucket_endpoint }}"
