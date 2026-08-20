@@ -24,8 +24,7 @@ jobs:
       - name: 🔨 Build Flutter Web
         run: |
           flutter build web \
-            --release \
-            --web-renderer canvaskit
+            --release
 
       - name: 📥 Install rclone
         run: |
