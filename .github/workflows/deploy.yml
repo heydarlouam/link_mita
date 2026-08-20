@@ -171,6 +171,13 @@ jobs:
 
       - name: ⚙️ Configure rclone
         run: |
+          # هر پیشوند http(s):// احتمالی رو پاک می‌کنیم تا اگه مقدار
+          # ذخیره‌شده تو Appwrite خودش با https:// شروع بشه، دوبار
+          # تکرار نشه (باعث خطای "dial tcp: lookup https" میشه).
+          RAW_ENDPOINT="${{ steps.fetch.outputs.bucket_endpoint }}"
+          CLEAN_ENDPOINT="${RAW_ENDPOINT#https://}"
+          CLEAN_ENDPOINT="${CLEAN_ENDPOINT#http://}"
+
           mkdir -p ~/.config/rclone
           {
             echo "[arvancloud]"
@@ -179,7 +186,7 @@ jobs:
             echo "env_auth = false"
             echo "access_key_id = ${{ steps.fetch.outputs.access_key }}"
             echo "secret_access_key = ${{ steps.fetch.outputs.secret_key }}"
-            echo "endpoint = https://${{ steps.fetch.outputs.bucket_endpoint }}"
+            echo "endpoint = https://$CLEAN_ENDPOINT"
             echo "acl = public-read"
           } > ~/.config/rclone/rclone.conf
 
