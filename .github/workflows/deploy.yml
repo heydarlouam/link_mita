@@ -161,14 +161,6 @@ jobs:
               flags=re.IGNORECASE
           )
 
-          # Remove all existing theme-color tags
-          content = re.sub(
-              r'<meta\s+(?:id=["\'][^"\']+["\']\s+)?name=["\']theme-color["\'][^>]*>',
-              '',
-              content,
-              flags=re.IGNORECASE
-          )
-
           # ==== Replace title ====
           content = re.sub(
               r"<title>.*?</title>",
