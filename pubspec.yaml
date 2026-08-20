@@ -76,16 +76,16 @@ flutter_native_splash:
 flutter_launcher_icons:
 
   # مسیر درست - توجه به "image" نه "images"
-  image_path: "assets/image/frozencoffee.png"
+  image_path: "assets/image/link_tm_luncher.png.png"
 
   web:
     generate: true
-    image_path: "assets/image/frozencoffee.png"
+    image_path: "assets/image/link_tm_luncher.png.png"
     background_color: "#0f1115"
     theme_color: "#0f1115"
     favicon:
       generate: true
-      image_path: "assets/image/frozencoffee.png"
+      image_path: "assets/image/link_tm_luncher.png.png"
       background_color: "#0f1115"
 flutter:
   uses-material-design: false
