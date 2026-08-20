@@ -112,7 +112,6 @@ jobs:
           description = seo.get("description") or ""
           location = seo.get("location") or ""
           profile_url = seo.get("profile_url") or ""
-          seo_title = seo.get("seo_title") or display_name
           seo_description = seo.get("seo_description") or description
           canonical = seo.get("canonical_url") or profile_url
           alternate_names = to_list(seo.get("alternate_names") or [])
@@ -161,10 +160,18 @@ jobs:
               flags=re.IGNORECASE
           )
 
-          # ==== Replace title ====
+          # Remove all existing theme-color tags
+          content = re.sub(
+              r'<meta\s+(?:id=["\'][^"\']+["\']\s+)?name=["\']theme-color["\'][^>]*>',
+              '',
+              content,
+              flags=re.IGNORECASE
+          )
+
+          # ==== Replace title with display_name ====
           content = re.sub(
               r"<title>.*?</title>",
-              f"<title>{esc(seo_title)}</title>",
+              f"<title>{esc(display_name)}</title>",
               content,
               count=1,
           )
@@ -209,7 +216,7 @@ jobs:
           )
 
           # Open Graph
-          extra_tags.append(f'<meta property="og:title" content="{esc(seo_title)}">')
+          extra_tags.append(f'<meta property="og:title" content="{esc(display_name)}">')
           extra_tags.append(f'<meta property="og:description" content="{esc(seo_description)}">')
           extra_tags.append(f'<meta property="og:url" content="{esc(canonical or profile_url)}">')
           extra_tags.append(f'<meta property="og:site_name" content="{esc(display_name or brand)}">')
@@ -218,7 +225,7 @@ jobs:
 
           # Twitter Cards
           extra_tags.append(f'<meta name="twitter:card" content="summary">')
-          extra_tags.append(f'<meta name="twitter:title" content="{esc(seo_title)}">')
+          extra_tags.append(f'<meta name="twitter:title" content="{esc(display_name)}">')
           extra_tags.append(f'<meta name="twitter:description" content="{esc(seo_description)}">')
 
           # Author
