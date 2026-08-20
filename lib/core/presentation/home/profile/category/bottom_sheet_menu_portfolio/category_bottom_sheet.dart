@@ -281,7 +281,8 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
           final isSelected = selectedId == category.$id;
 
           // ✅ فقط نام دسته‌بندی رو بررسی می‌کنیم، اگر نباشه نمایش نمیده
-          final hasName = _isValid(category.name_fa);
+          // final hasName = _isValid(category.name_fa);
+          final hasName = StringUtils.isValid(category.name_fa);
           if (!hasName) return const SizedBox.shrink();
 
           return GestureDetector(
@@ -368,25 +369,34 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
       ),
     );
   }
-  bool _isValid(String? value) {
-    if (value == null) return false;
-    final v = value.trim();
-    if (v.isEmpty) return false;
-    final u = v.toUpperCase();
-    if (u == 'NULL' || u == 'UNDEFINED') return false;
-    return true;
-  }
+  // bool _isValid(String? value) {
+  //   if (value == null) return false;
+  //   final v = value.trim();
+  //   if (v.isEmpty) return false;
+  //   final u = v.toUpperCase();
+  //   if (u == 'NULL' || u == 'UNDEFINED') return false;
+  //   return true;
+  // }
 
+  // bool _hasPrice(CategoryItemModel item) {
+  //   if (!_isValid(item.price)) return false;
   bool _hasPrice(CategoryItemModel item) {
-    if (!_isValid(item.price)) return false;
+    if (!StringUtils.isValid(item.price)) return false;
     final digits = item.price!.replaceAll(RegExp(r'[^0-9]'), '');
     return digits.isNotEmpty && digits != '0';
   }
 
+  // bool _isImageOnly(CategoryItemModel item) {
+  //   final hasImage = _isValid(item.image_url);
+  //   final hasText =
+  //       _isValid(item.title) || _isValid(item.description) || _hasPrice(item);
+  //   return hasImage && !hasText;
+  // }
   bool _isImageOnly(CategoryItemModel item) {
-    final hasImage = _isValid(item.image_url);
-    final hasText =
-        _isValid(item.title) || _isValid(item.description) || _hasPrice(item);
+    final hasImage = StringUtils.isValid(item.image_url);
+    final hasText = StringUtils.isValid(item.title) ||
+        StringUtils.isValid(item.description) ||
+        _hasPrice(item);
     return hasImage && !hasText;
   }
   Widget _buildToggleButton({
@@ -577,8 +587,8 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
   Widget _buildPureGrid(BuildContext context, CategoryState state) {
     final colorScheme = Theme.of(context).colorScheme;
     final itemsWithImage =
-    state.categoryItems.where((e) => _isValid(e.image_url)).toList();
-
+    // state.categoryItems.where((e) => _isValid(e.image_url)).toList();
+    state.categoryItems.where((e) => StringUtils.isValid(e.image_url)).toList();
     if (itemsWithImage.isEmpty) {
       return Expanded(
         child: Center(
@@ -707,10 +717,14 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
   Widget _buildItemCard(BuildContext context, CategoryItemModel item) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    final hasPrice = _isValid(item.price) && item.price != '0';
-    final hasDescription = _isValid(item.description);
-    final hasImage = _isValid(item.image_url);
-    final hasTitle = _isValid(item.title);
+    // final hasPrice = _isValid(item.price) && item.price != '0';
+    // final hasDescription = _isValid(item.description);
+    // final hasImage = _isValid(item.image_url);
+    // final hasTitle = _isValid(item.title);
+    final hasPrice = StringUtils.isValid(item.price) && item.price != '0';
+    final hasDescription = StringUtils.isValid(item.description);
+    final hasImage = StringUtils.isValid(item.image_url);
+    final hasTitle = StringUtils.isValid(item.title);
 
     if (!hasTitle && !hasDescription && !hasPrice && !hasImage) {
       return const SizedBox.shrink();
@@ -912,21 +926,19 @@ class CategoryItemDetail extends StatelessWidget {
     );
   }
 
-  // ✅ متد کمکی برای بررسی null یا خالی بودن
-  bool _isValid(String? value) {
-    return value != null && value.isNotEmpty && value != 'NULL';
-  }
+  // // ✅ متد کمکی برای بررسی null یا خالی بودن
+  // bool _isValid(String? value) {
+  //   return value != null && value.isNotEmpty && value != 'NULL';
+  // }
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    // ✅ بررسی‌ها
-    final hasPrice = _isValid(item.price) && item.price != '0';
-    final hasLink = _isValid(item.click_url);
-    final hasDescription = _isValid(item.description);
-    final hasImage = _isValid(item.image_url);
-
+    final hasPrice = StringUtils.isValid(item.price) && item.price != '0';
+    final hasLink = StringUtils.isValid(item.click_url);
+    final hasDescription = StringUtils.isValid(item.description);
+    final hasImage = StringUtils.isValid(item.image_url);
     return Container(
       height: MediaQuery.of(context).size.height * 0.85,
       decoration: BoxDecoration(
@@ -959,7 +971,8 @@ class CategoryItemDetail extends StatelessWidget {
             if (hasImage) const SizedBox(height: 20),
 
             // ✅ عنوان - فقط اگر وجود داشته باشد
-            if (_isValid(item.title))
+            // if (_isValid(item.title))
+            if (StringUtils.isValid(item.title))
               Text(
                 item.title!,
                 style: TextStyle(
@@ -970,8 +983,8 @@ class CategoryItemDetail extends StatelessWidget {
                 textAlign: TextAlign.right,
               ),
 
-            if (_isValid(item.title)) const SizedBox(height: 12),
-
+            // if (_isValid(item.title)) const SizedBox(height: 12),
+            if (StringUtils.isValid(item.title)) const SizedBox(height: 12),
             // ✅ برچسب قیمت - فقط اگر وجود داشته باشد
             if (hasPrice)
               Wrap(
@@ -1226,7 +1239,7 @@ class _ImageWithNaturalSizeState extends State<_ImageWithNaturalSize> {
           width: double.infinity,
           height: finalHeight,
           fit: BoxFit.contain,
-          errorBuilder: (_, _, ___) => Container(
+          errorBuilder: (context, error, stackTrace) => Container(
             height: 250,
             decoration: BoxDecoration(
               color: colorScheme.surfaceVariant,
@@ -1241,5 +1254,17 @@ class _ImageWithNaturalSizeState extends State<_ImageWithNaturalSize> {
         ),
       ),
     );
+  }
+}
+
+
+class StringUtils {
+  static bool isValid(String? value) {
+    if (value == null) return false;
+    final v = value.trim();
+    if (v.isEmpty) return false;
+    final u = v.toUpperCase();
+    if (u == 'NULL' || u == 'UNDEFINED') return false;
+    return true;
   }
 }
