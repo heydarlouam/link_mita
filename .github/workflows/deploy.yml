@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       payload:
-        description: 'JSON payload built by the admin app (bucket creds + SEO links/text)'
+        description: 'JSON payload built by the admin app'
         required: true
 
 jobs:
@@ -14,7 +14,7 @@ jobs:
       - name: 📥 Checkout code
         uses: actions/checkout@v4
 
-      - name: 🧩 Parse payload from app
+      - name: 🧩 Parse payload
         id: fetch
         env:
           PAYLOAD_JSON: ${{ github.event.inputs.payload }}
@@ -24,7 +24,8 @@ jobs:
 
           payload = json.loads(os.environ["PAYLOAD_JSON"])
 
-          if payload.get("accessKey" if False else "access_key"):
+          # Mask sensitive data
+          if payload.get("access_key"):
               print(f"::add-mask::{payload['access_key']}")
           if payload.get("secret_key"):
               print(f"::add-mask::{payload['secret_key']}")
@@ -34,21 +35,24 @@ jobs:
                   safe = str(value or "").replace("\n", " ").replace("\r", " ")
                   f.write(f"{name}={safe}\n")
 
+          # ==== Bucket credentials ====
           out("profile_id", payload.get("profile_id", ""))
-
           out("access_key", payload.get("access_key", ""))
           out("secret_key", payload.get("secret_key", ""))
           out("bucket_endpoint", payload.get("bucket_endpoint", ""))
           out("bucket_name", payload.get("bucket_name", ""))
 
+          # ==== Images ====
           out("launcher_icon", payload.get("launcher_icon", ""))
           out("splash_light", payload.get("splash_light", ""))
           out("splash_dark", payload.get("splash_dark", ""))
 
+          # ==== SEO files ====
           out("google_verification_url", payload.get("google_verification_url", ""))
           out("robots_url", payload.get("robots_url", ""))
           out("sitemap_url", payload.get("sitemap_url", ""))
 
+          # Save full payload for SEO injection
           with open("seo_data.json", "w", encoding="utf-8") as f:
               json.dump(payload, f, ensure_ascii=False)
           PYEOF
@@ -101,7 +105,7 @@ jobs:
                   return [v]
               return []
 
-          # ==== استخراج مقادیر ====
+          # ==== Extract values ====
           display_name = seo.get("display_name") or ""
           brand = seo.get("brand_name") or display_name
           job_title = seo.get("job_title") or ""
@@ -114,18 +118,18 @@ jobs:
           alternate_names = to_list(seo.get("alternate_names") or [])
           knows_about = to_list(seo.get("knows_about") or [])
 
-          # اصلاح URL
+          # Fix URLs
           if profile_url and not profile_url.startswith(("http://", "https://")):
               profile_url = "https://" + profile_url
           if canonical and not canonical.startswith(("http://", "https://")):
               canonical = "https://" + canonical
 
-          # ==== خواندن index.html ====
+          # ==== Read index.html ====
           index_path = "build/web/index.html"
           with open(index_path, encoding="utf-8") as f:
               content = f.read()
 
-          # ==== جایگزینی title ====
+          # ==== Replace title ====
           content = re.sub(
               r"<title>.*?</title>",
               f"<title>{esc(seo_title)}</title>",
@@ -133,7 +137,7 @@ jobs:
               count=1,
           )
 
-          # ==== ساخت JSON-LD ====
+          # ==== Build JSON-LD ====
           jsonld = {
               "@context": "https://schema.org",
               "@type": "Person",
@@ -153,14 +157,14 @@ jobs:
                   "addressLocality": location
               }
 
-          # ==== ساخت متا تگ‌ها (بدون موارد اضافی) ====
+          # ==== Build meta tags ====
           extra_tags = []
 
-          # متا تگ‌های ضروری
+          # Essential meta tags
           extra_tags.append(f'<meta name="description" content="{esc(seo_description)}">')
           extra_tags.append(f'<link rel="canonical" href="{esc(canonical or profile_url)}">')
           
-          # Open Graph (ضروری)
+          # Open Graph
           extra_tags.append(f'<meta property="og:title" content="{esc(seo_title)}">')
           extra_tags.append(f'<meta property="og:description" content="{esc(seo_description)}">')
           extra_tags.append(f'<meta property="og:url" content="{esc(canonical or profile_url)}">')
@@ -168,14 +172,12 @@ jobs:
           extra_tags.append(f'<meta property="og:locale" content="fa_IR">')
           extra_tags.append(f'<meta property="og:type" content="profile">')
 
-          # Twitter Cards (مفید برای اشتراک‌گذاری)
+          # Twitter Cards
           extra_tags.append(f'<meta name="twitter:card" content="summary">')
           extra_tags.append(f'<meta name="twitter:title" content="{esc(seo_title)}">')
           extra_tags.append(f'<meta name="twitter:description" content="{esc(seo_description)}">')
 
-          # فقط فیلدهای استاندارد و مفید
-          if location:
-              extra_tags.append(f'<meta name="geo.placename" content="{esc(location)}">')
+          # Author
           if display_name:
               extra_tags.append(f'<meta name="author" content="{esc(display_name)}">')
 
@@ -186,13 +188,13 @@ jobs:
               f'\n</script>'
           )
 
-          # ==== تزریق به head ====
+          # Inject into head
           content = content.replace("</head>", "\n".join(extra_tags) + "\n</head>")
 
           with open(index_path, "w", encoding="utf-8") as f:
               f.write(content)
 
-          # ==== ساخت manifest.json ====
+          # ==== Build manifest.json ====
           manifest = {
               "name": display_name or brand,
               "short_name": (display_name or brand)[:15],
@@ -228,16 +230,16 @@ jobs:
           with open("build/web/manifest.json", "w", encoding="utf-8") as f:
               json.dump(manifest, f, ensure_ascii=False, indent=2)
 
-          print("✅ SEO tags and manifest.json injected successfully")
+          print("✅ SEO tags and manifest.json injected")
           PYEOF
 
-      - name: 📄 Fetch SEO verification / robots / sitemap files
+      - name: 📄 Fetch SEO files
         run: |
           set -e
           GV="${{ steps.fetch.outputs.google_verification_url }}"
           RB="${{ steps.fetch.outputs.robots_url }}"
           SM="${{ steps.fetch.outputs.sitemap_url }}"
-          [ -n "$GV" ] && curl -fsSL "$GV" -o "build/web/$(basename "$GV")" || echo "no google verification file"
+          [ -n "$GV" ] && curl -fsSL "$GV" -o "build/web/$(basename "$GV")" || echo "no google verification"
           [ -n "$RB" ] && curl -fsSL "$RB" -o "build/web/robots.txt" || echo "no robots.txt"
           [ -n "$SM" ] && curl -fsSL "$SM" -o "build/web/sitemap.xml" || echo "no sitemap.xml"
 
@@ -269,4 +271,4 @@ jobs:
 
       - name: ✅ Done
         run: |
-          echo "🚀 Deployed profile ${{ steps.fetch.outputs.profile_id }} to https://${{ steps.fetch.outputs.bucket_name }}.${{ steps.fetch.outputs.bucket_endpoint }}"
+          echo "🚀 Deployed profile ${{ steps.fetch.outputs.profile_id }}"
