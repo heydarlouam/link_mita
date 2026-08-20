@@ -1,0 +1,508 @@
+name: Deploy Profile Web App
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: 'JSON payload built by the admin app'
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+
+      - name: 🧩 Parse payload
+        id: fetch
+        env:
+          PAYLOAD_JSON: ${{ github.event.inputs.payload }}
+        run: |
+          python3 - <<'PYEOF'
+          import os, json
+
+          payload = json.loads(os.environ["PAYLOAD_JSON"])
+
+          # Mask sensitive data
+          if payload.get("access_key"):
+              print(f"::add-mask::{payload['access_key']}")
+          if payload.get("secret_key"):
+              print(f"::add-mask::{payload['secret_key']}")
+
+          def out(name, value):
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  safe = str(value or "").replace("\n", " ").replace("\r", " ")
+                  f.write(f"{name}={safe}\n")
+
+          # ==== Bucket credentials ====
+          out("profile_id", payload.get("profile_id", ""))
+          out("access_key", payload.get("access_key", ""))
+          out("secret_key", payload.get("secret_key", ""))
+          out("bucket_endpoint", payload.get("bucket_endpoint", ""))
+          out("bucket_name", payload.get("bucket_name", ""))
+
+          # ==== Images ====
+          out("launcher_icon", payload.get("launcher_icon", ""))
+          out("splash_light", payload.get("splash_light", ""))
+          out("splash_dark", payload.get("splash_dark", ""))
+
+          # ==== SEO files ====
+          out("google_verification_url", payload.get("google_verification_url", ""))
+          out("robots_url", payload.get("robots_url", ""))
+          out("sitemap_url", payload.get("sitemap_url", ""))
+
+          # Save full payload for SEO injection
+          with open("seo_data.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f, ensure_ascii=False)
+          PYEOF
+
+      - name: 🐦 Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: 📦 Install dependencies
+        run: flutter pub get
+
+      - name: 🖼️ Download branding images
+        run: |
+          mkdir -p assets/image
+
+          # NOTE:
+          # splash_dark is the image used for the LIGHT theme.
+          # splash_light is the image used for the DARK theme.
+
+          curl -fsSL "${{ steps.fetch.outputs.launcher_icon }}" \
+            -o assets/image/link_tm_luncher.png
+
+          curl -fsSL "${{ steps.fetch.outputs.splash_dark }}" \
+            -o assets/image/logo_bg_tm_light.png
+
+          curl -fsSL "${{ steps.fetch.outputs.splash_light }}" \
+            -o assets/image/logo_bg_tm_dark.png
+
+      - name: 🎨 Generate launcher icons
+        run: dart run flutter_launcher_icons:main
+
+      - name: 💦 Generate native splash
+        run: dart run flutter_native_splash:create
+
+      - name: 🔨 Build Flutter Web
+        run: flutter build web --release
+
+      - name: 📝 Inject SEO tags + build manifest.json
+        run: |
+          python3 - <<'PYEOF'
+          import json
+          import re
+          import html as html_lib
+
+          with open("seo_data.json", encoding="utf-8") as f:
+              seo = json.load(f)
+
+          def esc(v):
+              return html_lib.escape(str(v or ""), quote=True)
+
+          def to_list(v):
+              if isinstance(v, list):
+                  return v
+
+              if isinstance(v, str):
+                  try:
+                      parsed = json.loads(v)
+                      if isinstance(parsed, list):
+                          return parsed
+                  except Exception:
+                      pass
+
+                  return [v]
+
+              return []
+
+          # =========================================================
+          # Extract values
+          # =========================================================
+
+          display_name = seo.get("displayName") or ""
+          brand = seo.get("brand_name") or display_name
+          job_title = seo.get("job_title") or ""
+          description = seo.get("description") or ""
+          location = seo.get("location") or ""
+          profile_url = seo.get("profile_url") or ""
+          seo_description = seo.get("seo_description") or description
+          canonical = seo.get("canonical_url") or profile_url
+
+          alternate_names = to_list(
+              seo.get("alternate_names") or []
+          )
+
+          knows_about = to_list(
+              seo.get("knows_about") or []
+          )
+
+          scope = seo.get("scope") or "/"
+
+          # =========================================================
+          # Fix scope
+          # =========================================================
+
+          if not scope.startswith("/"):
+              scope = "/" + scope
+
+          if not scope.endswith("/"):
+              scope += "/"
+
+          # =========================================================
+          # Fix URLs
+          # =========================================================
+
+          if profile_url and not profile_url.startswith(
+              ("http://", "https://")
+          ):
+              profile_url = "https://" + profile_url
+
+          if canonical and not canonical.startswith(
+              ("http://", "https://")
+          ):
+              canonical = "https://" + canonical
+
+          # =========================================================
+          # Read Flutter index.html
+          # =========================================================
+
+          index_path = "build/web/index.html"
+
+          with open(index_path, encoding="utf-8") as f:
+              content = f.read()
+
+          # =========================================================
+          # Remove existing/default SEO-related tags
+          # =========================================================
+
+          # Remove description
+          content = re.sub(
+              r'<meta\s+name=["\']description["\'][^>]*>',
+              '',
+              content,
+              flags=re.IGNORECASE
+          )
+
+          # Remove author
+          content = re.sub(
+              r'<meta\s+name=["\']author["\'][^>]*>',
+              '',
+              content,
+              flags=re.IGNORECASE
+          )
+
+          # Remove robots
+          content = re.sub(
+              r'<meta\s+name=["\']robots["\'][^>]*>',
+              '',
+              content,
+              flags=re.IGNORECASE
+          )
+
+          # Remove theme-color
+          content = re.sub(
+              r'<meta\s+(?:id=["\'][^"\']+["\']\s+)?name=["\']theme-color["\'][^>]*>',
+              '',
+              content,
+              flags=re.IGNORECASE
+          )
+
+          # Remove existing manifest links
+          content = re.sub(
+              r'<link[^>]+rel=["\']manifest["\'][^>]*>',
+              '',
+              content,
+              flags=re.IGNORECASE
+          )
+
+          # Remove existing canonical
+          content = re.sub(
+              r'<link[^>]+rel=["\']canonical["\'][^>]*>',
+              '',
+              content,
+              flags=re.IGNORECASE
+          )
+
+          # Remove existing Open Graph tags
+          content = re.sub(
+              r'<meta\s+property=["\']og:[^"\']+["\'][^>]*>',
+              '',
+              content,
+              flags=re.IGNORECASE
+          )
+
+          # Remove ALL Twitter/X Card tags
+          content = re.sub(
+              r'<meta\s+(?:name|property)=["\']twitter:[^"\']+["\'][^>]*>',
+              '',
+              content,
+              flags=re.IGNORECASE
+          )
+
+          # Remove existing JSON-LD blocks
+          content = re.sub(
+              r'<script\s+type=["\']application/ld\+json["\'][^>]*>.*?</script>',
+              '',
+              content,
+              flags=re.IGNORECASE | re.DOTALL
+          )
+
+          # Remove apple-mobile-web-app-title
+          content = re.sub(
+              r'<meta\s+name=["\']apple-mobile-web-app-title["\'][^>]*>',
+              '',
+              content,
+              flags=re.IGNORECASE
+          )
+
+          # =========================================================
+          # Title
+          # =========================================================
+
+          title = esc(display_name or brand)
+
+          if re.search(
+              r"<title>.*?</title>",
+              content,
+              re.IGNORECASE | re.DOTALL
+          ):
+              content = re.sub(
+                  r"<title>.*?</title>",
+                  f"<title>{title}</title>",
+                  content,
+                  count=1,
+                  flags=re.IGNORECASE | re.DOTALL
+              )
+          else:
+              content = content.replace(
+                  "</head>",
+                  f"<title>{title}</title>\n</head>",
+                  1
+              )
+
+          # =========================================================
+          # JSON-LD — Person
+          # =========================================================
+
+          jsonld = {
+              "@context": "https://schema.org",
+              "@type": "Person",
+              "name": display_name or brand
+          }
+
+          if alternate_names:
+              jsonld["alternateName"] = alternate_names
+
+          if job_title:
+              jsonld["jobTitle"] = job_title
+
+          if profile_url:
+              jsonld["url"] = profile_url
+
+          if knows_about:
+              jsonld["knowsAbout"] = knows_about
+
+          if location:
+              jsonld["address"] = {
+                  "@type": "PostalAddress",
+                  "addressLocality": location
+              }
+
+          # =========================================================
+          # Build clean SEO tags
+          # =========================================================
+
+          extra_tags = []
+
+          # Description
+          if seo_description:
+              extra_tags.append(
+                  f'<meta name="description" content="{esc(seo_description)}">'
+              )
+
+          # Canonical
+          if canonical:
+              extra_tags.append(
+                  f'<link rel="canonical" href="{esc(canonical)}">'
+              )
+
+          # Robots
+          extra_tags.append(
+              '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">'
+          )
+
+          # PWA
+          extra_tags.append(
+              '<meta name="theme-color" content="#0f1115">'
+          )
+
+          extra_tags.append(
+              '<link rel="manifest" href="/manifest.json">'
+          )
+
+          # Open Graph
+          if display_name:
+              extra_tags.append(
+                  f'<meta property="og:title" content="{esc(display_name)}">'
+              )
+
+          if seo_description:
+              extra_tags.append(
+                  f'<meta property="og:description" content="{esc(seo_description)}">'
+              )
+
+          if canonical:
+              extra_tags.append(
+                  f'<meta property="og:url" content="{esc(canonical)}">'
+              )
+
+          extra_tags.append(
+              f'<meta property="og:site_name" content="{esc(display_name or brand)}">'
+          )
+
+          extra_tags.append(
+              '<meta property="og:locale" content="fa_IR">'
+          )
+
+          extra_tags.append(
+              '<meta property="og:type" content="profile">'
+          )
+
+          # Author
+          if display_name:
+              extra_tags.append(
+                  f'<meta name="author" content="{esc(display_name)}">'
+              )
+
+          # JSON-LD
+          extra_tags.append(
+              '<script type="application/ld+json">\n'
+              + json.dumps(
+                  jsonld,
+                  ensure_ascii=False,
+                  indent=2
+              )
+              + '\n</script>'
+          )
+
+          # =========================================================
+          # Inject into <head>
+          # =========================================================
+
+          content = content.replace(
+              "</head>",
+              "\n".join(extra_tags) + "\n</head>",
+              1
+          )
+
+          with open(index_path, "w", encoding="utf-8") as f:
+              f.write(content)
+
+          # =========================================================
+          # Build clean manifest.json
+          # =========================================================
+
+          manifest = {
+              "name": display_name or brand,
+              "short_name": (display_name or brand)[:15],
+              "description": seo_description,
+
+              "start_url": scope,
+              "scope": scope,
+
+              "display": "standalone",
+              "orientation": "portrait",
+
+              "background_color": "#0f1115",
+              "theme_color": "#0f1115",
+
+              "lang": "fa-IR",
+              "dir": "rtl",
+
+              "icons": [
+                  {
+                      "src": "icons/Icon-192.png",
+                      "sizes": "192x192",
+                      "type": "image/png"
+                  },
+                  {
+                      "src": "icons/Icon-512.png",
+                      "sizes": "512x512",
+                      "type": "image/png"
+                  },
+                  {
+                      "src": "icons/Icon-maskable-192.png",
+                      "sizes": "192x192",
+                      "type": "image/png",
+                      "purpose": "maskable"
+                  },
+                  {
+                      "src": "icons/Icon-maskable-512.png",
+                      "sizes": "512x512",
+                      "type": "image/png",
+                      "purpose": "maskable"
+                  }
+              ]
+          }
+
+          with open(
+              "build/web/manifest.json",
+              "w",
+              encoding="utf-8"
+          ) as f:
+              json.dump(
+                  manifest,
+                  f,
+                  ensure_ascii=False,
+                  indent=2
+              )
+
+          print("✅ Clean SEO tags and manifest.json generated")
+          print("🚫 Twitter/X Card removed")
+          print("🔄 Splash light/dark mapping corrected")
+          PYEOF
+
+      - name: 📄 Fetch SEO files
+        run: |
+          set -e
+          GV="${{ steps.fetch.outputs.google_verification_url }}"
+          RB="${{ steps.fetch.outputs.robots_url }}"
+          SM="${{ steps.fetch.outputs.sitemap_url }}"
+          [ -n "$GV" ] && curl -fsSL "$GV" -o "build/web/$(basename "$GV")" || echo "no google verification"
+          [ -n "$RB" ] && curl -fsSL "$RB" -o "build/web/robots.txt" || echo "no robots.txt"
+          [ -n "$SM" ] && curl -fsSL "$SM" -o "build/web/sitemap.xml" || echo "no sitemap.xml"
+
+      - name: 📥 Install rclone
+        run: curl https://rclone.org/install.sh | sudo bash
+
+      - name: ⚙️ Configure rclone
+        run: |
+          RAW_ENDPOINT="${{ steps.fetch.outputs.bucket_endpoint }}"
+          CLEAN_ENDPOINT="${RAW_ENDPOINT#https://}"
+          CLEAN_ENDPOINT="${CLEAN_ENDPOINT#http://}"
+          mkdir -p ~/.config/rclone
+          {
+            echo "[arvancloud]"
+            echo "type = s3"
+            echo "provider = Other"
+            echo "env_auth = false"
+            echo "access_key_id = ${{ steps.fetch.outputs.access_key }}"
+            echo "secret_access_key = ${{ steps.fetch.outputs.secret_key }}"
+            echo "endpoint = https://$CLEAN_ENDPOINT"
+            echo "acl = public-read"
+          } > ~/.config/rclone/rclone.conf
+
+      - name: ☁️ Sync to ArvanCloud
+        timeout-minutes: 10
+        run: |
+          rclone sync build/web/ "arvancloud:${{ steps.fetch.outputs.bucket_name }}" \
+            --progress -vv --s3-no-check-bucket --retries 2 --low-level-retries 3
+
+      - name: ✅ Done
+        run: |
+          echo "🚀 Deployed profile ${{ steps.fetch.outputs.profile_id }}"

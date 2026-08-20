@@ -125,20 +125,25 @@ jobs:
           # =========================================================
 
           display_name = seo.get("display_name") or ""
-          brand = seo.get("brand_name") or display_name
-          job_title = seo.get("job_title") or ""
+          brand = seo.get("brandName") or display_name
+          job_title = seo.get("jobTitle") or ""
           description = seo.get("description") or ""
           location = seo.get("location") or ""
-          profile_url = seo.get("profile_url") or ""
-          seo_description = seo.get("seo_description") or description
-          canonical = seo.get("canonical_url") or profile_url
+          profile_url = seo.get("profileUrl") or ""
+          seo_title = seo.get("seoTitle") or display_name or brand
+          seo_description = seo.get("seoDescription") or description
+          canonical = seo.get("canonicalUrl") or profile_url
 
           alternate_names = to_list(
-              seo.get("alternate_names") or []
+              seo.get("alternateNames") or []
           )
 
           knows_about = to_list(
-              seo.get("knows_about") or []
+              seo.get("knowsAbout") or []
+          )
+
+          search_terms = to_list(
+              seo.get("searchTerms") or []
           )
 
           scope = seo.get("scope") or "/"
@@ -264,7 +269,7 @@ jobs:
           # Title
           # =========================================================
 
-          title = esc(display_name or brand)
+          title = esc(seo_title or display_name or brand)
 
           if re.search(
               r"<title>.*?</title>",
@@ -306,6 +311,15 @@ jobs:
 
           if knows_about:
               jsonld["knowsAbout"] = knows_about
+
+          if search_terms:
+              jsonld["additionalProperty"] = [
+                  {
+                      "@type": "PropertyValue",
+                      "name": "searchTerms",
+                      "value": ", ".join(map(str, search_terms))
+                  }
+              ]
 
           if location:
               jsonld["address"] = {
@@ -372,6 +386,12 @@ jobs:
           extra_tags.append(
               '<meta property="og:type" content="profile">'
           )
+
+          # Search terms
+          if search_terms:
+              extra_tags.append(
+                  f'<meta name="keywords" content="{esc(", ".join(map(str, search_terms)))}">'
+              )
 
           # Author
           if display_name:
@@ -462,9 +482,26 @@ jobs:
                   indent=2
               )
 
+          print("========================================")
+          print("SEO DATA RECEIVED")
+          print("========================================")
+          print("displayName:", display_name)
+          print("brandName:", brand)
+          print("jobTitle:", job_title)
+          print("description:", description)
+          print("location:", location)
+          print("profileUrl:", profile_url)
+          print("seoTitle:", seo_title)
+          print("seoDescription:", seo_description)
+          print("canonicalUrl:", canonical)
+          print("alternateNames:", alternate_names)
+          print("searchTerms:", search_terms)
+          print("knowsAbout:", knows_about)
+          print("========================================")
           print("✅ Clean SEO tags and manifest.json generated")
           print("🚫 Twitter/X Card removed")
           print("🔄 Splash light/dark mapping corrected")
+          print("========================================")
           PYEOF
 
       - name: 📄 Fetch SEO files
