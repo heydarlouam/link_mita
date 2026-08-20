@@ -117,6 +117,13 @@ jobs:
           canonical = seo.get("canonical_url") or profile_url
           alternate_names = to_list(seo.get("alternate_names") or [])
           knows_about = to_list(seo.get("knows_about") or [])
+          scope = seo.get("scope") or "/"
+
+          # Fix scope format
+          if not scope.startswith("/"):
+              scope = "/" + scope
+          if not scope.endswith("/"):
+              scope += "/"
 
           # Fix URLs
           if profile_url and not profile_url.startswith(("http://", "https://")):
@@ -128,6 +135,39 @@ jobs:
           index_path = "build/web/index.html"
           with open(index_path, encoding="utf-8") as f:
               content = f.read()
+
+          # ==== Remove default/flutter meta tags ====
+          # Remove default description
+          content = re.sub(
+              r'<meta\s+name=["\']description["\'][^>]*>',
+              '',
+              content,
+              flags=re.IGNORECASE
+          )
+
+          # Remove apple-mobile-web-app-title
+          content = re.sub(
+              r'<meta\s+name=["\']apple-mobile-web-app-title["\'][^>]*>',
+              '',
+              content,
+              flags=re.IGNORECASE
+          )
+
+          # Remove existing manifest links
+          content = re.sub(
+              r'<link[^>]+rel=["\']manifest["\'][^>]*>',
+              '',
+              content,
+              flags=re.IGNORECASE
+          )
+
+          # Remove all existing theme-color tags
+          content = re.sub(
+              r'<meta\s+(?:id=["\'][^"\']+["\']\s+)?name=["\']theme-color["\'][^>]*>',
+              '',
+              content,
+              flags=re.IGNORECASE
+          )
 
           # ==== Replace title ====
           content = re.sub(
@@ -161,9 +201,21 @@ jobs:
           extra_tags = []
 
           # Essential meta tags
-          extra_tags.append(f'<meta name="description" content="{esc(seo_description)}">')
-          extra_tags.append(f'<link rel="canonical" href="{esc(canonical or profile_url)}">')
-          
+          extra_tags.append(
+              f'<meta name="description" content="{esc(seo_description)}">'
+          )
+          extra_tags.append(
+              f'<link rel="canonical" href="{esc(canonical or profile_url)}">'
+          )
+
+          # PWA
+          extra_tags.append(
+              '<meta name="theme-color" content="#0f1115">'
+          )
+          extra_tags.append(
+              '<link rel="manifest" href="/manifest.json">'
+          )
+
           # Open Graph
           extra_tags.append(f'<meta property="og:title" content="{esc(seo_title)}">')
           extra_tags.append(f'<meta property="og:description" content="{esc(seo_description)}">')
@@ -198,7 +250,8 @@ jobs:
           manifest = {
               "name": display_name or brand,
               "short_name": (display_name or brand)[:15],
-              "start_url": "/",
+              "start_url": scope,
+              "scope": scope,
               "display": "standalone",
               "background_color": "#0f1115",
               "theme_color": "#0f1115",
@@ -222,10 +275,6 @@ jobs:
                   {"src": s, "type": "image/png", "sizes": "1080x1920"}
                   for s in screenshots[:2]
               ]
-
-          scope = seo.get("scope") or "/"
-          if scope:
-              manifest["scope"] = scope
 
           with open("build/web/manifest.json", "w", encoding="utf-8") as f:
               json.dump(manifest, f, ensure_ascii=False, indent=2)
