@@ -58,7 +58,8 @@ class MyApp extends StatelessWidget {
 
       builder: (theme, darkTheme) => MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: initialTitle,
+        // title: initialTitle,
+        title: 'TEST_TITLE_DEBUG',
         theme: theme,
         darkTheme: darkTheme,
         home: const DomainResolverScreen(),
