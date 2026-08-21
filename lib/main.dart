@@ -1,4 +1,3 @@
-
 //
 // 1334|5ECgQ1PpVYD1QcurmnwWc3IeO691Go5xVkXHjdhDbcb1f7b2
 
@@ -10,9 +9,9 @@ import 'package:responsive_framework/responsive_framework.dart';
 import 'package:link_mita/core/presentation/home/profile/profile_page.dart';
 
 import 'config/theme/theme.dart';
-
+import 'dart:html' as html show document;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
-
 
 //github token
 // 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
@@ -21,7 +20,6 @@ import 'package:flutter/services.dart';
 //
 //# برای آیکن لانچر
 //dart run flutter_launcher_icons:main
-
 
 // flutter build web --release --pwa-strategy offline-first
 // flutter build web --release
@@ -42,12 +40,14 @@ void main() {
     yield LicenseEntryWithLineBreaks(['dummy'], '');
   });
   configureDependencies();
-  runApp(const MyApp());
+  final initialTitle = kIsWeb ? html.document.title : '';
+  runApp(MyApp(initialTitle: initialTitle));
 }
-class MyApp extends StatelessWidget
 
-{
-  const MyApp({super.key});
+class MyApp extends StatelessWidget {
+  final String initialTitle;
+
+  const MyApp({super.key, this.initialTitle = ''});
 
   @override
   Widget build(BuildContext context) {
@@ -58,10 +58,9 @@ class MyApp extends StatelessWidget
 
       builder: (theme, darkTheme) => MaterialApp(
         debugShowCheckedModeBanner: false,
-        title: '',
+        title: initialTitle,
         theme: theme,
         darkTheme: darkTheme,
-
         home: const DomainResolverScreen(),
 
         builder: (context, child) => ResponsiveBreakpoints.builder(
@@ -78,7 +77,6 @@ class MyApp extends StatelessWidget
     );
   }
 }
-
 
 class DomainResolverScreen extends StatefulWidget {
   const DomainResolverScreen({super.key});
@@ -142,9 +140,7 @@ class _DomainResolverScreenState extends State<DomainResolverScreen> {
 
       String path = _extractPath(uri);
 
-      if (host.isEmpty ||
-          host == 'localhost' ||
-          host == '127.0.0.1') {
+      if (host.isEmpty || host == 'localhost' || host == '127.0.0.1') {
         host = 'localhost:${uri.port}';
       }
 
@@ -170,29 +166,18 @@ class _DomainResolverScreenState extends State<DomainResolverScreen> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return const Scaffold(
-        body: Center(
-          child: CircularProgressIndicator.adaptive(),
-        ),
+        body: Center(child: CircularProgressIndicator.adaptive()),
       );
     }
 
     if (_error != null) {
       return Scaffold(
-        body: Center(
-          child: Text(
-            _error!,
-            textAlign: TextAlign.center,
-          ),
-        ),
+        body: Center(child: Text(_error!, textAlign: TextAlign.center)),
       );
     }
 
     if (_domain == null) {
-      return const Scaffold(
-        body: Center(
-          child: Text('Domain Not Found'),
-        ),
-      );
+      return const Scaffold(body: Center(child: Text('Domain Not Found')));
     }
 
     debugPrint('==============================');
@@ -200,9 +185,6 @@ class _DomainResolverScreenState extends State<DomainResolverScreen> {
     debugPrint('PATH => $_path');
     debugPrint('==============================');
 
-    return ProfilePage(
-      domain: _domain!,
-      path: _path,
-    );
+    return ProfilePage(domain: _domain!, path: _path);
   }
 }
