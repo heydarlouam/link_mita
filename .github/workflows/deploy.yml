@@ -1081,11 +1081,109 @@ jobs:
       # access_key / secret_key come from Flutter payload.
       # NO GitHub Secrets are used here.
       # =========================================================
+#      - name: Deploy to object storage
+#        env:
+#          RCLONE_ACCESS_KEY: ${{ steps.payload.outputs.access_key }}
+#          RCLONE_SECRET_KEY: ${{ steps.payload.outputs.secret_key }}
+#
+#          BUCKET_ENDPOINT: ${{ steps.payload.outputs.bucket_endpoint }}
+#          BUCKET_NAME: ${{ steps.payload.outputs.bucket_name }}
+#
+#        shell: bash
+#
+#        run: |
+#          set -euo pipefail
+#
+#          # =====================================================
+#          # Validate credentials
+#          # =====================================================
+#
+#          if [ -z "$RCLONE_ACCESS_KEY" ]; then
+#            echo "ERROR: access_key is missing from payload."
+#            exit 1
+#          fi
+#
+#          if [ -z "$RCLONE_SECRET_KEY" ]; then
+#            echo "ERROR: secret_key is missing from payload."
+#            exit 1
+#          fi
+#
+#          if [ -z "$BUCKET_ENDPOINT" ]; then
+#            echo "ERROR: bucket_endpoint is empty."
+#            exit 1
+#          fi
+#
+#          if [ -z "$BUCKET_NAME" ]; then
+#            echo "ERROR: bucket_name is empty."
+#            exit 1
+#          fi
+#
+#          # =====================================================
+#          # Create temporary rclone config
+#          # =====================================================
+#
+#          cat > /tmp/rclone.conf <<EOF
+#          [arvan]
+#          type = s3
+#          provider = Other
+#          access_key_id = ${RCLONE_ACCESS_KEY}
+#          secret_access_key = ${RCLONE_SECRET_KEY}
+#          endpoint = https://${BUCKET_ENDPOINT}
+#          acl = public-read
+#          EOF
+#
+#          chmod 600 /tmp/rclone.conf
+#
+#          export RCLONE_CONFIG=/tmp/rclone.conf
+#
+#          # =====================================================
+#          # IMPORTANT:
+#          # Do not print credentials.
+#          # =====================================================
+#
+#          echo "Credentials received successfully."
+#          echo "Bucket endpoint: ${BUCKET_ENDPOINT}"
+#          echo "Bucket name: ${BUCKET_NAME}"
+#
+#          # =====================================================
+#          # Deploy
+#          # =====================================================
+#
+#          echo "Uploading Flutter Web build..."
+#
+#          rclone sync \
+#            build/web \
+#            "arvan:${BUCKET_NAME}" \
+#            --checksum \
+#            --fast-list \
+#            --transfers 8 \
+#            --checkers 8 \
+#            --delete-after \
+#            --no-traverse
+#
+#          echo "========================================"
+#          echo "DEPLOYMENT SUCCESSFUL"
+#          echo "========================================"
+#
+#          echo "Profile: ${{ steps.payload.outputs.profile_id }}"
+#
+#          echo "Bucket: ${BUCKET_NAME}"
+#
+#          echo "========================================"
+#
+
+
+      # =========================================================
+      # 12. Deploy to Arvan Object Storage
+      #
+      # IMPORTANT:
+      # access_key / secret_key come from Flutter payload.
+      # NO GitHub Secrets are used here.
+      # =========================================================
       - name: Deploy to object storage
         env:
           RCLONE_ACCESS_KEY: ${{ steps.payload.outputs.access_key }}
           RCLONE_SECRET_KEY: ${{ steps.payload.outputs.secret_key }}
-
           BUCKET_ENDPOINT: ${{ steps.payload.outputs.bucket_endpoint }}
           BUCKET_NAME: ${{ steps.payload.outputs.bucket_name }}
 
@@ -1119,6 +1217,22 @@ jobs:
           fi
 
           # =====================================================
+          # 🔥 Clean endpoint (remove duplicate https://)
+          # =====================================================
+
+          CLEAN_ENDPOINT="$BUCKET_ENDPOINT"
+
+          # Remove http:// or https:// if exists
+          CLEAN_ENDPOINT="${CLEAN_ENDPOINT#https://}"
+          CLEAN_ENDPOINT="${CLEAN_ENDPOINT#http://}"
+
+          # Remove trailing slash
+          CLEAN_ENDPOINT="${CLEAN_ENDPOINT%/}"
+
+          echo "Original endpoint: $BUCKET_ENDPOINT"
+          echo "Cleaned endpoint: $CLEAN_ENDPOINT"
+
+          # =====================================================
           # Create temporary rclone config
           # =====================================================
 
@@ -1128,7 +1242,7 @@ jobs:
           provider = Other
           access_key_id = ${RCLONE_ACCESS_KEY}
           secret_access_key = ${RCLONE_SECRET_KEY}
-          endpoint = https://${BUCKET_ENDPOINT}
+          endpoint = https://${CLEAN_ENDPOINT}
           acl = public-read
           EOF
 
@@ -1136,45 +1250,45 @@ jobs:
 
           export RCLONE_CONFIG=/tmp/rclone.conf
 
-          # =====================================================
-          # IMPORTANT:
-          # Do not print credentials.
-          # =====================================================
-
-          echo "Credentials received successfully."
-          echo "Bucket endpoint: ${BUCKET_ENDPOINT}"
-          echo "Bucket name: ${BUCKET_NAME}"
+          echo "✅ Credentials received successfully."
+          echo "📦 Bucket endpoint: https://${CLEAN_ENDPOINT}"
+          echo "📦 Bucket name: ${BUCKET_NAME}"
 
           # =====================================================
-          # Deploy
+          # 🗑️ STEP 1: Delete all files from bucket
           # =====================================================
 
-          echo "Uploading Flutter Web build..."
+          echo "🗑️ Deleting all files from bucket: ${BUCKET_NAME}..."
 
-          rclone sync \
+          rclone delete "arvan:${BUCKET_NAME}" --verbose
+
+          echo "✅ All files deleted successfully."
+
+          # =====================================================
+          # 📤 STEP 2: Upload all files
+          # =====================================================
+
+          echo "📤 Uploading Flutter Web build (FULL DEPLOY)..."
+
+          rclone copy \
             build/web \
             "arvan:${BUCKET_NAME}" \
             --checksum \
             --fast-list \
             --transfers 8 \
             --checkers 8 \
-            --delete-after \
-            --no-traverse
+            --verbose
 
           echo "========================================"
-          echo "DEPLOYMENT SUCCESSFUL"
+          echo "🚀 DEPLOYMENT SUCCESSFUL"
           echo "========================================"
-
-          echo "Profile: ${{ steps.payload.outputs.profile_id }}"
-
-          echo "Bucket: ${BUCKET_NAME}"
-
+          echo "📦 Bucket: ${BUCKET_NAME}"
+          echo "📦 Type: FULL DEPLOY (clean install)"
           echo "========================================"
-
-
       # =========================================================
       # 13. Final summary
       # =========================================================
+
       - name: Deployment summary
         shell: bash
 
