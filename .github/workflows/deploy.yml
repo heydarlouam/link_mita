@@ -420,6 +420,100 @@ jobs:
 
           dart run flutter_launcher_icons
 
+      # =========================================================
+      # 🔥🔥🔥 اینجا رو اضافه کن 🔥🔥🔥
+      # 6.5 Generate splash screen
+      # =========================================================
+      - name: Generate splash screen
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "🔄 Generating splash screen for Web..."
+
+          # بررسی وجود تصاویر اسپلش
+          if [ ! -f "assets/image/logo_bg_tm_light.png" ]; then
+            echo "❌ ERROR: splash_light image not found!"
+            exit 1
+          fi
+
+          if [ ! -f "assets/image/logo_bg_tm_dark.png" ]; then
+            echo "❌ ERROR: splash_dark image not found!"
+            exit 1
+          fi
+
+          # اجرای ساخت اسپلش
+          dart run flutter_native_splash:create
+
+          # بررسی موفقیت
+          if [ $? -eq 0 ]; then
+            echo "✅ Splash screen generated successfully."
+          
+            # نمایش فایل‌های تولید شده
+            echo "📁 Generated splash files:"
+            find build/web -name "*splash*" -type f 2>/dev/null || echo "No splash files found in build/web"
+          else
+            echo "❌ Failed to generate splash screen."
+            exit 1
+          fi
+
+      # =========================================================
+      # 7. Build Flutter Web
+      # =========================================================
+      - name: Build Flutter Web
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          flutter build web \
+            --release \
+            --no-wasm-dry-run      # =========================================================
+
+      # 6. Generate launcher icons
+      # =========================================================
+      - name: Generate launcher icons
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          dart run flutter_launcher_icons
+
+      # =========================================================
+      # 🔥🔥🔥 اینجا رو اضافه کن 🔥🔥🔥
+      # 6.5 Generate splash screen
+      # =========================================================
+      - name: Generate splash screen
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          echo "🔄 Generating splash screen for Web..."
+
+          # بررسی وجود تصاویر اسپلش
+          if [ ! -f "assets/image/logo_bg_tm_light.png" ]; then
+            echo "❌ ERROR: splash_light image not found!"
+            exit 1
+          fi
+
+          if [ ! -f "assets/image/logo_bg_tm_dark.png" ]; then
+            echo "❌ ERROR: splash_dark image not found!"
+            exit 1
+          fi
+
+          # اجرای ساخت اسپلش
+          dart run flutter_native_splash:create
+
+          # بررسی موفقیت
+          if [ $? -eq 0 ]; then
+            echo "✅ Splash screen generated successfully."
+          
+            # نمایش فایل‌های تولید شده
+            echo "📁 Generated splash files:"
+            find build/web -name "*splash*" -type f 2>/dev/null || echo "No splash files found in build/web"
+          else
+            echo "❌ Failed to generate splash screen."
+            exit 1
+          fi
 
       # =========================================================
       # 7. Build Flutter Web
@@ -432,8 +526,6 @@ jobs:
           flutter build web \
             --release \
             --no-wasm-dry-run
-
-
       # =========================================================
       # 8. Generate SEO + Manifest
       # =========================================================
