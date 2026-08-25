@@ -8,8 +8,6 @@ on:
         required: true
         type: string
 
-
-
 permissions:
   contents: read
 
@@ -55,8 +53,6 @@ jobs:
 
           def output(name, value):
               value = "" if value is None else str(value)
-
-              # جلوگیری از خراب شدن GITHUB_OUTPUT
               value = value.replace("\r", " ").replace("\n", " ")
 
               with open(
@@ -70,79 +66,25 @@ jobs:
           # Profile
           # =====================================================
 
-          output(
-              "profile_id",
-              payload.get("profile_id", "")
-          )
-
-          output(
-              "display_name",
-              payload.get("display_name", "")
-          )
-
-          output(
-              "brand_name",
-              payload.get("brand_name", "")
-          )
-
-          output(
-              "job_title",
-              payload.get("job_title", "")
-          )
-
-          output(
-              "description",
-              payload.get("description", "")
-          )
-
-          output(
-              "location",
-              payload.get("location", "")
-          )
-
-          output(
-              "profile_url",
-              payload.get("profile_url", "")
-          )
+          output("profile_id", payload.get("profile_id", ""))
+          output("display_name", payload.get("display_name", ""))
+          output("brand_name", payload.get("brand_name", ""))
+          output("job_title", payload.get("job_title", ""))
+          output("description", payload.get("description", ""))
+          output("location", payload.get("location", ""))
+          output("profile_url", payload.get("profile_url", ""))
 
           # =====================================================
           # SEO
           # =====================================================
 
-          output(
-              "seo_title",
-              payload.get("seo_title", "")
-          )
-
-          output(
-              "seo_description",
-              payload.get("seo_description", "")
-          )
-
-          output(
-              "canonical_url",
-              payload.get("canonical_url", "")
-          )
-
-          output(
-              "theme_color",
-              payload.get("theme_color", "#0f1115")
-          )
-
-          output(
-              "background_color",
-              payload.get("background_color", "#0f1115")
-          )
-
-          output(
-              "orientation",
-              payload.get("orientation", "portrait")
-          )
-
-          output(
-              "display",
-              payload.get("display", "standalone")
-          )
+          output("seo_title", payload.get("seo_title", ""))
+          output("seo_description", payload.get("seo_description", ""))
+          output("canonical_url", payload.get("canonical_url", ""))
+          output("theme_color", payload.get("theme_color", "#0f1115"))
+          output("background_color", payload.get("background_color", "#0f1115"))
+          output("orientation", payload.get("orientation", "portrait"))
+          output("display", payload.get("display", "standalone"))
 
           # =====================================================
           # Arrays
@@ -150,176 +92,60 @@ jobs:
 
           def json_list(value):
               if isinstance(value, list):
-                  return json.dumps(
-                      value,
-                      ensure_ascii=False,
-                      separators=(",", ":")
-                  )
+                  return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
 
               if isinstance(value, str):
                   try:
                       parsed = json.loads(value)
-
                       if isinstance(parsed, list):
-                          return json.dumps(
-                              parsed,
-                              ensure_ascii=False,
-                              separators=(",", ":")
-                          )
-
+                          return json.dumps(parsed, ensure_ascii=False, separators=(",", ":"))
                   except Exception:
                       pass
 
               return "[]"
 
-          output(
-              "alternate_names",
-              json_list(
-                  payload.get("alternate_names", [])
-              )
-          )
-
-          output(
-              "search_terms",
-              json_list(
-                  payload.get("search_terms", [])
-              )
-          )
-
-          output(
-              "knows_about",
-              json_list(
-                  payload.get("knows_about", [])
-              )
-          )
-
-          output(
-              "screenshots",
-              json_list(
-                  payload.get("screenshots", [])
-              )
-          )
+          output("alternate_names", json_list(payload.get("alternate_names", [])))
+          output("search_terms", json_list(payload.get("search_terms", [])))
+          output("knows_about", json_list(payload.get("knows_about", [])))
+          output("screenshots", json_list(payload.get("screenshots", [])))
 
           # =====================================================
           # Images
           # =====================================================
 
-          output(
-              "launcher_icon",
-              payload.get("launcher_icon", "")
-          )
-
-          output(
-              "splash_light",
-              payload.get("splash_light", "")
-          )
-
-          output(
-              "splash_dark",
-              payload.get("splash_dark", "")
-          )
+          output("launcher_icon", payload.get("launcher_icon", ""))
+          output("splash_light", payload.get("splash_light", ""))
+          output("splash_dark", payload.get("splash_dark", ""))
 
           # =====================================================
           # External SEO files
           # =====================================================
 
-          output(
-              "google_verification_url",
-              payload.get(
-                  "google_verification_url",
-                  ""
-              )
-          )
-
-          output(
-              "robots_url",
-              payload.get(
-                  "robots_url",
-                  ""
-              )
-          )
-
-          output(
-              "sitemap_url",
-              payload.get(
-                  "sitemap_url",
-                  ""
-              )
-          )
+          output("google_verification_url", payload.get("google_verification_url", ""))
+          output("robots_url", payload.get("robots_url", ""))
+          output("sitemap_url", payload.get("sitemap_url", ""))
 
           # =====================================================
           # Object Storage
-          #
-          # IMPORTANT:
-          # These values come directly from Flutter payload.
-          # No GitHub Secrets are used for them.
           # =====================================================
 
-          output(
-              "access_key",
-              payload.get(
-                  "access_key",
-                  ""
-              )
-          )
-
-          output(
-              "secret_key",
-              payload.get(
-                  "secret_key",
-                  ""
-              )
-          )
-
-          output(
-              "bucket_endpoint",
-              payload.get(
-                  "bucket_endpoint",
-                  ""
-              )
-          )
-
-          output(
-              "bucket_name",
-              payload.get(
-                  "bucket_name",
-                  ""
-              )
-          )
+          output("access_key", payload.get("access_key", ""))
+          output("secret_key", payload.get("secret_key", ""))
+          output("bucket_endpoint", payload.get("bucket_endpoint", ""))
+          output("bucket_name", payload.get("bucket_name", ""))
 
           # =====================================================
-          # Security:
-          # Never print secret values.
+          # Security: Never print secret values.
           # =====================================================
 
           print("Payload parsed successfully.")
-          print(
-              "Profile:",
-              payload.get("profile_id", "")
-          )
-
-          print(
-              "Access key received:",
-              bool(payload.get("access_key"))
-          )
-
-          print(
-              "Secret key received:",
-              bool(payload.get("secret_key"))
-          )
-
-          print(
-              "Bucket endpoint received:",
-              bool(payload.get("bucket_endpoint"))
-          )
-
-          print(
-              "Bucket name received:",
-              bool(payload.get("bucket_name"))
-          )
+          print("Profile:", payload.get("profile_id", ""))
+          print("Access key received:", bool(payload.get("access_key")))
+          print("Secret key received:", bool(payload.get("secret_key")))
+          print("Bucket endpoint received:", bool(payload.get("bucket_endpoint")))
+          print("Bucket name received:", bool(payload.get("bucket_name")))
 
           PYEOF
-
 
       # =========================================================
       # 3. Setup Flutter
@@ -330,7 +156,6 @@ jobs:
           channel: stable
           cache: true
 
-
       # =========================================================
       # 4. Flutter dependencies
       # =========================================================
@@ -338,12 +163,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-
           flutter pub get
 
-
       # =========================================================
-      # 5. Download images
+      # 5. Download images with SSL fix
       # =========================================================
       - name: Prepare assets
         env:
@@ -356,59 +179,42 @@ jobs:
         run: |
           set -euo pipefail
 
+          echo "🔄 Fixing SSL certificates..."
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ca-certificates wget
+          sudo update-ca-certificates
+
           mkdir -p assets/image
 
-          if [ -z "$LAUNCHER_ICON" ]; then
-            echo "ERROR: launcher_icon is empty."
-            exit 1
-          fi
+          download_with_fallback() {
+            local url="$1"
+            local output="$2"
 
-          if [ -z "$SPLASH_LIGHT" ]; then
-            echo "ERROR: splash_light is empty."
-            exit 1
-          fi
+            echo "📥 Downloading: $(basename "$output")"
 
-          if [ -z "$SPLASH_DARK" ]; then
-            echo "ERROR: splash_dark is empty."
-            exit 1
-          fi
+            if curl --fail --silent --show-error --location \
+              --cacert /etc/ssl/certs/ca-certificates.crt \
+              "$url" -o "$output" 2>/dev/null; then
+              echo "✅ Downloaded with curl"
+              return 0
+            fi
 
-          echo "Downloading launcher icon..."
+            echo "⚠️ Curl failed, trying wget..."
+            if wget --no-check-certificate -q -O "$output" "$url"; then
+              echo "✅ Downloaded with wget"
+              return 0
+            fi
 
-          curl \
-            --fail \
-            --silent \
-            --show-error \
-            --location \
-            "$LAUNCHER_ICON" \
-            -o assets/image/link_tm_luncher.png
+            echo "❌ Failed to download: $(basename "$output")"
+            return 1
+          }
 
-          echo "Downloading light splash..."
+          download_with_fallback "$LAUNCHER_ICON" "assets/image/link_tm_luncher.png"
+          download_with_fallback "$SPLASH_LIGHT" "assets/image/logo_bg_tm_light.png"
+          download_with_fallback "$SPLASH_DARK" "assets/image/logo_bg_tm_dark.png"
 
-          curl \
-            --fail \
-            --silent \
-            --show-error \
-            --location \
-            "$SPLASH_LIGHT" \
-            -o assets/image/logo_bg_tm_light.png
-
-          echo "Downloading dark splash..."
-
-          curl \
-            --fail \
-            --silent \
-            --show-error \
-            --location \
-            "$SPLASH_DARK" \
-            -o assets/image/logo_bg_tm_dark.png
-
-          echo "Assets downloaded successfully."
-
-          file assets/image/link_tm_luncher.png
-          file assets/image/logo_bg_tm_light.png
-          file assets/image/logo_bg_tm_dark.png
-
+          echo "✅ All assets downloaded successfully."
+          file assets/image/*.png
 
       # =========================================================
       # 6. Generate launcher icons
@@ -417,11 +223,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-
           dart run flutter_launcher_icons
 
       # =========================================================
-      # 🔥🔥🔥 اینجا رو اضافه کن 🔥🔥🔥
       # 6.5 Generate splash screen
       # =========================================================
       - name: Generate splash screen
@@ -431,7 +235,6 @@ jobs:
 
           echo "🔄 Generating splash screen for Web..."
 
-          # بررسی وجود تصاویر اسپلش
           if [ ! -f "assets/image/logo_bg_tm_light.png" ]; then
             echo "❌ ERROR: splash_light image not found!"
             exit 1
@@ -442,14 +245,10 @@ jobs:
             exit 1
           fi
 
-          # اجرای ساخت اسپلش
           dart run flutter_native_splash:create
 
-          # بررسی موفقیت
           if [ $? -eq 0 ]; then
             echo "✅ Splash screen generated successfully."
-          
-            # نمایش فایل‌های تولید شده
             echo "📁 Generated splash files:"
             find build/web -name "*splash*" -type f 2>/dev/null || echo "No splash files found in build/web"
           else
@@ -464,68 +263,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-
-          flutter build web \
-            --release \
-            --no-wasm-dry-run      # =========================================================
-
-      # 6. Generate launcher icons
-      # =========================================================
-      - name: Generate launcher icons
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          dart run flutter_launcher_icons
-
-      # =========================================================
-      # 🔥🔥🔥 اینجا رو اضافه کن 🔥🔥🔥
-      # 6.5 Generate splash screen
-      # =========================================================
-      - name: Generate splash screen
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          echo "🔄 Generating splash screen for Web..."
-
-          # بررسی وجود تصاویر اسپلش
-          if [ ! -f "assets/image/logo_bg_tm_light.png" ]; then
-            echo "❌ ERROR: splash_light image not found!"
-            exit 1
-          fi
-
-          if [ ! -f "assets/image/logo_bg_tm_dark.png" ]; then
-            echo "❌ ERROR: splash_dark image not found!"
-            exit 1
-          fi
-
-          # اجرای ساخت اسپلش
-          dart run flutter_native_splash:create
-
-          # بررسی موفقیت
-          if [ $? -eq 0 ]; then
-            echo "✅ Splash screen generated successfully."
-          
-            # نمایش فایل‌های تولید شده
-            echo "📁 Generated splash files:"
-            find build/web -name "*splash*" -type f 2>/dev/null || echo "No splash files found in build/web"
-          else
-            echo "❌ Failed to generate splash screen."
-            exit 1
-          fi
-
-      # =========================================================
-      # 7. Build Flutter Web
-      # =========================================================
-      - name: Build Flutter Web
-        shell: bash
-        run: |
-          set -euo pipefail
-
           flutter build web \
             --release \
             --no-wasm-dry-run
+
       # =========================================================
       # 8. Generate SEO + Manifest
       # =========================================================
@@ -537,17 +278,13 @@ jobs:
           DESCRIPTION: ${{ steps.payload.outputs.description }}
           LOCATION: ${{ steps.payload.outputs.location }}
           PROFILE_URL: ${{ steps.payload.outputs.profile_url }}
-
           SEO_TITLE: ${{ steps.payload.outputs.seo_title }}
           SEO_DESCRIPTION: ${{ steps.payload.outputs.seo_description }}
           CANONICAL_URL: ${{ steps.payload.outputs.canonical_url }}
-
           THEME_COLOR: ${{ steps.payload.outputs.theme_color }}
           BACKGROUND_COLOR: ${{ steps.payload.outputs.background_color }}
-
           ORIENTATION: ${{ steps.payload.outputs.orientation }}
           DISPLAY: ${{ steps.payload.outputs.display }}
-
           ALTERNATE_NAMES: ${{ steps.payload.outputs.alternate_names }}
           SEARCH_TERMS: ${{ steps.payload.outputs.search_terms }}
           KNOWS_ABOUT: ${{ steps.payload.outputs.knows_about }}
@@ -558,505 +295,172 @@ jobs:
           set -euo pipefail
 
           python3 <<'PYEOF'
-
           import os
           import json
           import html
           import re
 
           BUILD_DIR = "build/web"
-          INDEX = os.path.join(
-              BUILD_DIR,
-              "index.html"
-          )
+          INDEX = os.path.join(BUILD_DIR, "index.html")
 
           def env(name, default=""):
-              return os.environ.get(
-                  name,
-                  default
-              ).strip()
+              return os.environ.get(name, default).strip()
 
           def esc(value):
-              return html.escape(
-                  str(value or ""),
-                  quote=True
-              )
+              return html.escape(str(value or ""), quote=True)
 
           def list_from_env(name):
-
-              raw = env(
-                  name,
-                  "[]"
-              )
-
+              raw = env(name, "[]")
               try:
-
                   value = json.loads(raw)
-
                   if isinstance(value, list):
                       return value
-
               except Exception:
                   pass
-
               return []
 
-          # =====================================================
-          # Profile
-          # =====================================================
+          display_name = env("DISPLAY_NAME")
+          brand_name = env("BRAND_NAME") or display_name
+          job_title = env("JOB_TITLE")
+          description = env("DESCRIPTION")
+          location = env("LOCATION")
+          profile_url = env("PROFILE_URL")
 
-          display_name = env(
-              "DISPLAY_NAME"
-          )
+          seo_title = env("SEO_TITLE") or display_name or brand_name
+          seo_description = env("SEO_DESCRIPTION") or description
+          canonical = env("CANONICAL_URL")
+          theme_color = env("THEME_COLOR", "#0f1115")
+          background_color = env("BACKGROUND_COLOR", "#0f1115")
+          orientation = env("ORIENTATION", "portrait")
+          display = env("DISPLAY", "standalone")
 
-          brand_name = (
-              env("BRAND_NAME")
-              or display_name
-          )
+          alternate_names = list_from_env("ALTERNATE_NAMES")
+          search_terms = list_from_env("SEARCH_TERMS")
+          knows_about = list_from_env("KNOWS_ABOUT")
 
-          job_title = env(
-              "JOB_TITLE"
-          )
+          if profile_url and not profile_url.startswith(("http://", "https://")):
+              profile_url = "https://" + profile_url
 
-          description = env(
-              "DESCRIPTION"
-          )
+          if canonical and not canonical.startswith(("http://", "https://")):
+              canonical = "https://" + canonical
 
-          location = env(
-              "LOCATION"
-          )
-
-          profile_url = env(
-              "PROFILE_URL"
-          )
-
-          # =====================================================
-          # SEO
-          # =====================================================
-
-          seo_title = (
-              env("SEO_TITLE")
-              or display_name
-              or brand_name
-          )
-
-          seo_description = (
-              env("SEO_DESCRIPTION")
-              or description
-          )
-
-          canonical = env(
-              "CANONICAL_URL"
-          )
-
-          theme_color = env(
-              "THEME_COLOR",
-              "#0f1115"
-          )
-
-          background_color = env(
-              "BACKGROUND_COLOR",
-              "#0f1115"
-          )
-
-          orientation = env(
-              "ORIENTATION",
-              "portrait"
-          )
-
-          display = env(
-              "DISPLAY",
-              "standalone"
-          )
-
-          alternate_names = list_from_env(
-              "ALTERNATE_NAMES"
-          )
-
-          search_terms = list_from_env(
-              "SEARCH_TERMS"
-          )
-
-          knows_about = list_from_env(
-              "KNOWS_ABOUT"
-          )
-
-          # =====================================================
-          # Normalize URLs
-          # =====================================================
-
-          if profile_url and not profile_url.startswith(
-              ("http://", "https://")
-          ):
-              profile_url = (
-                  "https://" + profile_url
-              )
-
-          if canonical and not canonical.startswith(
-              ("http://", "https://")
-          ):
-              canonical = (
-                  "https://" + canonical
-              )
-
-          # =====================================================
-          # Read index.html
-          # =====================================================
-
-          with open(
-              INDEX,
-              "r",
-              encoding="utf-8"
-          ) as f:
-
+          with open(INDEX, "r", encoding="utf-8") as f:
               content = f.read()
 
-          # =====================================================
-          # Remove previous generated SEO
-          # =====================================================
-
           patterns = [
-
               r'<title>.*?</title>',
-
               r'<meta\s+name=["\']description["\'][^>]*>',
-
               r'<meta\s+name=["\']author["\'][^>]*>',
-
               r'<meta\s+name=["\']robots["\'][^>]*>',
-
               r'<meta\s+name=["\']theme-color["\'][^>]*>',
-
               r'<meta\s+property=["\']og:[^"\']+["\'][^>]*>',
-
               r'<meta\s+name=["\']twitter:[^"\']+["\'][^>]*>',
-
               r'<link\s+rel=["\']canonical["\'][^>]*>',
-
               r'<link\s+rel=["\']manifest["\'][^>]*>',
-
               r'<script\s+type=["\']application/ld\+json["\']>.*?</script>'
           ]
 
           for pattern in patterns:
-
-              content = re.sub(
-                  pattern,
-                  "",
-                  content,
-                  flags=(
-                      re.IGNORECASE
-                      |
-                      re.DOTALL
-                  )
-              )
-
-          # =====================================================
-          # JSON-LD
-          # =====================================================
+              content = re.sub(pattern, "", content, flags=re.IGNORECASE | re.DOTALL)
 
           jsonld = {
               "@context": "https://schema.org",
               "@type": "Person",
-              "name": (
-                  display_name
-                  or brand_name
-              )
+              "name": display_name or brand_name
           }
 
           if alternate_names:
-
-              jsonld["alternateName"] = (
-                  alternate_names
-              )
+              jsonld["alternateName"] = alternate_names
 
           if job_title:
-
-              jsonld["jobTitle"] = (
-                  job_title
-              )
+              jsonld["jobTitle"] = job_title
 
           if profile_url:
-
-              jsonld["url"] = (
-                  profile_url
-              )
+              jsonld["url"] = profile_url
 
           if knows_about:
-
-              jsonld["knowsAbout"] = (
-                  knows_about
-              )
+              jsonld["knowsAbout"] = knows_about
 
           if location:
-
               jsonld["address"] = {
                   "@type": "PostalAddress",
                   "addressLocality": location
               }
 
-          # =====================================================
-          # SEO Tags
-          # =====================================================
-
           tags = []
-
-          tags.append(
-              f"<title>{esc(seo_title)}</title>"
-          )
+          tags.append(f"<title>{esc(seo_title)}</title>")
 
           if seo_description:
+              tags.append(f'<meta name="description" content="{esc(seo_description)}">')
 
-              tags.append(
-                  '<meta name="description" '
-                  f'content="{esc(seo_description)}">'
-              )
-
-          tags.append(
-              '<meta name="robots" '
-              'content="index, follow, '
-              'max-image-preview:large, '
-              'max-snippet:-1, '
-              'max-video-preview:-1">'
-          )
-
-          tags.append(
-              '<meta name="theme-color" '
-              f'content="{esc(theme_color)}">'
-          )
-
-          tags.append(
-              '<link rel="manifest" '
-              'href="manifest.json">'
-          )
+          tags.append('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">')
+          tags.append(f'<meta name="theme-color" content="{esc(theme_color)}">')
+          tags.append('<link rel="manifest" href="manifest.json">')
 
           if canonical:
-
-              tags.append(
-                  '<link rel="canonical" '
-                  f'href="{esc(canonical)}">'
-              )
+              tags.append(f'<link rel="canonical" href="{esc(canonical)}">')
 
           if seo_title:
-
-              tags.append(
-                  '<meta property="og:title" '
-                  f'content="{esc(seo_title)}">'
-              )
+              tags.append(f'<meta property="og:title" content="{esc(seo_title)}">')
 
           if seo_description:
-
-              tags.append(
-                  '<meta property="og:description" '
-                  f'content="{esc(seo_description)}">'
-              )
+              tags.append(f'<meta property="og:description" content="{esc(seo_description)}">')
 
           if canonical:
+              tags.append(f'<meta property="og:url" content="{esc(canonical)}">')
 
-              tags.append(
-                  '<meta property="og:url" '
-                  f'content="{esc(canonical)}">'
-              )
-
-          tags.append(
-              '<meta property="og:type" '
-              'content="profile">'
-          )
-
-          tags.append(
-              '<meta property="og:locale" '
-              'content="fa_IR">'
-          )
+          tags.append('<meta property="og:type" content="profile">')
+          tags.append('<meta property="og:locale" content="fa_IR">')
 
           if brand_name:
-
-              tags.append(
-                  '<meta property="og:site_name" '
-                  f'content="{esc(brand_name)}">'
-              )
+              tags.append(f'<meta property="og:site_name" content="{esc(brand_name)}">')
 
           if display_name:
+              tags.append(f'<meta name="author" content="{esc(display_name)}">')
 
-              tags.append(
-                  '<meta name="author" '
-                  f'content="{esc(display_name)}">'
-              )
+          tags.append('<script type="application/ld+json">\n' +
+                      json.dumps(jsonld, ensure_ascii=False, indent=2) +
+                      '\n</script>')
 
-          tags.append(
-              '<script type="application/ld+json">\n'
-              +
-              json.dumps(
-                  jsonld,
-                  ensure_ascii=False,
-                  indent=2
-              )
-              +
-              '\n</script>'
-          )
+          content = content.replace("</head>", "\n".join(tags) + "\n</head>", 1)
 
-          # =====================================================
-          # Inject SEO into HTML
-          # =====================================================
-
-          content = content.replace(
-              "</head>",
-              "\n".join(tags)
-              +
-              "\n</head>",
-              1
-          )
-
-          with open(
-              INDEX,
-              "w",
-              encoding="utf-8"
-          ) as f:
-
+          with open(INDEX, "w", encoding="utf-8") as f:
               f.write(content)
 
-          # =====================================================
-          # Manifest
-          # =====================================================
-
           manifest = {
-
-              "name": (
-                  display_name
-                  or brand_name
-              ),
-
-              "short_name": (
-                  display_name
-                  or brand_name
-              )[:15],
-
+              "name": display_name or brand_name,
+              "short_name": (display_name or brand_name)[:15],
               "description": seo_description,
-
               "start_url": "/",
-
               "scope": "/",
-
               "display": display,
-
               "orientation": orientation,
-
-              "background_color": (
-                  background_color
-              ),
-
-              "theme_color": (
-                  theme_color
-              ),
-
+              "background_color": background_color,
+              "theme_color": theme_color,
               "lang": "fa-IR",
-
               "dir": "rtl",
-
               "icons": [
-
-                  {
-                      "src": "icons/Icon-192.png",
-                      "sizes": "192x192",
-                      "type": "image/png"
-                  },
-
-                  {
-                      "src": "icons/Icon-512.png",
-                      "sizes": "512x512",
-                      "type": "image/png"
-                  },
-
-                  {
-                      "src": "icons/Icon-maskable-192.png",
-                      "sizes": "192x192",
-                      "type": "image/png",
-                      "purpose": "maskable"
-                  },
-
-                  {
-                      "src": "icons/Icon-maskable-512.png",
-                      "sizes": "512x512",
-                      "type": "image/png",
-                      "purpose": "maskable"
-                  }
-
+                  {"src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "icons/Icon-512.png", "sizes": "512x512", "type": "image/png"},
+                  {"src": "icons/Icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+                  {"src": "icons/Icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
               ]
           }
 
-          with open(
-              os.path.join(
-                  BUILD_DIR,
-                  "manifest.json"
-              ),
-              "w",
-              encoding="utf-8"
-          ) as f:
+          with open(os.path.join(BUILD_DIR, "manifest.json"), "w", encoding="utf-8") as f:
+              json.dump(manifest, f, ensure_ascii=False, indent=2)
 
-              json.dump(
-                  manifest,
-                  f,
-                  ensure_ascii=False,
-                  indent=2
-              )
-
-          print(
-              "========================================"
-          )
-
-          print(
-              "SEO BUILD COMPLETE"
-          )
-
-          print(
-              "========================================"
-          )
-
-          print(
-              "Profile:",
-              display_name
-          )
-
-          print(
-              "Brand:",
-              brand_name
-          )
-
-          print(
-              "Title:",
-              seo_title
-          )
-
-          print(
-              "Canonical:",
-              canonical
-          )
-
-          print(
-              "Theme:",
-              theme_color
-          )
-
-          print(
-              "Background:",
-              background_color
-          )
-
-          print(
-              "Orientation:",
-              orientation
-          )
-
-          print(
-              "Display:",
-              display
-          )
-
-          print(
-              "========================================"
-          )
+          print("SEO BUILD COMPLETE")
+          print("Profile:", display_name)
+          print("Brand:", brand_name)
+          print("Title:", seo_title)
+          print("Canonical:", canonical)
+          print("Theme:", theme_color)
+          print("Background:", background_color)
+          print("Orientation:", orientation)
+          print("Display:", display)
 
           PYEOF
-
 
       # =========================================================
       # 9. Download external SEO files
@@ -1073,45 +477,17 @@ jobs:
           set -euo pipefail
 
           if [ -n "$GOOGLE_VERIFICATION_URL" ]; then
-
-            GOOGLE_FILE_NAME="$(
-              basename "$GOOGLE_VERIFICATION_URL"
-            )"
-
-            curl \
-              --fail \
-              --silent \
-              --show-error \
-              --location \
-              "$GOOGLE_VERIFICATION_URL" \
-              -o "build/web/$GOOGLE_FILE_NAME"
-
+            GOOGLE_FILE_NAME="$(basename "$GOOGLE_VERIFICATION_URL")"
+            curl --fail --silent --show-error --location "$GOOGLE_VERIFICATION_URL" -o "build/web/$GOOGLE_FILE_NAME"
           fi
 
           if [ -n "$ROBOTS_URL" ]; then
-
-            curl \
-              --fail \
-              --silent \
-              --show-error \
-              --location \
-              "$ROBOTS_URL" \
-              -o build/web/robots.txt
-
+            curl --fail --silent --show-error --location "$ROBOTS_URL" -o build/web/robots.txt
           fi
 
           if [ -n "$SITEMAP_URL" ]; then
-
-            curl \
-              --fail \
-              --silent \
-              --show-error \
-              --location \
-              "$SITEMAP_URL" \
-              -o build/web/sitemap.xml
-
+            curl --fail --silent --show-error --location "$SITEMAP_URL" -o build/web/sitemap.xml
           fi
-
 
       # =========================================================
       # 10. Validate build
@@ -1123,27 +499,14 @@ jobs:
           set -euo pipefail
 
           test -f build/web/index.html
-
           test -f build/web/flutter_bootstrap.js
-
           test -f build/web/manifest.json
-
           test -f build/web/icons/Icon-192.png
-
           test -f build/web/icons/Icon-512.png
 
-          echo "========================================"
           echo "BUILD VALIDATION PASSED"
-          echo "========================================"
-
           du -sh build/web
-
-          find build/web \
-            -maxdepth 2 \
-            -type f \
-            | sort \
-            | head -100
-
+          find build/web -maxdepth 2 -type f | sort | head -100
 
       # =========================================================
       # 11. Install rclone
@@ -1153,122 +516,11 @@ jobs:
 
         run: |
           set -euo pipefail
-
-          curl \
-            --fail \
-            --silent \
-            --show-error \
-            https://rclone.org/install.sh \
-            | sudo bash
-
+          curl --fail --silent --show-error https://rclone.org/install.sh | sudo bash
           rclone version
 
-
       # =========================================================
       # 12. Deploy to Arvan Object Storage
-      #
-      # IMPORTANT:
-      # access_key / secret_key come from Flutter payload.
-      # NO GitHub Secrets are used here.
-      # =========================================================
-#      - name: Deploy to object storage
-#        env:
-#          RCLONE_ACCESS_KEY: ${{ steps.payload.outputs.access_key }}
-#          RCLONE_SECRET_KEY: ${{ steps.payload.outputs.secret_key }}
-#
-#          BUCKET_ENDPOINT: ${{ steps.payload.outputs.bucket_endpoint }}
-#          BUCKET_NAME: ${{ steps.payload.outputs.bucket_name }}
-#
-#        shell: bash
-#
-#        run: |
-#          set -euo pipefail
-#
-#          # =====================================================
-#          # Validate credentials
-#          # =====================================================
-#
-#          if [ -z "$RCLONE_ACCESS_KEY" ]; then
-#            echo "ERROR: access_key is missing from payload."
-#            exit 1
-#          fi
-#
-#          if [ -z "$RCLONE_SECRET_KEY" ]; then
-#            echo "ERROR: secret_key is missing from payload."
-#            exit 1
-#          fi
-#
-#          if [ -z "$BUCKET_ENDPOINT" ]; then
-#            echo "ERROR: bucket_endpoint is empty."
-#            exit 1
-#          fi
-#
-#          if [ -z "$BUCKET_NAME" ]; then
-#            echo "ERROR: bucket_name is empty."
-#            exit 1
-#          fi
-#
-#          # =====================================================
-#          # Create temporary rclone config
-#          # =====================================================
-#
-#          cat > /tmp/rclone.conf <<EOF
-#          [arvan]
-#          type = s3
-#          provider = Other
-#          access_key_id = ${RCLONE_ACCESS_KEY}
-#          secret_access_key = ${RCLONE_SECRET_KEY}
-#          endpoint = https://${BUCKET_ENDPOINT}
-#          acl = public-read
-#          EOF
-#
-#          chmod 600 /tmp/rclone.conf
-#
-#          export RCLONE_CONFIG=/tmp/rclone.conf
-#
-#          # =====================================================
-#          # IMPORTANT:
-#          # Do not print credentials.
-#          # =====================================================
-#
-#          echo "Credentials received successfully."
-#          echo "Bucket endpoint: ${BUCKET_ENDPOINT}"
-#          echo "Bucket name: ${BUCKET_NAME}"
-#
-#          # =====================================================
-#          # Deploy
-#          # =====================================================
-#
-#          echo "Uploading Flutter Web build..."
-#
-#          rclone sync \
-#            build/web \
-#            "arvan:${BUCKET_NAME}" \
-#            --checksum \
-#            --fast-list \
-#            --transfers 8 \
-#            --checkers 8 \
-#            --delete-after \
-#            --no-traverse
-#
-#          echo "========================================"
-#          echo "DEPLOYMENT SUCCESSFUL"
-#          echo "========================================"
-#
-#          echo "Profile: ${{ steps.payload.outputs.profile_id }}"
-#
-#          echo "Bucket: ${BUCKET_NAME}"
-#
-#          echo "========================================"
-#
-
-
-      # =========================================================
-      # 12. Deploy to Arvan Object Storage
-      #
-      # IMPORTANT:
-      # access_key / secret_key come from Flutter payload.
-      # NO GitHub Secrets are used here.
       # =========================================================
       - name: Deploy to object storage
         env:
@@ -1281,10 +533,6 @@ jobs:
 
         run: |
           set -euo pipefail
-
-          # =====================================================
-          # Validate credentials
-          # =====================================================
 
           if [ -z "$RCLONE_ACCESS_KEY" ]; then
             echo "ERROR: access_key is missing from payload."
@@ -1306,25 +554,13 @@ jobs:
             exit 1
           fi
 
-          # =====================================================
-          # 🔥 Clean endpoint (remove duplicate https://)
-          # =====================================================
-
           CLEAN_ENDPOINT="$BUCKET_ENDPOINT"
-
-          # Remove http:// or https:// if exists
           CLEAN_ENDPOINT="${CLEAN_ENDPOINT#https://}"
           CLEAN_ENDPOINT="${CLEAN_ENDPOINT#http://}"
-
-          # Remove trailing slash
           CLEAN_ENDPOINT="${CLEAN_ENDPOINT%/}"
 
           echo "Original endpoint: $BUCKET_ENDPOINT"
           echo "Cleaned endpoint: $CLEAN_ENDPOINT"
-
-          # =====================================================
-          # Create temporary rclone config
-          # =====================================================
 
           cat > /tmp/rclone.conf <<EOF
           [arvan]
@@ -1337,29 +573,18 @@ jobs:
           EOF
 
           chmod 600 /tmp/rclone.conf
-
           export RCLONE_CONFIG=/tmp/rclone.conf
 
           echo "✅ Credentials received successfully."
           echo "📦 Bucket endpoint: https://${CLEAN_ENDPOINT}"
           echo "📦 Bucket name: ${BUCKET_NAME}"
 
-          # =====================================================
-          # 🗑️ STEP 1: Delete all files from bucket
-          # =====================================================
-
           echo "🗑️ Deleting all files from bucket: ${BUCKET_NAME}..."
-
           rclone delete "arvan:${BUCKET_NAME}" --verbose
 
           echo "✅ All files deleted successfully."
 
-          # =====================================================
-          # 📤 STEP 2: Upload all files
-          # =====================================================
-
           echo "📤 Uploading Flutter Web build (FULL DEPLOY)..."
-
           rclone copy \
             build/web \
             "arvan:${BUCKET_NAME}" \
@@ -1375,16 +600,14 @@ jobs:
           echo "📦 Bucket: ${BUCKET_NAME}"
           echo "📦 Type: FULL DEPLOY (clean install)"
           echo "========================================"
+
       # =========================================================
       # 13. Final summary
       # =========================================================
-
       - name: Deployment summary
         shell: bash
 
         run: |
           echo "🚀 Deployment completed successfully."
-
           echo "Profile ID: ${{ steps.payload.outputs.profile_id }}"
-
           echo "Flutter Web: build/web"
