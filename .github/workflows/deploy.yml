@@ -179,6 +179,14 @@ jobs:
         run: |
           set -euo pipefail
 
+          echo "========================================"
+          echo "🔍 DEBUG: Received URLs"
+          echo "========================================"
+          echo "LAUNCHER_ICON = $LAUNCHER_ICON"
+          echo "SPLASH_LIGHT  = $SPLASH_LIGHT"
+          echo "SPLASH_DARK   = $SPLASH_DARK"
+          echo "========================================"
+
           echo "🔄 Fixing SSL certificates..."
           sudo apt-get update -qq
           sudo apt-get install -y -qq ca-certificates wget
@@ -190,7 +198,7 @@ jobs:
             local url="$1"
             local output="$2"
 
-            echo "📥 Downloading: $(basename "$output")"
+            echo "📥 Downloading: $(basename "$output") FROM: $url"
 
             if curl --fail --silent --show-error --location \
               --cacert /etc/ssl/certs/ca-certificates.crt \
@@ -213,9 +221,12 @@ jobs:
           download_with_fallback "$SPLASH_LIGHT" "assets/image/logo_bg_tm_dark.png"
           download_with_fallback "$SPLASH_DARK" "assets/image/logo_bg_tm_light.png"
 
-          echo "✅ All assets downloaded successfully."
+          echo "========================================"
+          echo "🔍 DEBUG: Downloaded file info"
+          echo "========================================"
           file assets/image/*.png
-
+          sha256sum assets/image/*.png
+          ls -la assets/image/*.png
 
 
       # =========================================================
