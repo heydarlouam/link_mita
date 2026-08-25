@@ -181,7 +181,7 @@ jobs:
 
           echo "🔄 Fixing SSL certificates..."
           sudo apt-get update -qq
-          sudo apt-get install -y -qq wget curl
+          sudo apt-get install -y -qq ca-certificates wget
           sudo update-ca-certificates
 
           mkdir -p assets/image
@@ -192,7 +192,9 @@ jobs:
 
             echo "📥 Downloading: $(basename "$output")"
 
-            if curl --fail --silent --show-error --location --insecure "$url" -o "$output" 2>/dev/null; then
+            if curl --fail --silent --show-error --location \
+              --cacert /etc/ssl/certs/ca-certificates.crt \
+              "$url" -o "$output" 2>/dev/null; then
               echo "✅ Downloaded with curl"
               return 0
             fi
@@ -207,24 +209,14 @@ jobs:
             return 1
           }
 
-          # دانلود فایل‌ها با نام‌های موقت
           download_with_fallback "$LAUNCHER_ICON" "assets/image/link_tm_luncher.png"
-          download_with_fallback "$SPLASH_LIGHT" "assets/image/splash_light_temp.png"
-          download_with_fallback "$SPLASH_DARK" "assets/image/splash_dark_temp.png"
-
-          # =====================================================
-          # 🔥 تعویض نام فایل‌ها به ترتیب صحیح
-          # =====================================================
-          echo "🔄 Swapping splash images..."
-
-          # SPLASH_LIGHT -> logo_bg_tm_light.png
-          mv assets/image/splash_light_temp.png assets/image/logo_bg_tm_light.png
-
-          # SPLASH_DARK -> logo_bg_tm_dark.png
-          mv assets/image/splash_dark_temp.png assets/image/logo_bg_tm_dark.png
+          download_with_fallback "$SPLASH_LIGHT" "assets/image/logo_bg_tm_light.png"
+          download_with_fallback "$SPLASH_DARK" "assets/image/logo_bg_tm_dark.png"
 
           echo "✅ All assets downloaded successfully."
           file assets/image/*.png
+
+
 
       # =========================================================
       # 6. Generate launcher icons
