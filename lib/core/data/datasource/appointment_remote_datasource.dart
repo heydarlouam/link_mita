@@ -24,7 +24,7 @@ abstract class AppointmentRemoteDataSource {
     required String profileId,
     required String phone,
   });
-  Future<Map<String, dynamic>> getProfile(String profileId);
+  // Future<Map<String, dynamic>> getProfile(String profileId);
 }
 
 @LazySingleton(as: AppointmentRemoteDataSource)
@@ -78,8 +78,8 @@ class AppointmentRemoteDataSourceImpl implements AppointmentRemoteDataSource {
     );
   }
 
-  @override
-  Future<Map<String, dynamic>> getProfile(String profileId) async {
-    return await _appwriteService.getProfile(profileId);
-  }
+  // @override
+  // Future<Map<String, dynamic>> getProfile(String profileId) async {
+  //   return await _appwriteService.getProfile(profileId);
+  // }
 }

@@ -224,18 +224,18 @@ class AppwriteService {
   // PROFILE
   // ============================================================
 
-  Future<Map<String, dynamic>> getProfile(String profileId) async {
-    try {
-      final result = await _databases.getDocument(
-        databaseId: databaseId,
-        collectionId: collectionProfilesId,
-        documentId: profileId,
-      );
-      return result.data;
-    } catch (e) {
-      throw Exception('خطا در دریافت پروفایل: $e');
-    }
-  }
+  // Future<Map<String, dynamic>> getProfile(String profileId) async {
+  //   try {
+  //     final result = await _databases.getDocument(
+  //       databaseId: databaseId,
+  //       collectionId: collectionProfilesId,
+  //       documentId: profileId,
+  //     );
+  //     return result.data;
+  //   } catch (e) {
+  //     throw Exception('خطا در دریافت پروفایل: $e');
+  //   }
+  // }
 
 
   Future<void> increaseVisit(String documentId) async {

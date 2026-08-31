@@ -59,8 +59,10 @@ extension GetItInjectableX on _i174.GetIt {
         () => _i1005.CategoryRemoteDataSourceImpl(gh<_i193.AppwriteService>()));
     gh.lazySingleton<_i55.VisitRemoteDataSource>(
         () => _i55.VisitRemoteDataSourceImpl(gh<_i193.AppwriteService>()));
+    // gh.lazySingleton<_i701.DomainRemoteDataSource>(
+    //     () => _i701.DomainRemoteDataSourceImpl(gh<_i1013.ApiClient>()));
     gh.lazySingleton<_i701.DomainRemoteDataSource>(
-        () => _i701.DomainRemoteDataSourceImpl(gh<_i1013.ApiClient>()));
+            () => _i701.DomainRemoteDataSourceImplFikaro(gh<_i1013.ApiClient>()));
     gh.lazySingleton<_i136.CategoryRepository>(() =>
         _i136.CategoryRepositoryImpl(gh<_i1005.CategoryRemoteDataSource>()));
     gh.lazySingleton<_i167.DomainRepository>(
