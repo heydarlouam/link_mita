@@ -14,9 +14,9 @@ ProfileModel _$ProfileModelFromJson(Map<String, dynamic> json) => ProfileModel(
       logo_url: json['logo_url'] as String?,
       path_url: json['path_url'] as String?,
       domain_url: json['domain_url'] as String?,
-      $id: json[r'$id'] as String?,
-      $createdAt: json[r'$createdAt'] as String?,
-      $updatedAt: json[r'$updatedAt'] as String?,
+      id: json['id'] as String?,
+      createdAt: json['createdAt'] as String?,
+      updatedAt: json['updatedAt'] as String?,
       page_type: ProfileModel._pageTypeFromJson(json['page_type']),
       expire_date: json['expire_date'] as String?,
       change_logo_color: json['change_logo_color'] as bool?,
@@ -47,9 +47,9 @@ Map<String, dynamic> _$ProfileModelToJson(ProfileModel instance) =>
       'logo_url': instance.logo_url,
       'path_url': instance.path_url,
       'domain_url': instance.domain_url,
-      r'$id': instance.$id,
-      r'$createdAt': instance.$createdAt,
-      r'$updatedAt': instance.$updatedAt,
+      'id': instance.id,
+      'createdAt': instance.createdAt,
+      'updatedAt': instance.updatedAt,
       'page_type': ProfileModel._pageTypeToJson(instance.page_type),
       'expire_date': instance.expire_date,
       'change_logo_color': instance.change_logo_color,
@@ -106,52 +106,52 @@ Map<String, dynamic> _$ProfileResponseModelToJson(
 
 BankCardModel _$BankCardModelFromJson(Map<String, dynamic> json) =>
     BankCardModel(
-      profile_id: json['profile_id'] as String?,
+      id: json['id'] as String?,
+      profileId: json['profiles_id'] as String?,
       card_number: json['card_number'] as String?,
       shaba_number: json['shaba_number'] as String?,
       icon_url: json['icon_url'] as String?,
       name_fa: json['name_fa'] as String?,
       fullname: json['fullname'] as String?,
-      $id: json[r'$id'] as String?,
-      $createdAt: json[r'$createdAt'] as String?,
-      $updatedAt: json[r'$updatedAt'] as String?,
+      createdAt: json['createdAt'] as String?,
+      updatedAt: json['updatedAt'] as String?,
     );
 
 Map<String, dynamic> _$BankCardModelToJson(BankCardModel instance) =>
     <String, dynamic>{
-      'profile_id': instance.profile_id,
+      'id': instance.id,
+      'profiles_id': instance.profileId,
       'card_number': instance.card_number,
       'shaba_number': instance.shaba_number,
       'icon_url': instance.icon_url,
       'name_fa': instance.name_fa,
       'fullname': instance.fullname,
-      r'$id': instance.$id,
-      r'$createdAt': instance.$createdAt,
-      r'$updatedAt': instance.$updatedAt,
+      'createdAt': instance.createdAt,
+      'updatedAt': instance.updatedAt,
     };
 
 ProfileLinkModel _$ProfileLinkModelFromJson(Map<String, dynamic> json) =>
     ProfileLinkModel(
-      profile_id: json['profile_id'] as String?,
+      id: json['id'] as String?,
+      profileId: json['profiles_id'] as String?,
       icon_url: json['icon_url'] as String?,
       name_fa: json['name_fa'] as String?,
       link_url: json['link_url'] as String?,
       type: json['type'] as String?,
       visit: (json['visit'] as num?)?.toInt(),
-      $id: json[r'$id'] as String?,
-      $createdAt: json[r'$createdAt'] as String?,
-      $updatedAt: json[r'$updatedAt'] as String?,
+      createdAt: json['createdAt'] as String?,
+      updatedAt: json['updatedAt'] as String?,
     );
 
 Map<String, dynamic> _$ProfileLinkModelToJson(ProfileLinkModel instance) =>
     <String, dynamic>{
-      'profile_id': instance.profile_id,
+      'id': instance.id,
+      'profiles_id': instance.profileId,
       'icon_url': instance.icon_url,
       'name_fa': instance.name_fa,
       'link_url': instance.link_url,
       'type': instance.type,
       'visit': instance.visit,
-      r'$id': instance.$id,
-      r'$createdAt': instance.$createdAt,
-      r'$updatedAt': instance.$updatedAt,
+      'createdAt': instance.createdAt,
+      'updatedAt': instance.updatedAt,
     };

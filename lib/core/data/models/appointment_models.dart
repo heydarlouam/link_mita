@@ -1,3 +1,4 @@
+// lib/core/data/models/appointment_models.dart
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -8,7 +9,7 @@ class AppointmentModel extends Equatable {
   @JsonKey(name: '\$id')
   final String? id;
 
-  @JsonKey(name: 'profile_id')
+  @JsonKey(name: 'profiles_id')
   final String? profileId;
 
   @JsonKey(name: 'user_fullname')
@@ -30,12 +31,12 @@ class AppointmentModel extends Equatable {
   final int? serviceDuration;
 
   @JsonKey(name: 'status')
-  final List<String>? status;
+  final String? status;  // ✅ تغییر به String
 
-  @JsonKey(name: '\$createdAt')
+  @JsonKey(name: 'createdAt')
   final String? createdAt;
 
-  @JsonKey(name: '\$updatedAt')
+  @JsonKey(name: 'updatedAt')
   final String? updatedAt;
 
   const AppointmentModel({

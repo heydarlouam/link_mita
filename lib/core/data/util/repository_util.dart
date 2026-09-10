@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
-import 'package:link_mita/core/data/error/failures.dart';
-import '../error/exceptions.dart';
+import 'package:link_mita/core/data/datasource/services/error/exceptions.dart';
+import 'package:link_mita/core/data/datasource/services/error/failures.dart';
+
 
 class RepositoryUtil {
   static Future<Either<Failure, T>> catchOrThrow<T>({

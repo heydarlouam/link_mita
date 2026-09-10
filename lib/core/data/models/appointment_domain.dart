@@ -1,6 +1,77 @@
 import 'appointment_models.dart';
 import 'working_hour_model.dart';
 
+import 'appointment_models.dart';
+import 'working_hour_model.dart';
+// lib/core/data/models/appointment_domain.dart
+class Appointment {
+  final String id;
+  final String profileId;
+  final String userFullname;
+  final String userPhone;
+  final String appointmentDateOnly;
+  final String appointmentTimeStart;
+  final String appointmentTimeEnd;
+  final int serviceDuration;
+  final String? status;  // ✅ تغییر به String? به جای List<String>
+  final DateTime createdAt;
+  final DateTime updatedAt;
+
+  Appointment({
+    required this.id,
+    required this.profileId,
+    required this.userFullname,
+    required this.userPhone,
+    required this.appointmentDateOnly,
+    required this.appointmentTimeStart,
+    required this.appointmentTimeEnd,
+    required this.serviceDuration,
+    required this.status,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory Appointment.fromModel(AppointmentModel model) {
+    return Appointment(
+      id: model.id ?? '',
+      profileId: model.profileId ?? '',
+      userFullname: model.userFullname ?? 'ناشناس',
+      userPhone: model.userPhone ?? '',
+      appointmentDateOnly: model.appointmentDateOnly ?? '',
+      appointmentTimeStart: model.appointmentTimeStart ?? '',
+      appointmentTimeEnd: model.appointmentTimeEnd ?? '',
+      serviceDuration: model.serviceDuration ?? 25,
+      status: model.status,  // ✅ مستقیم استفاده می‌کنیم
+      createdAt: model.createdAt != null
+          ? DateTime.tryParse(model.createdAt!) ?? DateTime.now()
+          : DateTime.now(),
+      updatedAt: model.updatedAt != null
+          ? DateTime.tryParse(model.updatedAt!) ?? DateTime.now()
+          : DateTime.now(),
+    );
+  }
+
+  AppointmentModel toModel() {
+    return AppointmentModel(
+      id: id,
+      profileId: profileId,
+      userFullname: userFullname,
+      userPhone: userPhone,
+      appointmentDateOnly: appointmentDateOnly,
+      appointmentTimeStart: appointmentTimeStart,
+      appointmentTimeEnd: appointmentTimeEnd,
+      serviceDuration: serviceDuration,
+      status: status,
+      createdAt: createdAt.toIso8601String(),
+      updatedAt: updatedAt.toIso8601String(),
+    );
+  }
+
+  bool get isRegistered {
+    return status?.toLowerCase() == 'registered';
+  }
+}
+
 // ============================================================
 // WORKING HOUR (DOMAIN)
 // ============================================================
@@ -36,15 +107,15 @@ class WorkingHour {
     return WorkingHour(
       id: model.id ?? '',
       profileId: model.profileId ?? '',
-      dayOfWeek: model.dayOfWeek,        // الان required هست و int
-      startTime: model.startTime,         // الان required هست
-      endTime: model.endTime,             // الان required هست
-      isActive: model.isActive,           // الان required هست و int
+      dayOfWeek: model.dayOfWeek,
+      startTime: model.startTime,
+      endTime: model.endTime,
+      isActive: model.isActive,
       lunchBreak: model.lunchBreak,
-      breakDuration: model.breakDuration, // الان required هست و int
-      slotDuration: model.slotDuration,   // الان required هست و int
-      slotGap: model.slotGap,             // الان required هست و int
-      breakAfterSlots: model.breakAfterSlots, // الان required هست و int
+      breakDuration: model.breakDuration,
+      slotDuration: model.slotDuration,
+      slotGap: model.slotGap,
+      breakAfterSlots: model.breakAfterSlots,
     );
   }
 
@@ -69,84 +140,6 @@ class WorkingHour {
     final parts = lunchBreak!.split('-');
     if (parts.length != 2) return null;
     return (parts[0].trim(), parts[1].trim());
-  }
-}
-
-// ============================================================
-// APPOINTMENT (DOMAIN)
-// ============================================================
-
-class Appointment {
-  final String id;
-  final String profileId;
-  final String userFullname;
-  final String userPhone;
-  final String appointmentDateOnly;
-  final String appointmentTimeStart;
-  final String appointmentTimeEnd;
-  final int serviceDuration;
-  final List<dynamic> status;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-
-  Appointment({
-    required this.id,
-    required this.profileId,
-    required this.userFullname,
-    required this.userPhone,
-    required this.appointmentDateOnly,
-    required this.appointmentTimeStart,
-    required this.appointmentTimeEnd,
-    required this.serviceDuration,
-    required this.status,
-    required this.createdAt,
-    required this.updatedAt,
-  });
-
-  factory Appointment.fromModel(AppointmentModel model) {
-    List<dynamic> statusList = [];
-    if (model.status != null) {
-      statusList = model.status!;
-    }
-
-    return Appointment(
-      id: model.id ?? '',
-      profileId: model.profileId ?? '',
-      userFullname: model.userFullname ?? 'ناشناس',
-      userPhone: model.userPhone ?? '',
-      appointmentDateOnly: model.appointmentDateOnly ?? '',
-      appointmentTimeStart: model.appointmentTimeStart ?? '',
-      appointmentTimeEnd: model.appointmentTimeEnd ?? '',
-      serviceDuration: model.serviceDuration ?? 25,
-      status: statusList,
-      createdAt: model.createdAt != null
-          ? DateTime.tryParse(model.createdAt!) ?? DateTime.now()
-          : DateTime.now(),
-      updatedAt: model.updatedAt != null
-          ? DateTime.tryParse(model.updatedAt!) ?? DateTime.now()
-          : DateTime.now(),
-    );
-  }
-
-  AppointmentModel toModel() {
-    return AppointmentModel(
-      id: id,
-      profileId: profileId,
-      userFullname: userFullname,
-      userPhone: userPhone,
-      appointmentDateOnly: appointmentDateOnly,
-      appointmentTimeStart: appointmentTimeStart,
-      appointmentTimeEnd: appointmentTimeEnd,
-      serviceDuration: serviceDuration,
-      status: status.map((e) => e.toString()).toList(),
-      createdAt: createdAt.toIso8601String(),
-      updatedAt: updatedAt.toIso8601String(),
-    );
-  }
-
-  bool get isRegistered {
-    if (status.isEmpty) return false;
-    return status.any((s) => s.toString().toLowerCase() == 'registered');
   }
 }
 

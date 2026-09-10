@@ -22,7 +22,7 @@ class LinkItem extends StatelessWidget {
     final isDark = context.isDarkMode;
 
     final iconUrl = link.icon_url ?? '';
-    final id = link.$id ?? '';
+    final id = link.id ?? '';
     final nameFa = link.name_fa ?? '';
     final linkUrl = link.link_url ?? '';
 

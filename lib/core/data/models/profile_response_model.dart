@@ -1,3 +1,4 @@
+// lib/core/data/models/profile_response_model.dart
 import 'package:json_annotation/json_annotation.dart';
 
 part 'profile_response_model.g.dart';
@@ -22,9 +23,15 @@ class ProfileModel {
   final String? logo_url;
   final String? path_url;
   final String? domain_url;
-  final String? $id;
-  final String? $createdAt;
-  final String? $updatedAt;
+
+  @JsonKey(name: 'id')  // ✅ تغییر از '$id' به 'id'
+  final String? id;
+
+  @JsonKey(name: 'createdAt')  // ✅ تغییر از '$createdAt' به 'createdAt'
+  final String? createdAt;
+
+  @JsonKey(name: 'updatedAt')  // ✅ تغییر از '$updatedAt' به 'updatedAt'
+  final String? updatedAt;
 
   @JsonKey(fromJson: _pageTypeFromJson, toJson: _pageTypeToJson)
   final List<PageType>? page_type;
@@ -34,9 +41,7 @@ class ProfileModel {
   final bool? save_contact;
   final bool? view_phone_number;
 
-  /// فونت پروفایل از سرور — مثلاً ["vazir"]
   final List<String>? fonts;
-
   final List<BankCardModel>? bank_cards;
   final List<ProfileLinkModel>? custom;
   final List<ProfileLinkModel>? address;
@@ -50,9 +55,9 @@ class ProfileModel {
     this.logo_url,
     this.path_url,
     this.domain_url,
-    this.$id,
-    this.$createdAt,
-    this.$updatedAt,
+    this.id,
+    this.createdAt,
+    this.updatedAt,
     this.page_type,
     this.expire_date,
     this.change_logo_color,
@@ -159,26 +164,34 @@ class ProfileResponseModel {
 
 @JsonSerializable()
 class BankCardModel {
-  final String? profile_id;
+  @JsonKey(name: 'id')  // ✅ تغییر از '$id' به 'id'
+  final String? id;
+
+  @JsonKey(name: 'profiles_id')
+  final String? profileId;
+
   final String? card_number;
   final String? shaba_number;
   final String? icon_url;
   final String? name_fa;
   final String? fullname;
-  final String? $id;
-  final String? $createdAt;
-  final String? $updatedAt;
+
+  @JsonKey(name: 'createdAt')
+  final String? createdAt;
+
+  @JsonKey(name: 'updatedAt')
+  final String? updatedAt;
 
   BankCardModel({
-    this.profile_id,
+    this.id,
+    this.profileId,
     this.card_number,
     this.shaba_number,
     this.icon_url,
     this.name_fa,
     this.fullname,
-    this.$id,
-    this.$createdAt,
-    this.$updatedAt,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory BankCardModel.fromJson(Map<String, dynamic> json) =>
@@ -189,26 +202,34 @@ class BankCardModel {
 
 @JsonSerializable()
 class ProfileLinkModel {
-  final String? profile_id;
+  @JsonKey(name: 'id')  // ✅ تغییر از '$id' به 'id'
+  final String? id;
+
+  @JsonKey(name: 'profiles_id')
+  final String? profileId;
+
   final String? icon_url;
   final String? name_fa;
   final String? link_url;
   final String? type;
   final int? visit;
-  final String? $id;
-  final String? $createdAt;
-  final String? $updatedAt;
+
+  @JsonKey(name: 'createdAt')
+  final String? createdAt;
+
+  @JsonKey(name: 'updatedAt')
+  final String? updatedAt;
 
   ProfileLinkModel({
-    this.profile_id,
+    this.id,
+    this.profileId,
     this.icon_url,
     this.name_fa,
     this.link_url,
     this.type,
     this.visit,
-    this.$id,
-    this.$createdAt,
-    this.$updatedAt,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory ProfileLinkModel.fromJson(Map<String, dynamic> json) =>

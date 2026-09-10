@@ -1,0 +1,1354 @@
+{
+  "categories": {
+    "count": 23,
+    "data": [
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fe0e-780d-93f4-1ee640a07983",
+        "is_active": false,
+        "name_fa": "کارت ویزیت کاغذی",
+        "profiles_id": "01a04cda-10b7-7e5a-965e-f6304f25d6e8",
+        "type": "menu",
+        "updatedAt": "2026-08-31T08:06:27.597088Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "is_active": false,
+        "name_fa": "نمونه کار وب اپلیکیشن",
+        "profiles_id": "01a04cda-10b7-7e5a-965e-f6304f25d6e8",
+        "type": "portfolio",
+        "updatedAt": "2026-08-31T08:06:27.59375Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fe07-7c16-a012-ef7179e16a2d",
+        "is_active": false,
+        "name_fa": "استند ویزیت",
+        "profiles_id": "01a04cda-10b7-7e5a-965e-f6304f25d6e8",
+        "type": "menu",
+        "updatedAt": "2026-08-31T08:06:27.590598Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fe04-7725-9ddd-9eb69d32f0eb",
+        "is_active": true,
+        "name_fa": "تتو دخترونه",
+        "profiles_id": "01a056bb-6e34-794d-80ff-d24ea740a9fe",
+        "type": "portfolio",
+        "updatedAt": "2026-08-31T08:06:27.586951Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fe01-700a-8271-ae08a4216cd6",
+        "is_active": true,
+        "name_fa": "تتو پسرونه",
+        "profiles_id": "01a056bb-6e34-794d-80ff-d24ea740a9fe",
+        "type": "portfolio",
+        "updatedAt": "2026-08-31T08:06:27.583778Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fdfd-7bf5-a26a-8e50527efeab",
+        "is_active": true,
+        "name_fa": "تتو موقت با حنا",
+        "profiles_id": "01a056bb-6e34-794d-80ff-d24ea740a9fe",
+        "type": "portfolio",
+        "updatedAt": "2026-08-31T08:06:27.580647Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fdfa-7ade-9b2a-8281aec5a5f8",
+        "is_active": true,
+        "name_fa": "نقاشی",
+        "profiles_id": "01a056bb-6e31-76d6-a925-b4278a97c44b",
+        "type": "portfolio",
+        "updatedAt": "2026-08-31T08:06:27.577217Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fdf7-75c8-a929-33f0bad5faeb",
+        "is_active": true,
+        "name_fa": "اصول بعد تتو",
+        "profiles_id": "01a056bb-6e31-76d6-a925-b4278a97c44b",
+        "type": "portfolio",
+        "updatedAt": "2026-08-31T08:06:27.574076Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "is_active": false,
+        "name_fa": "هوشمندتیم",
+        "profiles_id": "01a04cda-10b7-7e5a-965e-f6304f25d6e8",
+        "type": "portfolio",
+        "updatedAt": "2026-08-31T08:06:27.570825Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fdf0-7d05-864b-cb5d25f8a14c",
+        "is_active": true,
+        "name_fa": "کارت ویزیت",
+        "profiles_id": "01a04cda-10b7-7e5a-965e-f6304f25d6e8",
+        "type": "menu",
+        "updatedAt": "2026-08-31T08:06:27.567724Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fded-7ca7-8769-ad99760dc71d",
+        "is_active": true,
+        "name_fa": "اپلیکیشن اندروید",
+        "profiles_id": "01a04cda-10b7-7e5a-965e-f6304f25d6e8",
+        "type": "portfolio",
+        "updatedAt": "2026-08-31T08:06:27.564677Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fdea-7bde-ac3d-7f6a4c1cdc5a",
+        "is_active": true,
+        "name_fa": "وب اپلیکیشن",
+        "profiles_id": "01a04cda-10b7-7e5a-965e-f6304f25d6e8",
+        "type": "portfolio",
+        "updatedAt": "2026-08-31T08:06:27.561493Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fde7-7a19-9d51-42729979f60c",
+        "is_active": true,
+        "name_fa": "plan A",
+        "profiles_id": "01a056bb-6e2d-7c37-8be8-e6033413301b",
+        "type": "menu",
+        "updatedAt": "2026-08-31T08:06:27.558568Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "is_active": true,
+        "name_fa": "plan B",
+        "profiles_id": "01a056bb-6e2d-7c37-8be8-e6033413301b",
+        "type": "menu",
+        "updatedAt": "2026-08-31T08:06:27.555564Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fde1-77c7-a26b-0d8ee6dd7811",
+        "is_active": true,
+        "name_fa": "plan C",
+        "profiles_id": "01a056bb-6e2d-7c37-8be8-e6033413301b",
+        "type": "menu",
+        "updatedAt": "2026-08-31T08:06:27.55239Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fdde-78d1-b86a-96a934e69cf7",
+        "is_active": true,
+        "name_fa": "آموزش خرید نوماپراپ",
+        "profiles_id": "01a056bb-6e2d-7c37-8be8-e6033413301b",
+        "type": "menu",
+        "updatedAt": "2026-08-31T08:06:27.549355Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fddb-7788-99a9-12dcc38128c8",
+        "is_active": true,
+        "name_fa": "بار گرم",
+        "profiles_id": "01a056bb-6e2a-735c-8db9-4e7d893b4776",
+        "type": "menu",
+        "updatedAt": "2026-08-31T08:06:27.546285Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fdd8-745d-86a9-e102ffebf4b3",
+        "is_active": true,
+        "name_fa": "بار سرد",
+        "profiles_id": "01a056bb-6e2a-735c-8db9-4e7d893b4776",
+        "type": "menu",
+        "updatedAt": "2026-08-31T08:06:27.543171Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fdd5-731b-a036-30b4c811c607",
+        "is_active": true,
+        "name_fa": "full color",
+        "profiles_id": "01a056bb-6e23-7bc9-97ca-818bc3f2b9dc",
+        "type": "portfolio",
+        "updatedAt": "2026-08-31T08:06:27.540083Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fdd2-73ba-a149-3cc4ecb69a58",
+        "is_active": true,
+        "name_fa": "دارک گاتیک",
+        "profiles_id": "01a056bb-6e23-7bc9-97ca-818bc3f2b9dc",
+        "type": "portfolio",
+        "updatedAt": "2026-08-31T08:06:27.536998Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fdce-7c62-9838-8cbb49b62a9a",
+        "is_active": true,
+        "name_fa": "نحوه نگهداری",
+        "profiles_id": "01a056bb-6e3b-781e-80e8-3ce39d93ec48",
+        "type": "portfolio",
+        "updatedAt": "2026-08-31T08:06:27.533465Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fdcb-7350-b1df-bfedae3cd2fc",
+        "is_active": true,
+        "name_fa": "full color 🎨",
+        "profiles_id": "01a056bb-6e3b-781e-80e8-3ce39d93ec48",
+        "type": "portfolio",
+        "updatedAt": "2026-08-31T08:06:27.530029Z"
+      },
+      {
+        "createdAt": "2026-08-31T08:06:27Z",
+        "id": "01a056da-fdc5-7458-83b8-bdbc91ed83ec",
+        "is_active": true,
+        "name_fa": "text tattoo",
+        "profiles_id": "01a056bb-6e3b-781e-80e8-3ce39d93ec48",
+        "type": "portfolio",
+        "updatedAt": "2026-08-31T08:06:27.523354Z"
+      }
+    ]
+  },
+  "items": {
+    "count": 123,
+    "data": [
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f6b1-755d-8527-8a0e0fa57cf2",
+        "image_url": "https://cdn.daritat.ir/uploads/807fbd5e-c1b2-47a1-b351-b788607b0277-1786491200608-1000083981.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdc5-7458-83b8-bdbc91ed83ec",
+        "updatedAt": "2026-08-31T21:13:57.167619Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f6ad-76ff-a408-24520a0009dc",
+        "image_url": "https://cdn.daritat.ir/uploads/0ab1d61c-0f1f-45f6-a104-f7a0bea146ea-1786491183871-1000042272.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdc5-7458-83b8-bdbc91ed83ec",
+        "updatedAt": "2026-08-31T21:13:57.164276Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f6aa-766f-a8f9-96fba437c3ce",
+        "image_url": "https://cdn.daritat.ir/uploads/83b02275-2716-43fe-8092-fbd0f5e052ed-1786490929915-1000058489.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdc5-7458-83b8-bdbc91ed83ec",
+        "updatedAt": "2026-08-31T21:13:57.161103Z"
+      },
+      {
+        "click_url": "https://www.instagram.com/reel/DMS46aesjHW/?igsh=MTlwYmQ4d2Z2Z243Nw==",
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f6a7-73d3-9d56-3d82953f487f",
+        "image_url": "https://cdn.daritat.ir/uploads/e10a4b3e-4ccf-46b4-b387-961720896862-1786490901845-1000048538.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdc5-7458-83b8-bdbc91ed83ec",
+        "updatedAt": "2026-08-31T21:13:57.157962Z"
+      },
+      {
+        "click_url": "https://www.instagram.com/p/DQHc9BeiaSJ/?igsh=MWdtcWE2N2l3a2hxZw==",
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f6a4-7002-8eb4-e8d4668f6ddc",
+        "image_url": "https://cdn.daritat.ir/uploads/f580d8d4-d13a-41d4-8043-4af4a12027c0-1786490807836-1000061260.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdc5-7458-83b8-bdbc91ed83ec",
+        "updatedAt": "2026-08-31T21:13:57.154823Z"
+      },
+      {
+        "click_url": "https://www.instagram.com/reel/DaqyoO5BCns/?igsh=cHVlYWZudm1xeWp6",
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f6a0-79ea-89f0-75d042995916",
+        "image_url": "https://cdn.daritat.ir/uploads/f64d2e23-5326-4ea1-b7bf-32837522c43f-1786490653850-1000083533.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdc5-7458-83b8-bdbc91ed83ec",
+        "updatedAt": "2026-08-31T21:13:57.151393Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f69d-78c8-9500-363f9cbed9dc",
+        "image_url": "https://cdn.daritat.ir/uploads/e7fcf422-55de-43d9-9c99-f00b1d09dba5-1786490594739-1000042091.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdcb-7350-b1df-bfedae3cd2fc",
+        "updatedAt": "2026-08-31T21:13:57.148447Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f69a-79c1-814e-26805a9e9737",
+        "image_url": "https://cdn.daritat.ir/uploads/2467931a-aede-411a-846b-d2b1d8711cff-1786490454830-1000058205.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdcb-7350-b1df-bfedae3cd2fc",
+        "updatedAt": "2026-08-31T21:13:57.145516Z"
+      },
+      {
+        "click_url": "https://www.instagram.com/reel/DMai-zRMZ78/?igsh=MTQ2ZHFybHd3cjJkdw==",
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f697-79d0-810c-f90ef9ea7251",
+        "image_url": "https://cdn.daritat.ir/uploads/1c9b2c73-976b-4461-b23e-ce17bf7b30ac-1786490365176-1000048708.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdcb-7350-b1df-bfedae3cd2fc",
+        "updatedAt": "2026-08-31T21:13:57.142441Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f694-76bc-b847-32a12a9d0a43",
+        "image_url": "https://cdn.daritat.ir/uploads/b57fbf96-931c-4f23-92cc-c7884ea998f8-1786490220707-1000076664.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdcb-7350-b1df-bfedae3cd2fc",
+        "updatedAt": "2026-08-31T21:13:57.139286Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "1_با استفاده از صابون انتی باکتریال حتما روزانه تا دوبار شسته شود 2_!تا دو الی سه روز اول تتو چرب نشود ۳_بعد از خشک شدن لایه اولیه پوست با استفاده از پماد دِپَنتِکس (دِکسپانتِنول) روزانه یک الی دو بار یک لایه نازک چرب شود.",
+        "id": "01a059ab-f691-775b-be83-93fc0c09b478",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdce-7c62-9838-8cbb49b62a9a",
+        "title": "بعد از اجرای تتو",
+        "updatedAt": "2026-08-31T21:13:57.136396Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f68e-77f4-ba34-5038b147b5a8",
+        "image_url": "https://cdn.vahidink.ir/uploads/4ffc0073-8df1-48f4-b0f8-bdef29000a98-1786351012348-IMG_7312.jpeg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdd2-73ba-a149-3cc4ecb69a58",
+        "updatedAt": "2026-08-31T21:13:57.133316Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f68b-750d-a3e8-cd39e8bdfa05",
+        "image_url": "https://cdn.vahidink.ir/uploads/103311e2-135f-443a-a79c-bf3b45df11ce-1785708475992-IMG_5378.jpeg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdd5-731b-a036-30b4c811c607",
+        "updatedAt": "2026-08-31T21:13:57.129864Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f687-7d73-b000-9959349c7dc3",
+        "image_url": "https://cdn.vahidink.ir/uploads/44ddc58c-2956-4da9-bfd2-61e9119995f1-1785702791056-IMG_5537.jpeg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdd5-731b-a036-30b4c811c607",
+        "updatedAt": "2026-08-31T21:13:57.126783Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f684-7e65-a37c-03e4fcdbf356",
+        "image_url": "https://cdn.vahidink.ir/uploads/f5a39567-22c0-474b-b68d-78ae8389ca53-1785702698296-IMG_5956.jpeg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdd5-731b-a036-30b4c811c607",
+        "updatedAt": "2026-08-31T21:13:57.123851Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f682-729a-851c-1a6ef2530870",
+        "image_url": "https://cdn.nomaprop.ir/uploads/387b9d05-b567-4a8f-a1de-55710ac7b737-1785108392463-IMG_4543.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fddb-7788-99a9-12dcc38128c8",
+        "title": "اسپرسو دَبِل",
+        "updatedAt": "2026-08-31T21:13:57.120944Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f67f-71c9-9eab-8a76051d0e6d",
+        "image_url": "https://cdn.tmlinks.ir/uploads/66b1031d-94f1-4b29-8b1d-b7de590281f7-1784974520699-promo1.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fded-7ca7-8769-ad99760dc71d",
+        "updatedAt": "2026-08-31T21:13:57.117886Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f67c-720c-9a64-62df9d1afdfb",
+        "image_url": "https://cdn.tmlinks.ir/uploads/55d5982e-e41e-4228-b2b2-688f49b50c3a-1784974511582-promo2.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fded-7ca7-8769-ad99760dc71d",
+        "updatedAt": "2026-08-31T21:13:57.114929Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f679-71d8-90e9-5c655afa9e44",
+        "image_url": "https://cdn.tmlinks.ir/uploads/b91153df-4c3e-4a34-8d5f-1a8da6909bae-1784974497630-promo3.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fded-7ca7-8769-ad99760dc71d",
+        "updatedAt": "2026-08-31T21:13:57.112046Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "راهنمای خرید اکانت از نوما پراپ: انتخاب پلن: وارد سایت شوید و پلن مورد نظر خود را انتخاب کنید؛ قیمت در زیر هر پلن با رنگ سبز درج شده است. پرداخت: هزینه را به صورت تتر (شبکه بِپ بیست ) به آدرس کیف‌پول موجود در سایت واریز کنید. ارسال اطلاعات: شماره تماس، اسکرین‌شات واریزی، کد هش تراکنش و پلن انتخابی خود را به ایمیل رسمی ما ارسال نمایید. تحویل: پس از تایید، اکانت شما ظرف ۲۴ ساعت بر روی بروکر انتخابی (ترندو، کوین‌لوکالی یا موند‌اف‌اکس) فعال شده و اطلاعات دسترسی برایتان ایمیل می‌شود. نکته: در انتخاب شبکه تتر (بِپ بیست ) دقت کافی داشته باشید.",
+        "id": "01a059ab-f676-72fb-a27d-0d723ee7858a",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdde-78d1-b86a-96a934e69cf7",
+        "title": "آموزش خرید نوما پراپ",
+        "updatedAt": "2026-08-31T21:13:57.108976Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "حساب اختصاصی نوما مختص تریدر های تاپ 👨‍💻 ✅حساب مستقیم ✅ حد ضرر مجاز روزانه ٪۴ حد ضرر کلی ٪۸ ترید آزاد با استراتژی های گوناگون 👨‍💻 تقسیم سود ۶۰ درصد تریدر ۴۰ درصد نوما باز پرداخت هزینه چالش ❌",
+        "id": "01a059ab-f673-7085-85e2-4ec16ce38c20",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "666",
+        "profile_categories_id": "01a056da-fde1-77c7-a26b-0d8ee6dd7811",
+        "title": "حساب مستقیم نوما پراپ $ 5000",
+        "updatedAt": "2026-08-31T21:13:57.10572Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "‎حد ضرر مجاز روزانه 7% ‎حد ضرر مجاز کلی 12% ‎ریسک شناور مجاز 7% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f66f-780b-8926-ad7ccf9f4b39",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "500",
+        "profile_categories_id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "title": "کلاسیک ( دو مرحله ای ) ۱۰۰۰۰۰",
+        "updatedAt": "2026-08-31T21:13:57.102199Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "‎حد ضرر مجاز روزانه 7% ‎حد ضرر مجاز کلی 12% ‎ریسک شناور مجاز 7% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f66b-73c3-95d5-b7a5cdd950ba",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "320",
+        "profile_categories_id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "title": "کلاسیک (دو مرحله ای ) $50000",
+        "updatedAt": "2026-08-31T21:13:57.095659Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "‎حد ضرر مجاز روزانه 7% ‎حد ضرر مجاز کلی 12% ‎ریسک شناور مجاز 7% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f663-7e8f-aff9-132da45156a2",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "220",
+        "profile_categories_id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "title": "کلاسیک ( دو مرحله ) $۲۵۰۰۰",
+        "updatedAt": "2026-08-31T21:13:57.090554Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "‎حد ضرر مجاز روزانه 7% ‎حد ضرر مجاز کلی 12% ‎ریسک شناور مجاز 7% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f660-789b-bc18-ba49965b4c07",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "99",
+        "profile_categories_id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "title": "کلاسیک ( دو مرحله ای ) $10000",
+        "updatedAt": "2026-08-31T21:13:57.08738Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "حد ضرر مجاز روزانه 7% ‎حد ضرر مجاز کلی 12% ‎ریسک شناور مجاز 7% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f65d-77d0-a064-e32952c9431c",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "70",
+        "profile_categories_id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "title": "کلاسیک ( دو مرحله ای ) $5000",
+        "updatedAt": "2026-08-31T21:13:57.084338Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "7%حد ضرر مجاز روزانه ‎حد ضرر مجاز کلی 12% ‎ریسک شناور مجاز 7% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f65a-794c-abb9-406dcd6d983f",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "40",
+        "profile_categories_id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "title": "کلاسیک ( دومرحله ای ) $3000",
+        "updatedAt": "2026-08-31T21:13:57.08147Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "‎حد ضرر مجاز روزانه 7% ‎حد ضرر مجاز کلی 12% ‎ریسک شناور مجاز 7% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f657-7777-a2d9-d5df86381282",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "20",
+        "profile_categories_id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "title": "کلاسیک ( دو مرحله ای )$1000",
+        "updatedAt": "2026-08-31T21:13:57.078403Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "‎حد ضرر مجاز روزانه 5% ‎حد ضرر مجاز کلی 10% ‎ریسک شناور مجاز 5% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f654-7694-8b76-4b1e4cc891c4",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "200",
+        "profile_categories_id": "01a056da-fde7-7a19-9d51-42729979f60c",
+        "title": "۱۰۰۰۰۰ $ ( دو مرحله ای )",
+        "updatedAt": "2026-08-31T21:13:57.075331Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "‎حد ضرر مجاز روزانه 5% ‎حد ضرر مجاز کلی 10% ‎ریسک شناور مجاز 5% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f651-7820-ac64-b2852a182fd5",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "99",
+        "profile_categories_id": "01a056da-fde7-7a19-9d51-42729979f60c",
+        "title": "۵۰۰۰۰$ ( دو مرحله ای )",
+        "updatedAt": "2026-08-31T21:13:57.072326Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "‎حد ضرر مجاز روزانه 5% ‎حد ضرر مجاز کلی 10% ‎ریسک شناور مجاز 5% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f64e-766a-8797-9784f5ff6c32",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "40",
+        "profile_categories_id": "01a056da-fde7-7a19-9d51-42729979f60c",
+        "title": "۱۰۰۰۰ $ ( دو مرحله ای )",
+        "updatedAt": "2026-08-31T21:13:57.069221Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "حد ضرر مجاز روزانه 5% ‎حد ضرر مجاز کلی 10% ‎ریسک شناور مجاز 5% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f64b-7644-a93f-173412bbc39e",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "25",
+        "profile_categories_id": "01a056da-fde7-7a19-9d51-42729979f60c",
+        "title": "۵۰۰۰ $ ( دو مرحله ای )",
+        "updatedAt": "2026-08-31T21:13:57.066224Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "‎حد ضرر مجاز روزانه 5% ‎حد ضرر مجاز کلی 10% ‎ریسک شناور مجاز 5% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f648-7725-96ec-0432d55f4f29",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "15",
+        "profile_categories_id": "01a056da-fde7-7a19-9d51-42729979f60c",
+        "title": "3000 $ (دو مرحله ای)",
+        "updatedAt": "2026-08-31T21:13:57.063363Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "‎حد ضرر مجاز روزانه 5% ‎حد ضرر مجاز کلی 10% ‎ریسک شناور مجاز 5% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f645-76e2-9423-7758cf000d93",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "10",
+        "profile_categories_id": "01a056da-fde7-7a19-9d51-42729979f60c",
+        "title": "1000 $ ( دو مرحله ای )",
+        "updatedAt": "2026-08-31T21:13:57.060216Z"
+      },
+      {
+        "click_url": "https://myket.ir/app/ir.tmlinks.tmtype",
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f642-756e-9b02-a094425cfe89",
+        "image_url": "https://cdn.tmlinks.ir/uploads/2906e9a1-2c9e-48d1-ad29-ee58dfc4dcd4-1784599618671-dovomi.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fded-7ca7-8769-ad99760dc71d",
+        "updatedAt": "2026-08-31T21:13:57.057144Z"
+      },
+      {
+        "click_url": "https://myket.ir/app/ir.tmlinks.tmtype",
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f63f-7497-a335-af69a8d9d9c4",
+        "image_url": "https://cdn.tmlinks.ir/uploads/78a4f530-cdab-44af-aefa-cfaa134ef830-1784599598208-se.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fded-7ca7-8769-ad99760dc71d",
+        "updatedAt": "2026-08-31T21:13:57.054168Z"
+      },
+      {
+        "click_url": "https://myket.ir/app/ir.tmlinks.tmtype",
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "اپلیکیشن اندروید گفتار به متن به صورت آفلاین",
+        "id": "01a059ab-f63c-72ff-a954-cab0fd1467f0",
+        "image_url": "https://cdn.tmlinks.ir/uploads/493e6a2f-013d-4f92-9fbd-f3e8a716da41-1784599499492-yek.png",
+        "is_active": true,
+        "price": "600000",
+        "profile_categories_id": "01a056da-fded-7ca7-8769-ad99760dc71d",
+        "title": "اپلیکیشن اندروید",
+        "updatedAt": "2026-08-31T21:13:57.051092Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f639-7326-a9e8-54ff559066c9",
+        "image_url": "https://cdn.tmlinks.ir/uploads/31c8acf4-de43-4944-83fa-bc63b7e5d3bf-1784599357320-__.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdea-7bde-ac3d-7f6a4c1cdc5a",
+        "title": "تبلت و موبایل",
+        "updatedAt": "2026-08-31T21:13:57.048025Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "صفحه شخصی برای کسب و کارها و فریلنسرها",
+        "id": "01a059ab-f636-7298-9564-5eae1ee6a22a",
+        "image_url": "https://cdn.tmlinks.ir/uploads/d498e400-cb7a-47aa-9b14-a519cdbcabcd-1784599237312-Gemini_Generated_Image_r54tn6r54tn6r54t.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdea-7bde-ac3d-7f6a4c1cdc5a",
+        "title": "وب اپلیکیشن تیملینکس",
+        "updatedAt": "2026-08-31T21:13:57.045036Z"
+      },
+      {
+        "click_url": "https://payping.net/d/JU1P",
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "استند های رو میزی با قبلیت QR و NFC جهت نمایش منو شما به مشتریان و اطلاعات شخصی یا کاری شما",
+        "id": "01a059ab-f633-72f0-9943-c0d097ffc589",
+        "image_url": "https://cdn.tmlinks.ir/uploads/a196a789-0349-4075-9950-18d00dede197-1784598568044-product_disk_qr.png",
+        "is_active": true,
+        "price": "3520000",
+        "profile_categories_id": "01a056da-fdf0-7d05-864b-cb5d25f8a14c",
+        "title": "استند رو میزی",
+        "updatedAt": "2026-08-31T21:13:57.042116Z"
+      },
+      {
+        "click_url": "https://tmlinks.ir/heydarlouam",
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "‏کارت ویزیت‌های تیم‌لینکس، با اسکن کیوآرکد و تکنولوژی ان‌اف‌سی، ارتباط شما را با مشتریان آسان‌تر، سریع‌تر و هوشمندانه‌تر می‌کنند",
+        "id": "01a059ab-f630-727d-a7c6-e21ea8978d02",
+        "image_url": "https://cdn.tmlinks.ir/uploads/5a768a61-ae18-4165-9c45-39b4aadc43e4-1784598492532-ad_05_single.png",
+        "is_active": true,
+        "price": "5000000",
+        "profile_categories_id": "01a056da-fdf0-7d05-864b-cb5d25f8a14c",
+        "title": "کارت ویزیت",
+        "updatedAt": "2026-08-31T21:13:57.039044Z"
+      },
+      {
+        "click_url": "https://pay.tmlinks.ir/link/776504",
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "‏کارت ویزیت‌های تیم‌لینکس، با اسکن کیوآرکد ، ارتباط شما را با مشتریان آسان‌تر، سریع‌تر و هوشمندانه‌تر می‌کنند",
+        "id": "01a059ab-f62d-70b6-a959-3a1f0621971f",
+        "image_url": "https://cdn.tmlinks.ir/uploads/836bd737-558d-45ad-bb5c-ce9e2b534a28-1784598357099-natural_01_flatlay.png",
+        "is_active": true,
+        "price": "8800000",
+        "profile_categories_id": "01a056da-fdf0-7d05-864b-cb5d25f8a14c",
+        "title": "کارت ویزیت",
+        "updatedAt": "2026-08-31T21:13:57.035847Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f629-7f07-b00d-9cde71e523a0",
+        "image_url": "https://cdn.tmlinks.ir/uploads/acd7bf85-6aab-47a3-bc58-898ebd6644e5-1784365248332-1000000084.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "updatedAt": "2026-08-31T21:13:57.032773Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f626-7cf6-802d-3954d6d9caff",
+        "image_url": "https://cdn.tmlinks.ir/uploads/7a1ac32e-5aba-4df5-953a-917a0823ebfe-1784365241191-1000000083.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "updatedAt": "2026-08-31T21:13:57.029721Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f623-79ae-9c03-48ee3dc661b2",
+        "image_url": "https://cdn.tmlinks.ir/uploads/8b51dfc0-5c20-4fc6-aaf6-cf11d83bcb11-1784365231483-1000000082.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "updatedAt": "2026-08-31T21:13:57.026548Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f620-7c3e-84da-fe2f7b17fe8e",
+        "image_url": "https://cdn.tmlinks.ir/uploads/39b33de9-94f5-471a-9468-41e914a3aba2-1784365222662-1000000081.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "updatedAt": "2026-08-31T21:13:57.023716Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f61d-7ecd-a4a8-a5ce3ed8f261",
+        "image_url": "https://cdn.tmlinks.ir/uploads/d2cc4e79-3f15-4db0-bcc6-a982ec81abcb-1784365200521-1000000080.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "updatedAt": "2026-08-31T21:13:57.020864Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f61b-7138-907f-cfcaaa0e1c9a",
+        "image_url": "https://cdn.tmlinks.ir/uploads/5490f919-7cd7-4a1d-aedf-027a1aab1aaf-1784365190111-1000000079.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "updatedAt": "2026-08-31T21:13:57.017826Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f617-7cc3-84c8-9cc57cd95794",
+        "image_url": "https://cdn.tmlinks.ir/uploads/85130ec6-8dfd-47b9-9ad8-c77bad46d20f-1784365165492-1000000078.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "updatedAt": "2026-08-31T21:13:57.01465Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "با وازلین چرب نکن لطف",
+        "id": "01a059ab-f614-7b39-b24b-3590f5b55072",
+        "image_url": "https://cdn.my12.ir/uploads/c4dc2d80-f809-42fd-b55b-dc94d8ce1e8e-1784239829445-17842398242274386187360076596890.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf7-75c8-a929-33f0bad5faeb",
+        "title": "وازلین",
+        "updatedAt": "2026-08-31T21:13:57.011624Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "description": "انقدر دست به تتوت نزن",
+        "id": "01a059ab-f611-7c3c-ae78-2b44ffc3eee6",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf7-75c8-a929-33f0bad5faeb",
+        "title": "بگایی نده",
+        "updatedAt": "2026-08-31T21:13:57.008678Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f60e-7cc5-b56e-e8db6ab887a0",
+        "image_url": "https://cdn.my12.ir/uploads/f882fed8-53d2-415a-acda-ce20ecadc65a-1784238324168-17842383110553273301384884257874.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdfa-7ade-9b2a-8281aec5a5f8",
+        "updatedAt": "2026-08-31T21:13:57.005701Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:57Z",
+        "id": "01a059ab-f60c-70d0-932d-f425158a9092",
+        "image_url": "https://cdn.tmlinks.ir/uploads/8f30f1c0-3794-4036-b2f9-4b2b510f5712-1784062204587-2026-07-14_21.24.27.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:57.002956Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f609-709e-a474-0b1bc459512d",
+        "image_url": "https://cdn.tmlinks.ir/uploads/2d58a1c1-ba8f-4771-a4db-602d825ea500-1783994224365-call_icon.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.999845Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f606-703f-8a3d-ccef0ecd4b7e",
+        "image_url": "https://cdn.tmlinks.ir/uploads/1b160cb0-447a-4c58-aa8a-371af45e51df-1783960046243-ChatGPT_Image_Jun_26__2026__01_51_42_AM.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.996798Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f602-7e43-84e0-06b34700b275",
+        "image_url": "https://cdn.tmlinks.ir/uploads/8b9fca9e-579b-403d-83ae-1887cf392cef-1783959887777-1769765249722396-0.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.993752Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5fe-7b29-8d0d-6d483413a113",
+        "image_url": "https://cdn.tmlinks.ir/uploads/009dbc05-14f1-4a05-b0c4-91770eccf367-1783859073585-17838590508297460092329337306122.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.989505Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5fa-7a54-8002-e08f91a083e3",
+        "image_url": "https://cdn.tmlinks.ir/uploads/2e4d8e77-f01f-4e2f-aef9-4c1f8dbcdaac-1783814512311-itmosinks.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.985406Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5f4-789b-bf49-de0ae0d45698",
+        "image_url": "https://cdn.tmlinks.ir/uploads/570cea9e-e8c0-455f-bf74-efb225634513-1783814455628-calling_icon.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.979434Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5f1-78ff-8457-50690917c644",
+        "image_url": "https://cdn.daritat.ir/uploads/807fbd5e-c1b2-47a1-b351-b788607b0277-1786491200608-1000083981.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdc5-7458-83b8-bdbc91ed83ec",
+        "updatedAt": "2026-08-31T21:13:56.976336Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5ee-771f-9bf6-11cc5d7e5f06",
+        "image_url": "https://cdn.daritat.ir/uploads/0ab1d61c-0f1f-45f6-a104-f7a0bea146ea-1786491183871-1000042272.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdc5-7458-83b8-bdbc91ed83ec",
+        "updatedAt": "2026-08-31T21:13:56.973292Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5eb-783b-9b0a-9cdf9345db2c",
+        "image_url": "https://cdn.daritat.ir/uploads/83b02275-2716-43fe-8092-fbd0f5e052ed-1786490929915-1000058489.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdc5-7458-83b8-bdbc91ed83ec",
+        "updatedAt": "2026-08-31T21:13:56.970457Z"
+      },
+      {
+        "click_url": "https://www.instagram.com/reel/DMS46aesjHW/?igsh=MTlwYmQ4d2Z2Z243Nw==",
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5e8-7aa3-9a0e-0173ba69dbc7",
+        "image_url": "https://cdn.daritat.ir/uploads/e10a4b3e-4ccf-46b4-b387-961720896862-1786490901845-1000048538.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdc5-7458-83b8-bdbc91ed83ec",
+        "updatedAt": "2026-08-31T21:13:56.96752Z"
+      },
+      {
+        "click_url": "https://www.instagram.com/p/DQHc9BeiaSJ/?igsh=MWdtcWE2N2l3a2hxZw==",
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5e5-7b35-ab03-9852c2cb9930",
+        "image_url": "https://cdn.daritat.ir/uploads/f580d8d4-d13a-41d4-8043-4af4a12027c0-1786490807836-1000061260.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdc5-7458-83b8-bdbc91ed83ec",
+        "updatedAt": "2026-08-31T21:13:56.964639Z"
+      },
+      {
+        "click_url": "https://www.instagram.com/reel/DaqyoO5BCns/?igsh=cHVlYWZudm1xeWp6",
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5e2-7d25-93ac-ee0c92680121",
+        "image_url": "https://cdn.daritat.ir/uploads/f64d2e23-5326-4ea1-b7bf-32837522c43f-1786490653850-1000083533.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdc5-7458-83b8-bdbc91ed83ec",
+        "updatedAt": "2026-08-31T21:13:56.96167Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5df-7bb4-8e77-96f14798bc5d",
+        "image_url": "https://cdn.daritat.ir/uploads/e7fcf422-55de-43d9-9c99-f00b1d09dba5-1786490594739-1000042091.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdcb-7350-b1df-bfedae3cd2fc",
+        "updatedAt": "2026-08-31T21:13:56.958581Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5dc-7a07-b6a5-92eb4a91b5e1",
+        "image_url": "https://cdn.daritat.ir/uploads/2467931a-aede-411a-846b-d2b1d8711cff-1786490454830-1000058205.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdcb-7350-b1df-bfedae3cd2fc",
+        "updatedAt": "2026-08-31T21:13:56.955535Z"
+      },
+      {
+        "click_url": "https://www.instagram.com/reel/DMai-zRMZ78/?igsh=MTQ2ZHFybHd3cjJkdw==",
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5d9-78da-b5b2-46bb31ceb284",
+        "image_url": "https://cdn.daritat.ir/uploads/1c9b2c73-976b-4461-b23e-ce17bf7b30ac-1786490365176-1000048708.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdcb-7350-b1df-bfedae3cd2fc",
+        "updatedAt": "2026-08-31T21:13:56.952312Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5d6-7800-9150-25122774c0a0",
+        "image_url": "https://cdn.daritat.ir/uploads/b57fbf96-931c-4f23-92cc-c7884ea998f8-1786490220707-1000076664.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdcb-7350-b1df-bfedae3cd2fc",
+        "updatedAt": "2026-08-31T21:13:56.949342Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "1_با استفاده از صابون انتی باکتریال حتما روزانه تا دوبار شسته شود 2_!تا دو الی سه روز اول تتو چرب نشود ۳_بعد از خشک شدن لایه اولیه پوست با استفاده از پماد دِپَنتِکس (دِکسپانتِنول) روزی یک الی دو بار یک لایه نازک چرب شود.",
+        "id": "01a059ab-f5d3-74da-ac0c-3983a62ddf68",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdce-7c62-9838-8cbb49b62a9a",
+        "title": "بعد از اجرای تتو",
+        "updatedAt": "2026-08-31T21:13:56.945812Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5cf-7e10-940c-7607b6517574",
+        "image_url": "https://cdn.vahidink.ir/uploads/4ffc0073-8df1-48f4-b0f8-bdef29000a98-1786351012348-IMG_7312.jpeg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdd2-73ba-a149-3cc4ecb69a58",
+        "updatedAt": "2026-08-31T21:13:56.942801Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5cc-7dbc-85ce-76f0100de983",
+        "image_url": "https://cdn.vahidink.ir/uploads/103311e2-135f-443a-a79c-bf3b45df11ce-1785708475992-IMG_5378.jpeg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdd5-731b-a036-30b4c811c607",
+        "updatedAt": "2026-08-31T21:13:56.939716Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5c9-7aa7-91f7-884b6b2dea6b",
+        "image_url": "https://cdn.vahidink.ir/uploads/44ddc58c-2956-4da9-bfd2-61e9119995f1-1785702791056-IMG_5537.jpeg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdd5-731b-a036-30b4c811c607",
+        "updatedAt": "2026-08-31T21:13:56.936419Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5c6-7513-8f16-d945ad7aef29",
+        "image_url": "https://cdn.vahidink.ir/uploads/f5a39567-22c0-474b-b68d-78ae8389ca53-1785702698296-IMG_5956.jpeg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdd5-731b-a036-30b4c811c607",
+        "updatedAt": "2026-08-31T21:13:56.933156Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5c3-74e4-9ddd-3d7523194184",
+        "image_url": "https://cdn.nomaprop.ir/uploads/387b9d05-b567-4a8f-a1de-55710ac7b737-1785108392463-IMG_4543.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fddb-7788-99a9-12dcc38128c8",
+        "title": "اسپرسو دَبِل",
+        "updatedAt": "2026-08-31T21:13:56.93015Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5c0-7475-8aeb-46e2e193f2b7",
+        "image_url": "https://cdn.tmlinks.ir/uploads/66b1031d-94f1-4b29-8b1d-b7de590281f7-1784974520699-promo1.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fded-7ca7-8769-ad99760dc71d",
+        "updatedAt": "2026-08-31T21:13:56.927199Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5bd-767d-a62c-49d67fc12679",
+        "image_url": "https://cdn.tmlinks.ir/uploads/55d5982e-e41e-4228-b2b2-688f49b50c3a-1784974511582-promo2.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fded-7ca7-8769-ad99760dc71d",
+        "updatedAt": "2026-08-31T21:13:56.924246Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f5ba-778f-a03b-63f18b067c76",
+        "image_url": "https://cdn.tmlinks.ir/uploads/b91153df-4c3e-4a34-8d5f-1a8da6909bae-1784974497630-promo3.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fded-7ca7-8769-ad99760dc71d",
+        "updatedAt": "2026-08-31T21:13:56.921387Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "راهنمای خرید اکانت از نوما پراپ: انتخاب پلن: وارد سایت شوید و پلن مورد نظر خود را انتخاب کنید؛ قیمت در زیر هر پلن با رنگ سبز درج شده است. پرداخت: هزینه را به صورت تتر (شبکه بِپ بیست ) به آدرس کیف‌پول موجود در سایت واریز کنید. ارسال اطلاعات: شماره تماس، اسکرین‌شات واریزی، کد هش تراکنش و پلن انتخابی خود را به ایمیل رسمی ما ارسال نمایید. تحویل: پس از تایید، اکانت شما ظرف ۲۴ ساعت بر روی بروکر انتخابی (ترندو، کوین‌لوکالی یا موند‌اف‌اکس) فعال شده و اطلاعات دسترسی برایتان ایمیل می‌شود. نکته: در انتخاب شبکه تتر (بِپ بیست ) دقت کافی داشته باشید.",
+        "id": "01a059ab-f5b7-77a5-939d-3d50bb552474",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdde-78d1-b86a-96a934e69cf7",
+        "title": "آموزش خرید نوما پراپ",
+        "updatedAt": "2026-08-31T21:13:56.9183Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "حساب اختصاصی نوما مختص تریدر های تاپ 👨‍💻 ✅حساب مستقیم ✅ حد ضرر مجاز روزانه ٪۴ حد ضرر کلی ٪۸ ترید آزاد با استراتژی های گوناگون 👨‍💻 تقسیم سود ۶۰ درصد تریدر ۴۰ درصد نوما باز پرداخت هزینه چالش ❌",
+        "id": "01a059ab-f5b4-774d-aee4-b90c376dda79",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "666",
+        "profile_categories_id": "01a056da-fde1-77c7-a26b-0d8ee6dd7811",
+        "title": "حساب مستقیم نوما پراپ $ 5000",
+        "updatedAt": "2026-08-31T21:13:56.915259Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "‎حد ضرر مجاز روزانه 7% ‎حد ضرر مجاز کلی 12% ‎ریسک شناور مجاز 7% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f5b1-744c-be10-786d3c5e0002",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "500",
+        "profile_categories_id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "title": "کلاسیک ( دو مرحله ای ) ۱۰۰۰۰۰",
+        "updatedAt": "2026-08-31T21:13:56.912147Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "‎حد ضرر مجاز روزانه 7% ‎حد ضرر مجاز کلی 12% ‎ریسک شناور مجاز 7% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f5ae-7656-9d2e-ca59f176935d",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "320",
+        "profile_categories_id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "title": "کلاسیک (دو مرحله ای ) $50000",
+        "updatedAt": "2026-08-31T21:13:56.909216Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "‎حد ضرر مجاز روزانه 7% ‎حد ضرر مجاز کلی 12% ‎ریسک شناور مجاز 7% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f5ab-7582-adff-9d6d9aa33df4",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "220",
+        "profile_categories_id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "title": "کلاسیک ( دو مرحله ) $۲۵۰۰۰",
+        "updatedAt": "2026-08-31T21:13:56.90623Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "‎حد ضرر مجاز روزانه 7% ‎حد ضرر مجاز کلی 12% ‎ریسک شناور مجاز 7% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f5a8-7169-9159-1e6220cccdf0",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "99",
+        "profile_categories_id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "title": "کلاسیک ( دو مرحله ای ) $10000",
+        "updatedAt": "2026-08-31T21:13:56.902935Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "حد ضرر مجاز روزانه 7% ‎حد ضرر مجاز کلی 12% ‎ریسک شناور مجاز 7% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f5a5-70a2-ac6f-ad3a886bb03d",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "70",
+        "profile_categories_id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "title": "کلاسیک ( دو مرحله ای ) $5000",
+        "updatedAt": "2026-08-31T21:13:56.899914Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "7%حد ضرر مجاز روزانه ‎حد ضرر مجاز کلی 12% ‎ریسک شناور مجاز 7% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f5a2-70dd-a095-c9e873ed68c6",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "40",
+        "profile_categories_id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "title": "کلاسیک ( دومرحله ای ) $3000",
+        "updatedAt": "2026-08-31T21:13:56.896931Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "‎حد ضرر مجاز روزانه 7% ‎حد ضرر مجاز کلی 12% ‎ریسک شناور مجاز 7% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f59f-70dc-aa20-0f0df53c4567",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "20",
+        "profile_categories_id": "01a056da-fde4-7a6a-aef2-1be90ec8b3a6",
+        "title": "کلاسیک ( دو مرحله ای )$1000",
+        "updatedAt": "2026-08-31T21:13:56.893945Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "‎حد ضرر مجاز روزانه 5% ‎حد ضرر مجاز کلی 10% ‎ریسک شناور مجاز 5% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f59c-71f5-a477-0c0a359529e5",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "200",
+        "profile_categories_id": "01a056da-fde7-7a19-9d51-42729979f60c",
+        "title": "۱۰۰۰۰۰ $ ( دو مرحله ای )",
+        "updatedAt": "2026-08-31T21:13:56.890988Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "‎حد ضرر مجاز روزانه 5% ‎حد ضرر مجاز کلی 10% ‎ریسک شناور مجاز 5% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f599-72ab-b886-9164f156e668",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "99",
+        "profile_categories_id": "01a056da-fde7-7a19-9d51-42729979f60c",
+        "title": "۵۰۰۰۰$ ( دو مرحله ای )",
+        "updatedAt": "2026-08-31T21:13:56.88803Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "‎حد ضرر مجاز روزانه 5% ‎حد ضرر مجاز کلی 10% ‎ریسک شناور مجاز 5% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f595-7f2e-a011-4cb4211f21c5",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "40",
+        "profile_categories_id": "01a056da-fde7-7a19-9d51-42729979f60c",
+        "title": "۱۰۰۰۰ $ ( دو مرحله ای )",
+        "updatedAt": "2026-08-31T21:13:56.884758Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "حد ضرر مجاز روزانه 5% ‎حد ضرر مجاز کلی 10% ‎ریسک شناور مجاز 5% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f591-7704-a041-52b36d6fce8f",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "25",
+        "profile_categories_id": "01a056da-fde7-7a19-9d51-42729979f60c",
+        "title": "۵۰۰۰ $ ( دو مرحله ای )",
+        "updatedAt": "2026-08-31T21:13:56.880105Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "‎حد ضرر مجاز روزانه 5% ‎حد ضرر مجاز کلی 10% ‎ریسک شناور مجاز 5% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f58e-7226-a4ca-803e5e871fb0",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "15",
+        "profile_categories_id": "01a056da-fde7-7a19-9d51-42729979f60c",
+        "title": "3000 $ (دو مرحله ای)",
+        "updatedAt": "2026-08-31T21:13:56.875261Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "‎حد ضرر مجاز روزانه 5% ‎حد ضرر مجاز کلی 10% ‎ریسک شناور مجاز 5% ‎محدودیت زمانی (هر ترید نباید زیر یک دقیقه باشد ) ‎✅درصد تقسیم سود ‎تا 90% ‎✅بازپرداخت هزینه چالش ‎تارگت سود مرحله اول ۱۰٪ ‎تارگت سود مرحله دوم ۱۵٪",
+        "id": "01a059ab-f589-761d-b7fe-b265d7735c4f",
+        "image_url": "https://iili.io/Ct63PBp.jpg",
+        "is_active": true,
+        "price": "10",
+        "profile_categories_id": "01a056da-fde7-7a19-9d51-42729979f60c",
+        "title": "1000 $ ( دو مرحله ای )",
+        "updatedAt": "2026-08-31T21:13:56.872275Z"
+      },
+      {
+        "click_url": "https://myket.ir/app/ir.tmlinks.tmtype",
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f586-7750-8d47-368da9b75e07",
+        "image_url": "https://cdn.tmlinks.ir/uploads/2906e9a1-2c9e-48d1-ad29-ee58dfc4dcd4-1784599618671-dovomi.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fded-7ca7-8769-ad99760dc71d",
+        "updatedAt": "2026-08-31T21:13:56.865951Z"
+      },
+      {
+        "click_url": "https://myket.ir/app/ir.tmlinks.tmtype",
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f57f-79fd-a688-389d58faebfa",
+        "image_url": "https://cdn.tmlinks.ir/uploads/78a4f530-cdab-44af-aefa-cfaa134ef830-1784599598208-se.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fded-7ca7-8769-ad99760dc71d",
+        "updatedAt": "2026-08-31T21:13:56.862582Z"
+      },
+      {
+        "click_url": "https://myket.ir/app/ir.tmlinks.tmtype",
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "اپلیکیشن اندروید گفتار به متن به صورت آفلاین",
+        "id": "01a059ab-f579-7bf4-9c96-4c969fb64f04",
+        "image_url": "https://cdn.tmlinks.ir/uploads/493e6a2f-013d-4f92-9fbd-f3e8a716da41-1784599499492-yek.png",
+        "is_active": true,
+        "price": "600000",
+        "profile_categories_id": "01a056da-fded-7ca7-8769-ad99760dc71d",
+        "title": "اپلیکیشن اندروید",
+        "updatedAt": "2026-08-31T21:13:56.856614Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f575-742e-829f-73e4c4efb3f9",
+        "image_url": "https://cdn.tmlinks.ir/uploads/31c8acf4-de43-4944-83fa-bc63b7e5d3bf-1784599357320-__.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdea-7bde-ac3d-7f6a4c1cdc5a",
+        "title": "تبلت و موبایل",
+        "updatedAt": "2026-08-31T21:13:56.852088Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "صفحه شخصی برای کسب و کارها و فریلنسرها",
+        "id": "01a059ab-f572-727e-9771-a5b485b17002",
+        "image_url": "https://cdn.tmlinks.ir/uploads/d498e400-cb7a-47aa-9b14-a519cdbcabcd-1784599237312-Gemini_Generated_Image_r54tn6r54tn6r54t.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdea-7bde-ac3d-7f6a4c1cdc5a",
+        "title": "وب اپلیکیشن تیملینکس",
+        "updatedAt": "2026-08-31T21:13:56.846933Z"
+      },
+      {
+        "click_url": "https://payping.net/d/JU1P",
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "استند های رو میزی با قبلیت QR و NFC جهت نمایش منو شما به مشتریان و اطلاعات شخصی یا کاری شما",
+        "id": "01a059ab-f56c-7aea-bea5-84887aebac2e",
+        "image_url": "https://cdn.tmlinks.ir/uploads/a196a789-0349-4075-9950-18d00dede197-1784598568044-product_disk_qr.png",
+        "is_active": true,
+        "price": "3520000",
+        "profile_categories_id": "01a056da-fdf0-7d05-864b-cb5d25f8a14c",
+        "title": "استند رو میزی",
+        "updatedAt": "2026-08-31T21:13:56.843407Z"
+      },
+      {
+        "click_url": "https://tmlinks.ir/heydarlouam",
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "‏کارت ویزیت‌های تیم‌لینکس، با اسکن کیوآرکد و تکنولوژی ان‌اف‌سی، ارتباط شما را با مشتریان آسان‌تر، سریع‌تر و هوشمندانه‌تر می‌کنند",
+        "id": "01a059ab-f568-7499-bec1-edff9f668a0b",
+        "image_url": "https://cdn.tmlinks.ir/uploads/5a768a61-ae18-4165-9c45-39b4aadc43e4-1784598492532-ad_05_single.png",
+        "is_active": true,
+        "price": "5000000",
+        "profile_categories_id": "01a056da-fdf0-7d05-864b-cb5d25f8a14c",
+        "title": "کارت ویزیت",
+        "updatedAt": "2026-08-31T21:13:56.838975Z"
+      },
+      {
+        "click_url": "https://pay.tmlinks.ir/link/776504",
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "‏کارت ویزیت‌های تیم‌لینکس، با اسکن کیوآرکد ، ارتباط شما را با مشتریان آسان‌تر، سریع‌تر و هوشمندانه‌تر می‌کنند",
+        "id": "01a059ab-f561-728a-abeb-70ed2b02edec",
+        "image_url": "https://cdn.tmlinks.ir/uploads/836bd737-558d-45ad-bb5c-ce9e2b534a28-1784598357099-natural_01_flatlay.png",
+        "is_active": true,
+        "price": "8800000",
+        "profile_categories_id": "01a056da-fdf0-7d05-864b-cb5d25f8a14c",
+        "title": "کارت ویزیت",
+        "updatedAt": "2026-08-31T21:13:56.832036Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f55e-733a-88eb-d3c94e461e9b",
+        "image_url": "https://cdn.tmlinks.ir/uploads/acd7bf85-6aab-47a3-bc58-898ebd6644e5-1784365248332-1000000084.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "updatedAt": "2026-08-31T21:13:56.826435Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f555-75c2-b947-3c439e34423d",
+        "image_url": "https://cdn.tmlinks.ir/uploads/7a1ac32e-5aba-4df5-953a-917a0823ebfe-1784365241191-1000000083.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "updatedAt": "2026-08-31T21:13:56.820295Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f552-7778-a278-ec3b4ca318af",
+        "image_url": "https://cdn.tmlinks.ir/uploads/8b51dfc0-5c20-4fc6-aaf6-cf11d83bcb11-1784365231483-1000000082.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "updatedAt": "2026-08-31T21:13:56.817388Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f54f-781d-8bd2-3a41826c0fc3",
+        "image_url": "https://cdn.tmlinks.ir/uploads/39b33de9-94f5-471a-9468-41e914a3aba2-1784365222662-1000000081.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "updatedAt": "2026-08-31T21:13:56.814411Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f54c-780b-93d7-a5632046f4b1",
+        "image_url": "https://cdn.tmlinks.ir/uploads/d2cc4e79-3f15-4db0-bcc6-a982ec81abcb-1784365200521-1000000080.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "updatedAt": "2026-08-31T21:13:56.81143Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f549-7728-b2a7-72f2c3505aa8",
+        "image_url": "https://cdn.tmlinks.ir/uploads/5490f919-7cd7-4a1d-aedf-027a1aab1aaf-1784365190111-1000000079.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "updatedAt": "2026-08-31T21:13:56.808262Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f546-766f-8f11-5216d5268bef",
+        "image_url": "https://cdn.tmlinks.ir/uploads/85130ec6-8dfd-47b9-9ad8-c77bad46d20f-1784365165492-1000000078.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf4-7027-886a-1ef7427b1a64",
+        "updatedAt": "2026-08-31T21:13:56.805188Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "با وازلین چرب نکن لطف",
+        "id": "01a059ab-f543-73ad-90a4-e042dfede29d",
+        "image_url": "https://cdn.my12.ir/uploads/c4dc2d80-f809-42fd-b55b-dc94d8ce1e8e-1784239829445-17842398242274386187360076596890.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf7-75c8-a929-33f0bad5faeb",
+        "title": "وازلین",
+        "updatedAt": "2026-08-31T21:13:56.802131Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "description": "انقدر دست به تتوت نزن",
+        "id": "01a059ab-f540-7401-b549-0ef4cc023671",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdf7-75c8-a929-33f0bad5faeb",
+        "title": "بگایی نده",
+        "updatedAt": "2026-08-31T21:13:56.798964Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f53d-723e-9431-2de11e6201e9",
+        "image_url": "https://cdn.my12.ir/uploads/f882fed8-53d2-415a-acda-ce20ecadc65a-1784238324168-17842383110553273301384884257874.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fdfa-7ade-9b2a-8281aec5a5f8",
+        "updatedAt": "2026-08-31T21:13:56.795929Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f53a-7158-ad5f-9264c0a288f8",
+        "image_url": "https://cdn.tmlinks.ir/uploads/8f30f1c0-3794-4036-b2f9-4b2b510f5712-1784062204587-2026-07-14_21.24.27.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.792969Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f537-7395-ad43-10dc55f8c006",
+        "image_url": "https://cdn.tmlinks.ir/uploads/2d58a1c1-ba8f-4771-a4db-602d825ea500-1783994224365-call_icon.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.790106Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f534-7528-9d5e-7d19ed2bc28b",
+        "image_url": "https://cdn.tmlinks.ir/uploads/1b160cb0-447a-4c58-aa8a-371af45e51df-1783960046243-ChatGPT_Image_Jun_26__2026__01_51_42_AM.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.787226Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f531-77cd-93f2-31590440f8e7",
+        "image_url": "https://cdn.tmlinks.ir/uploads/8b9fca9e-579b-403d-83ae-1887cf392cef-1783959887777-1769765249722396-0.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.784318Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f52e-7899-814f-888d48dd0a75",
+        "image_url": "https://cdn.tmlinks.ir/uploads/009dbc05-14f1-4a05-b0c4-91770eccf367-1783859073585-17838590508297460092329337306122.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.781394Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f52b-7ac6-8730-a743612fab1e",
+        "image_url": "https://cdn.tmlinks.ir/uploads/2e4d8e77-f01f-4e2f-aef9-4c1f8dbcdaac-1783814512311-itmosinks.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.778239Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f528-7517-bc10-b06ae7606506",
+        "image_url": "https://cdn.tmlinks.ir/uploads/570cea9e-e8c0-455f-bf74-efb225634513-1783814455628-calling_icon.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.775237Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f525-730d-bb9a-5f48da5274c4",
+        "image_url": "https://cdn.tmlinks.ir/uploads/49daf184-0693-45a8-a421-5250b376b437-1783814447579-image.jpg",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.771916Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f521-7ea3-bdcd-d64807be90c7",
+        "image_url": "https://cdn.tmlinks.ir/uploads/7c4d919e-fe08-49e1-8868-4ab9dc1d177e-1783813199037-ChatGPT_Image_Jun_26__2026__01_51_42_AM.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.76866Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f51e-7940-9f42-41a5c2ebf48b",
+        "image_url": "https://cdn.tmlinks.ir/uploads/b2b630f1-34c7-4fb3-b02e-28677e8e0bb0-1783812629307-copy_icon.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.765333Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f51b-7363-a0f8-60a80256439e",
+        "image_url": "https://cdn.tmlinks.ir/uploads/10a315a1-12ac-476d-842a-5c4b0f6f8074-1783811720359-ChatGPT_Image_Jun_27__2026__11_42_36_PM.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.762032Z"
+      },
+      {
+        "createdAt": "2026-08-31T21:13:56Z",
+        "id": "01a059ab-f515-7021-b830-560f18b9fddd",
+        "image_url": "https://cdn.tmlinks.ir/uploads/3a14791d-e02f-49ea-8f49-06eee31cbf5e-1783770323602-scaled_bale.png",
+        "is_active": true,
+        "profile_categories_id": "01a056da-fe0b-70fc-9c3f-eb5d1503327b",
+        "updatedAt": "2026-08-31T21:13:56.755524Z"
+      }
+    ]
+  },
+  "summary": {
+    "total_categories": 23,
+    "total_items": 123,
+    "categories_with_items": 17
+  }
+}

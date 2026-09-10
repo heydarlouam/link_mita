@@ -342,14 +342,29 @@ class _ProfilePageState extends State<ProfilePage> {
           .where((type) => type != PageType.empty)
           .toList();
 
+      // if (filteredTypes.isNotEmpty) {
+      //   items.add(
+      //     Container(
+      //       key: _pageTypeKey,
+      //       child: PageTypeSection(
+      //         pageTypes: filteredTypes,
+      //         isGrey: greyIndex % 2 == 0,
+      //         profileId: profile.id ?? '', // ✅ ارسال profileId
+      //       ),
+      //     ),
+      //   );
+      //   greyIndex++;
+      // }
+      // در _buildBodyItems
       if (filteredTypes.isNotEmpty) {
+        print('✅ profile.id = ${profile.id}'); // ← این خط را اضافه کنید
         items.add(
           Container(
             key: _pageTypeKey,
             child: PageTypeSection(
               pageTypes: filteredTypes,
               isGrey: greyIndex % 2 == 0,
-              profileId: profile.$id ?? '', // ✅ ارسال profileId
+              profileId: profile.id ?? '',
             ),
           ),
         );

@@ -54,7 +54,7 @@ class CustomLinkItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = context.isDarkMode;
     final nameFa = link.name_fa ?? '';
-    final id = link.$id ?? '';
+    final id = link.id ?? '';
     final iconUrl = link.icon_url ?? '';
     final linkUrl = link.link_url ?? '';
 

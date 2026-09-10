@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:link_mita/core/data/datasource/domain_remote_datasource.dart';
-import 'package:link_mita/core/data/error/failures.dart';
+import 'package:link_mita/core/data/datasource/services/error/failures.dart';
 import 'package:link_mita/core/data/models/domain_response_model.dart';
 import 'package:link_mita/core/data/util/repository_util.dart';
 

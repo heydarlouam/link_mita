@@ -2,7 +2,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:link_mita/core/data/datasource/category_remote_datasource.dart';
-import 'package:link_mita/core/data/error/failures.dart';
+import 'package:link_mita/core/data/datasource/services/error/failures.dart';
 
 import 'package:link_mita/core/data/models/category_model.dart';
 import 'package:link_mita/core/data/util/repository_util.dart';
@@ -25,6 +25,7 @@ class CategoryRepositoryImpl implements CategoryRepository {
   @override
   Future<Either<Failure, List<CategoryModel>>> getCategories(
       String profileId) async {
+    print(profileId);
     return RepositoryUtil.catchOrThrow(
       body: () => _remoteDataSource.getCategories(profileId),
     );
@@ -34,7 +35,7 @@ class CategoryRepositoryImpl implements CategoryRepository {
   Future<Either<Failure, List<CategoryItemModel>>> getCategoryItems(
       String categoryId, {
         int offset = 0,
-        int limit = 10,
+        int limit = 20,
       }) async {
     return RepositoryUtil.catchOrThrow(
       body: () => _remoteDataSource.getCategoryItems(

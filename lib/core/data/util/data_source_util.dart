@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
-import '../error/exceptions.dart';
+import 'package:link_mita/core/data/datasource/services/error/exceptions.dart';
+
 
 class DataSourceUtil {
   static Future<T> dioCatchOrThrow<T>(Future<T> Function() body) async {

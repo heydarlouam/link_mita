@@ -6,22 +6,35 @@ part 'category_model.g.dart';
 
 @JsonSerializable()
 class CategoryModel extends Equatable {
-  final String? $id;
-  final String? name_fa;
-  final String? type; // 'menu' یا 'portfolio'
-  final bool? is_active;
-  final String? profile_id;
-  final String? $createdAt;
-  final String? $updatedAt;
+  @JsonKey(name: 'id')  // ✅ تغییر از '$id' به 'id'
+  final String? id;
+
+  @JsonKey(name: 'name_fa')
+  final String? nameFa;
+
+  @JsonKey(name: 'type')
+  final String? type;
+
+  @JsonKey(name: 'is_active')
+  final bool? isActive;
+
+  @JsonKey(name: 'profiles_id')  // ✅ تغییر: profile_id → profiles_id
+  final String? profileId;
+
+  @JsonKey(name: 'createdAt')  // ✅ تغییر از '$createdAt' به 'createdAt'
+  final String? createdAt;
+
+  @JsonKey(name: 'updatedAt')  // ✅ تغییر از '$updatedAt' به 'updatedAt'
+  final String? updatedAt;
 
   const CategoryModel({
-    this.$id,
-    this.name_fa,
+    this.id,
+    this.nameFa,
     this.type,
-    this.is_active,
-    this.profile_id,
-    this.$createdAt,
-    this.$updatedAt,
+    this.isActive,
+    this.profileId,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) =>
@@ -30,35 +43,56 @@ class CategoryModel extends Equatable {
   Map<String, dynamic> toJson() => _$CategoryModelToJson(this);
 
   @override
-  List<Object?> get props => [$id, name_fa, type];
+  List<Object?> get props => [id, nameFa, type];
 }
 
 @JsonSerializable()
 class CategoryItemModel extends Equatable {
-  final String? $id;
+  @JsonKey(name: 'id')  // ✅ تغییر از '$id' به 'id'
+  final String? id;
+
+  @JsonKey(name: 'title')
   final String? title;
+
+  @JsonKey(name: 'description')
   final String? description;
-  final String? image_url;
+
+  @JsonKey(name: 'image_url')
+  final String? imageUrl;
+
+  @JsonKey(name: 'price')
   final String? price;
-  final String? click_url;
-  final bool? is_active;
-  final String? profile_category_id;
-  final String? profile_id;
-  final String? $createdAt;
-  final String? $updatedAt;
+
+  @JsonKey(name: 'click_url')
+  final String? clickUrl;
+
+  @JsonKey(name: 'is_active')
+  final bool? isActive;
+
+  @JsonKey(name: 'profile_categories_id')  // ✅ تغییر: profile_category_id → profile_categories_id
+  final String? profileCategoryId;
+
+  @JsonKey(name: 'profiles_id')  // ✅ تغییر: profile_id → profiles_id
+  final String? profileId;
+
+  @JsonKey(name: 'createdAt')  // ✅ تغییر از '$createdAt' به 'createdAt'
+  final String? createdAt;
+
+  @JsonKey(name: 'updatedAt')  // ✅ تغییر از '$updatedAt' به 'updatedAt'
+  final String? updatedAt;
 
   const CategoryItemModel({
-    this.$id,
+    this.id,
     this.title,
     this.description,
-    this.image_url,
+    this.imageUrl,
     this.price,
-    this.click_url,
-    this.is_active,
-    this.profile_category_id,
-    this.profile_id,
-    this.$createdAt,
-    this.$updatedAt,
+    this.clickUrl,
+    this.isActive,
+    this.profileCategoryId,
+    this.profileId,
+    this.createdAt,
+    this.updatedAt,
   });
 
   factory CategoryItemModel.fromJson(Map<String, dynamic> json) =>
@@ -67,5 +101,5 @@ class CategoryItemModel extends Equatable {
   Map<String, dynamic> toJson() => _$CategoryItemModelToJson(this);
 
   @override
-  List<Object?> get props => [$id, title, price];
+  List<Object?> get props => [id, title, price];
 }

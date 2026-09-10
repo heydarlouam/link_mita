@@ -1,11 +1,10 @@
-
-
+// lib/core/data/repositories/appointment_repository.dart
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
-import '../datasource/appointment_remote_datasource.dart';
-import '../error/failures.dart';
-import '../models/appointment_domain.dart';
-import '../util/repository_util.dart';
+import 'package:link_mita/core/data/datasource/appointment_remote_datasource.dart';
+import 'package:link_mita/core/data/datasource/services/error/failures.dart';
+import 'package:link_mita/core/data/models/appointment_domain.dart';
+import 'package:link_mita/core/data/util/repository_util.dart';
 
 abstract class AppointmentRepository {
   Future<Either<Failure, List<WorkingHour>>> getWorkingHours(String profileId);
@@ -25,8 +24,8 @@ abstract class AppointmentRepository {
   Future<Either<Failure, List<Appointment>>> searchAppointments({
     required String profileId,
     required String phone,
+    int limit = 20,
   });
-  // Future<Either<Failure, Map<String, dynamic>>> getProfile(String profileId);
 }
 
 @LazySingleton(as: AppointmentRepository)
@@ -81,21 +80,14 @@ class AppointmentRepositoryImpl implements AppointmentRepository {
   Future<Either<Failure, List<Appointment>>> searchAppointments({
     required String profileId,
     required String phone,
+    int limit = 20,
   }) async {
     return RepositoryUtil.catchOrThrow(
       body: () => _remoteDataSource.searchAppointments(
         profileId: profileId,
         phone: phone,
+        limit: limit,
       ),
     );
   }
-
-  // @override
-  // Future<Either<Failure, Map<String, dynamic>>> getProfile(
-  //     String profileId,
-  //     ) async {
-  //   return RepositoryUtil.catchOrThrow(
-  //     body: () => _remoteDataSource.getProfile(profileId),
-  //   );
-  // }
 }

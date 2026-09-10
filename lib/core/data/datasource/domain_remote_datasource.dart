@@ -1,50 +1,16 @@
-
+// lib/core/data/datasource/domain_remote_datasource.dart
 import 'package:injectable/injectable.dart';
 import 'package:link_mita/core/data/models/domain_response_model.dart';
-import 'package:link_mita/core/data/network/api_client.dart';
-import 'package:link_mita/core/data/network/api_constant.dart';
+import 'package:link_mita/core/data/datasource/services/api_client.dart';
+import 'package:link_mita/core/data/datasource/services/api_constant.dart';
 
 abstract class DomainRemoteDataSource {
   Future<DomainResponseModel> sendDomainRequest(String domain);
   Future<DomainResponseModel> sendPathRequest(String path);
 }
 
-@LazySingleton(as: DomainRemoteDataSource)  // ← این annotation مهم است
-class DomainRemoteDataSourceImpl implements DomainRemoteDataSource {
-  final ApiClient apiClient;
-
-  const DomainRemoteDataSourceImpl(this.apiClient);
-
-  @override
-  Future<DomainResponseModel> sendDomainRequest(String domain) {
-
-   // print('az domain mizaneh');
-    print(domain);
-    return apiClient.postTM(
-      ApiConstant.executions,
-      data: {'domain': domain},
-      converter: (e) => DomainResponseModel.fromJson(e),
-    );
-  }
-
-  @override
-  Future<DomainResponseModel> sendPathRequest(String path) {
-
-  //  print('az path mizaneh');
-    print(path);
-    return apiClient.postTM(
-
-      ApiConstant.executions,
-      data: {'path': path},
-      converter: (e) => DomainResponseModel.fromJson(e),
-    );
-  }
-}
-
-
-
 // ============================================================
-// نسخه جدید (Fikaro)
+// نسخه جدید (Fikaro) - فقط این یک نسخه فعال باشد
 // ============================================================
 @LazySingleton(as: DomainRemoteDataSource)
 class DomainRemoteDataSourceImplFikaro implements DomainRemoteDataSource {
@@ -63,7 +29,6 @@ class DomainRemoteDataSourceImplFikaro implements DomainRemoteDataSource {
         converter: (e) => DomainResponseModel.fromJson(e),
       );
 
-      // استخراج اطلاعات از data (که کل پاسخ JSON هست)
       final profileData = response.data['profile'] as Map<String, dynamic>?;
 
       print('✅ پروفایل با domain پیدا شد');
@@ -90,7 +55,6 @@ class DomainRemoteDataSourceImplFikaro implements DomainRemoteDataSource {
         converter: (e) => DomainResponseModel.fromJson(e),
       );
 
-      // استخراج اطلاعات از data (که کل پاسخ JSON هست)
       final profileData = response.data['profile'] as Map<String, dynamic>?;
 
       print('✅ پروفایل با path پیدا شد');
@@ -99,7 +63,6 @@ class DomainRemoteDataSourceImplFikaro implements DomainRemoteDataSource {
         print('📊 بازدید: ${profileData['visit']}');
         print('🏷️ برند: ${profileData['brand_name']}');
 
-        // استخراج کارت‌های بانکی
         final bankCards = profileData['bank_cards'] as List?;
         if (bankCards != null && bankCards.isNotEmpty) {
           print('💳 تعداد کارت‌های بانکی: ${bankCards.length}');

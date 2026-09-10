@@ -84,6 +84,9 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      print("widget.profileId");
+      print(widget.profileId);
+      print(widget.type);
       context.read<CategoryBloc>().add(
         OpenCategorySheetEvent(
           profileId: widget.profileId,
@@ -182,8 +185,8 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
 
         String? selectedId = state.selectedCategoryId;
         if (selectedId != null &&
-            !categories.any((cat) => cat.$id == selectedId)) {
-          selectedId = categories.first.$id;
+            !categories.any((cat) => cat.id == selectedId)) {
+          selectedId = categories.first.id;
         }
 
         return Container(
@@ -278,18 +281,18 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
         itemCount: categories.length,
         itemBuilder: (context, index) {
           final category = categories[index];
-          final isSelected = selectedId == category.$id;
+          final isSelected = selectedId == category.id;
 
           // ✅ فقط نام دسته‌بندی رو بررسی می‌کنیم، اگر نباشه نمایش نمیده
           // final hasName = _isValid(category.name_fa);
-          final hasName = StringUtils.isValid(category.name_fa);
+          final hasName = StringUtils.isValid(category.nameFa);
           if (!hasName) return const SizedBox.shrink();
 
           return GestureDetector(
             onTap: () {
-              if (selectedId != category.$id) {
+              if (selectedId != category.id) {
                 context.read<CategoryBloc>().add(
-                  ChangeCategoryEvent(category.$id!),
+                  ChangeCategoryEvent(category.id!),
                 );
               }
             },
@@ -311,7 +314,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
               ),
               child: Center(
                 child: Text(
-                  category.name_fa!,
+                  category.nameFa!,
                   style: TextStyle(
                     color: isSelected
                         ? colorScheme.onPrimary
@@ -393,7 +396,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
   //   return hasImage && !hasText;
   // }
   bool _isImageOnly(CategoryItemModel item) {
-    final hasImage = StringUtils.isValid(item.image_url);
+    final hasImage = StringUtils.isValid(item.imageUrl);
     final hasText = StringUtils.isValid(item.title) ||
         StringUtils.isValid(item.description) ||
         _hasPrice(item);
@@ -587,8 +590,8 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
   Widget _buildPureGrid(BuildContext context, CategoryState state) {
     final colorScheme = Theme.of(context).colorScheme;
     final itemsWithImage =
-    // state.categoryItems.where((e) => _isValid(e.image_url)).toList();
-    state.categoryItems.where((e) => StringUtils.isValid(e.image_url)).toList();
+    // state.categoryItems.where((e) => _isValid(e.imageUrl)).toList();
+    state.categoryItems.where((e) => StringUtils.isValid(e.imageUrl)).toList();
     if (itemsWithImage.isEmpty) {
       return Expanded(
         child: Center(
@@ -647,7 +650,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
         ),
         clipBehavior: Clip.antiAlias,
         child: Image.network(
-          item.image_url!,
+          item.imageUrl!,
           width: double.infinity,
           height: double.infinity,
           fit: BoxFit.cover,
@@ -694,7 +697,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(16),
           child: Image.network(
-            item.image_url!,
+            item.imageUrl!,
             width: double.infinity,
             height: double.infinity,
             fit: BoxFit.cover,
@@ -719,11 +722,11 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
 
     // final hasPrice = _isValid(item.price) && item.price != '0';
     // final hasDescription = _isValid(item.description);
-    // final hasImage = _isValid(item.image_url);
+    // final hasImage = _isValid(item.imageUrl);
     // final hasTitle = _isValid(item.title);
     final hasPrice = StringUtils.isValid(item.price) && item.price != '0';
     final hasDescription = StringUtils.isValid(item.description);
-    final hasImage = StringUtils.isValid(item.image_url);
+    final hasImage = StringUtils.isValid(item.imageUrl);
     final hasTitle = StringUtils.isValid(item.title);
 
     if (!hasTitle && !hasDescription && !hasPrice && !hasImage) {
@@ -758,7 +761,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
               if (hasImage)
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: _buildNetworkImage(item.image_url!),
+                  child: _buildNetworkImage(item.imageUrl!),
                 ),
               if (hasImage) const SizedBox(width: 16),
               Expanded(
@@ -936,9 +939,9 @@ class CategoryItemDetail extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     final hasPrice = StringUtils.isValid(item.price) && item.price != '0';
-    final hasLink = StringUtils.isValid(item.click_url);
+    final hasLink = StringUtils.isValid(item.clickUrl);
     final hasDescription = StringUtils.isValid(item.description);
-    final hasImage = StringUtils.isValid(item.image_url);
+    final hasImage = StringUtils.isValid(item.imageUrl);
     return Container(
       height: MediaQuery.of(context).size.height * 0.85,
       decoration: BoxDecoration(
@@ -966,7 +969,7 @@ class CategoryItemDetail extends StatelessWidget {
 
             // ✅ تصویر با قابلیت زوم - فقط اگر وجود داشته باشد
             if (hasImage)
-              _buildLargeImage(item.image_url!, context),
+              _buildLargeImage(item.imageUrl!, context),
 
             if (hasImage) const SizedBox(height: 20),
 
@@ -1069,8 +1072,8 @@ class CategoryItemDetail extends StatelessWidget {
                       onPressed: () {
                         Navigator.pop(context);
                         LaunchUtil.launchWeb(
-                          item.click_url!,
-                          item.$id ?? '',
+                          item.clickUrl!,
+                          item.id ?? '',
                         );
                       },
                       icon: const Icon(Entypo.link),

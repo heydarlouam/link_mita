@@ -3,7 +3,6 @@ import 'package:injectable/injectable.dart';
 import 'package:link_mita/core/data/models/appointment_domain.dart';
 import 'package:shamsi_date/shamsi_date.dart';
 
-
 @lazySingleton
 class TimeSlotService {
   int _timeToMinutes(String time) {
@@ -31,6 +30,9 @@ class TimeSlotService {
   }
 
   List<TimeSlot> generateTimeSlots(WorkingHour wh) {
+    print('🔧 تولید اسلات برای: ${wh.startTime} تا ${wh.endTime}');
+    print('   slotDuration: ${wh.slotDuration}, slotGap: ${wh.slotGap}');
+
     final startMin = _timeToMinutes(wh.startTime);
     final endMin = _timeToMinutes(wh.endTime);
     final slotDuration = wh.slotDuration;
@@ -44,6 +46,7 @@ class TimeSlotService {
     if (lunchBreak != null) {
       lunchStart = _timeToMinutes(lunchBreak.$1);
       lunchEnd = _timeToMinutes(lunchBreak.$2);
+      print('   ناهار: ${lunchBreak.$1} تا ${lunchBreak.$2}');
     }
 
     final List<TimeSlot> slots = [];
@@ -88,6 +91,7 @@ class TimeSlotService {
       slotCount++;
     }
 
+    print('✅ تعداد اسلات تولید شده: ${slots.length}');
     return slots;
   }
 
@@ -97,21 +101,36 @@ class TimeSlotService {
     required bool isToday,
     required int nowMinutes,
   }) {
+    print('🔍 پردازش اسلات‌ها با اپوینتمنت‌ها');
+    print('   تعداد اسلات‌ها: ${slots.length}');
+    print('   تعداد اپوینتمنت‌ها: ${appointments.length}');
+    print('   isToday: $isToday, nowMinutes: $nowMinutes');
+
     return slots.map((slot) {
       final slotStart = _timeToMinutes(slot.startTime);
       final slotEnd = _timeToMinutes(slot.endTime);
 
       if (isToday && slotEnd <= nowMinutes) {
+        print('   ⏰ اسلات ${slot.startTime}-${slot.endTime} گذشته است');
         return slot.copyWith(state: SlotState.past);
       }
 
       for (var app in appointments) {
-        if (!app.isRegistered) continue;
+        if (!app.isRegistered) {
+          print('   ❌ اپوینتمنت ${app.appointmentTimeStart} ثبت نشده است');
+          continue;
+        }
 
         final appStart = _timeToMinutes(app.appointmentTimeStart);
         final appEnd = _timeToMinutes(app.appointmentTimeEnd);
 
+        print('   🔍 بررسی: اسلات ${slot.startTime}-${slot.endTime} با اپوینتمنت ${app.appointmentTimeStart}-${app.appointmentTimeEnd}');
+        print('      slotStart: $slotStart, slotEnd: $slotEnd');
+        print('      appStart: $appStart, appEnd: $appEnd');
+        print('      تداخل: ${slotStart < appEnd && slotEnd > appStart}');
+
         if (slotStart < appEnd && slotEnd > appStart) {
+          print('   ✅ تداخل پیدا شد!');
           return slot.copyWith(state: SlotState.occupied, appointment: app);
         }
       }
