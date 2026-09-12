@@ -8,8 +8,8 @@ part of 'working_hour_model.dart';
 
 WorkingHourModel _$WorkingHourModelFromJson(Map<String, dynamic> json) =>
     WorkingHourModel(
-      id: json[r'$id'] as String?,
-      profileId: json['profile_id'] as String?,
+      id: json['id'] as String?,
+      profileId: json['profiles_id'] as String?,
       dayOfWeek: const StringToIntConverter().fromJson(json['day_of_week']),
       startTime: json['start_time'] as String,
       endTime: json['end_time'] as String,
@@ -22,14 +22,14 @@ WorkingHourModel _$WorkingHourModelFromJson(Map<String, dynamic> json) =>
       slotGap: const StringToIntConverter().fromJson(json['slot_gap']),
       breakAfterSlots:
           const StringToIntConverter().fromJson(json['break_after_slots']),
-      createdAt: json[r'$createdAt'] as String?,
-      updatedAt: json[r'$updatedAt'] as String?,
+      createdAt: json['created_at'] as String?,
+      updatedAt: json['updated_at'] as String?,
     );
 
 Map<String, dynamic> _$WorkingHourModelToJson(WorkingHourModel instance) =>
     <String, dynamic>{
-      r'$id': instance.id,
-      'profile_id': instance.profileId,
+      'id': instance.id,
+      'profiles_id': instance.profileId,
       'day_of_week': const StringToIntConverter().toJson(instance.dayOfWeek),
       'start_time': instance.startTime,
       'end_time': instance.endTime,
@@ -42,6 +42,6 @@ Map<String, dynamic> _$WorkingHourModelToJson(WorkingHourModel instance) =>
       'slot_gap': const StringToIntConverter().toJson(instance.slotGap),
       'break_after_slots':
           const StringToIntConverter().toJson(instance.breakAfterSlots),
-      r'$createdAt': instance.createdAt,
-      r'$updatedAt': instance.updatedAt,
+      'created_at': instance.createdAt,
+      'updated_at': instance.updatedAt,
     };

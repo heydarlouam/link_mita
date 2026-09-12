@@ -47,5 +47,12 @@
 	<true/>
 	<key>NSContactsUsageDescription</key>
     <string>برنامه برای ذخیره مخاطب جدید به این دسترسی نیاز دارد</string>
+    <key>LSApplicationQueriesSchemes</key>
+    <array>
+        <string>comgooglemaps</string>
+        <string>waze</string>
+        <string>neshan</string>
+        <string>balad</string>
+    </array>
 </dict>
 </plist>

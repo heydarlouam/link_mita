@@ -195,6 +195,12 @@ import 'package:shamsi_date/shamsi_date.dart';
 import '../../../../../../data/models/appointment_domain.dart';
 
 class AppointmentState extends Equatable {
+
+  final bool isLoadingMore;      // ⬅️ جدید
+  final bool hasMore;            // ⬅️ جدید
+  final int currentOffset;       // ⬅️ جدید
+  final String currentPhone;     // ⬅️ جدید (برای LoadMore)
+
   // Loading states
   final bool loading;
   final bool loadingAppointments;
@@ -231,6 +237,10 @@ class AppointmentState extends Equatable {
   final bool hasSearched;
 
   const AppointmentState({
+    this.isLoadingMore = false,
+    this.hasMore = true,
+    this.currentOffset = 0,
+    this.currentPhone = '',
     this.loading = true,
     this.loadingAppointments = true,
     this.isSearching = false,
@@ -255,6 +265,10 @@ class AppointmentState extends Equatable {
   });
 
   AppointmentState copyWith({
+    bool? isLoadingMore,
+    bool? hasMore,
+    int? currentOffset,
+    String? currentPhone,
     bool? loading,
     bool? loadingAppointments,
     bool? isSearching,
@@ -280,6 +294,10 @@ class AppointmentState extends Equatable {
     bool clearSuccess = false,
   }) {
     return AppointmentState(
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      hasMore: hasMore ?? this.hasMore,
+      currentOffset: currentOffset ?? this.currentOffset,
+      currentPhone: currentPhone ?? this.currentPhone,
       loading: loading ?? this.loading,
       loadingAppointments: loadingAppointments ?? this.loadingAppointments,
       isSearching: isSearching ?? this.isSearching,

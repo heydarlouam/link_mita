@@ -106,7 +106,7 @@ class _BankCardItem extends StatelessWidget {
                 ),
               ),
             if (card.icon_url != null && card.icon_url!.isNotEmpty)
-              GapConstant.h28,
+              GapConstant.h12,
             if (cardNumber.isNotEmpty)
               Row(
                 children: [
@@ -136,10 +136,10 @@ class _BankCardItem extends StatelessWidget {
                   ),
                 ],
               ),
-            if (cardNumber.isNotEmpty) GapConstant.h16,
+            if (cardNumber.isNotEmpty) GapConstant.h12,
             if (cardNumber.isNotEmpty)
               Container(color: Colors.grey.shade600, width: 120, height: 2),
-            if (cardNumber.isNotEmpty) GapConstant.h16,
+            if (cardNumber.isNotEmpty)GapConstant.h12,
             if (shabaNumber.isNotEmpty)
               Row(
                 children: [
@@ -163,7 +163,7 @@ class _BankCardItem extends StatelessWidget {
                   Expanded(child: Text(shabaNumber)),
                 ],
               ),
-            if (shabaNumber.isNotEmpty) GapConstant.h8,
+            if (shabaNumber.isNotEmpty) GapConstant.h12,
             if (nameFa.isNotEmpty || fullname.isNotEmpty)
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

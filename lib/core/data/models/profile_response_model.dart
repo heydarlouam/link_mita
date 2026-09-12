@@ -1,3 +1,4 @@
+// lib/core/data/models/profile_response_model.dart
 import 'package:json_annotation/json_annotation.dart';
 
 part 'profile_response_model.g.dart';
@@ -22,9 +23,16 @@ class ProfileModel {
   final String? logo_url;
   final String? path_url;
   final String? domain_url;
-  final String? $id;
-  final String? $createdAt;
-  final String? $updatedAt;
+
+  // ⬇️ پشتیبانی از هر دو فرمت
+  @JsonKey(name: 'id')  // برای Supabase
+  final String? id;
+
+  @JsonKey(name: 'created_at')
+  final String? createdAt;
+
+  @JsonKey(name: 'updated_at')
+  final String? updatedAt;
 
   @JsonKey(fromJson: _pageTypeFromJson, toJson: _pageTypeToJson)
   final List<PageType>? page_type;
@@ -42,6 +50,10 @@ class ProfileModel {
   final List<ProfileLinkModel>? address;
   final ProfileLinksModel? links;
 
+  // 🆕 بخش‌های جدید
+  final List<BannerModel>? banners;
+  final List<CertificateModel>? certificates;
+
   ProfileModel({
     this.fullname,
     this.brand_name,
@@ -50,9 +62,9 @@ class ProfileModel {
     this.logo_url,
     this.path_url,
     this.domain_url,
-    this.$id,
-    this.$createdAt,
-    this.$updatedAt,
+    this.id,
+    this.createdAt,
+    this.updatedAt,
     this.page_type,
     this.expire_date,
     this.change_logo_color,
@@ -63,10 +75,32 @@ class ProfileModel {
     this.custom,
     this.address,
     this.links,
+    this.banners,          // 🆕
+    this.certificates,     // 🆕
   });
 
-  factory ProfileModel.fromJson(Map<String, dynamic> json) =>
-      _$ProfileModelFromJson(json);
+  factory ProfileModel.fromJson(Map<String, dynamic> json) {
+    // ⬇️ پشتیبانی از هر دو فرمت (Appwrite + Supabase)
+    final normalized = <String, dynamic>{...json};
+
+    // اگه $id داشت، به id تبدیل کن
+    if (normalized['\$id'] != null && normalized['id'] == null) {
+      normalized['id'] = normalized['\$id'];
+    }
+    if (normalized['\$createdAt'] != null && normalized['created_at'] == null) {
+      normalized['created_at'] = normalized['\$createdAt'];
+    }
+    if (normalized['\$updatedAt'] != null && normalized['updated_at'] == null) {
+      normalized['updated_at'] = normalized['\$updatedAt'];
+    }
+
+    // اگه profile_id داشت، به profiles_id تبدیل کن
+    if (normalized['profile_id'] != null && normalized['profiles_id'] == null) {
+      normalized['profiles_id'] = normalized['profile_id'];
+    }
+
+    return _$ProfileModelFromJson(normalized);
+  }
 
   Map<String, dynamic> toJson() => _$ProfileModelToJson(this);
 
@@ -141,13 +175,13 @@ class ProfileLinksModel {
 class ProfileResponseModel {
   final bool success;
   final String message;
-  final String searchMethod;
+  final String? searchMethod;
   final ProfileModel profile;
 
   ProfileResponseModel({
     required this.success,
     required this.message,
-    required this.searchMethod,
+    this.searchMethod,
     required this.profile,
   });
 
@@ -159,60 +193,181 @@ class ProfileResponseModel {
 
 @JsonSerializable()
 class BankCardModel {
+  // ⬇️ پشتیبانی از هر دو فرمت
+  @JsonKey(name: 'profiles_id')
+  final String? profiles_id;
+
+  @JsonKey(name: 'profile_id')
   final String? profile_id;
+
   final String? card_number;
   final String? shaba_number;
   final String? icon_url;
   final String? name_fa;
   final String? fullname;
-  final String? $id;
-  final String? $createdAt;
-  final String? $updatedAt;
+
+  @JsonKey(name: 'id')
+  final String? id;
+
+  @JsonKey(name: 'created_at')
+  final String? createdAt;
+
+  @JsonKey(name: 'updated_at')
+  final String? updatedAt;
 
   BankCardModel({
+    this.profiles_id,
     this.profile_id,
     this.card_number,
     this.shaba_number,
     this.icon_url,
     this.name_fa,
     this.fullname,
-    this.$id,
-    this.$createdAt,
-    this.$updatedAt,
+    this.id,
+    this.createdAt,
+    this.updatedAt,
   });
 
-  factory BankCardModel.fromJson(Map<String, dynamic> json) =>
-      _$BankCardModelFromJson(json);
+  factory BankCardModel.fromJson(Map<String, dynamic> json) {
+    final normalized = <String, dynamic>{...json};
+
+    // اگه $id داشت، به id تبدیل کن
+    if (normalized['\$id'] != null && normalized['id'] == null) {
+      normalized['id'] = normalized['\$id'];
+    }
+    // اگه profile_id داشت، به profiles_id تبدیل کن
+    if (normalized['profile_id'] != null && normalized['profiles_id'] == null) {
+      normalized['profiles_id'] = normalized['profile_id'];
+    }
+    if (normalized['\$createdAt'] != null && normalized['created_at'] == null) {
+      normalized['created_at'] = normalized['\$createdAt'];
+    }
+
+    return _$BankCardModelFromJson(normalized);
+  }
 
   Map<String, dynamic> toJson() => _$BankCardModelToJson(this);
 }
 
 @JsonSerializable()
 class ProfileLinkModel {
+  // ⬇️ پشتیبانی از هر دو فرمت
+  @JsonKey(name: 'profiles_id')
+  final String? profiles_id;
+
+  @JsonKey(name: 'profile_id')
   final String? profile_id;
+
   final String? icon_url;
   final String? name_fa;
   final String? link_url;
   final String? type;
   final int? visit;
-  final String? $id;
-  final String? $createdAt;
-  final String? $updatedAt;
+
+  @JsonKey(name: 'id')
+  final String? id;
+
+  @JsonKey(name: 'created_at')
+  final String? createdAt;
+
+  @JsonKey(name: 'updated_at')
+  final String? updatedAt;
 
   ProfileLinkModel({
+    this.profiles_id,
     this.profile_id,
     this.icon_url,
     this.name_fa,
     this.link_url,
     this.type,
     this.visit,
-    this.$id,
-    this.$createdAt,
-    this.$updatedAt,
+    this.id,
+    this.createdAt,
+    this.updatedAt,
   });
 
-  factory ProfileLinkModel.fromJson(Map<String, dynamic> json) =>
-      _$ProfileLinkModelFromJson(json);
+  factory ProfileLinkModel.fromJson(Map<String, dynamic> json) {
+    final normalized = <String, dynamic>{...json};
+
+    // اگه $id داشت، به id تبدیل کن
+    if (normalized['\$id'] != null && normalized['id'] == null) {
+      normalized['id'] = normalized['\$id'];
+    }
+    // اگه profile_id داشت، به profiles_id تبدیل کن
+    if (normalized['profile_id'] != null && normalized['profiles_id'] == null) {
+      normalized['profiles_id'] = normalized['profile_id'];
+    }
+    if (normalized['\$createdAt'] != null && normalized['created_at'] == null) {
+      normalized['created_at'] = normalized['\$createdAt'];
+    }
+
+    return _$ProfileLinkModelFromJson(normalized);
+  }
 
   Map<String, dynamic> toJson() => _$ProfileLinkModelToJson(this);
+}
+
+// ============================================
+// 🆕 BannerModel
+// ============================================
+@JsonSerializable()
+class BannerModel {
+  @JsonKey(name: 'id')
+  final String? id;
+
+  @JsonKey(name: 'profiles_id')
+  final String? profiles_id;
+  final String? link_url;
+  final String? image_url;
+  final int? sort_order;
+
+  @JsonKey(name: 'created_at')
+  final String? createdAt;
+
+  BannerModel({
+    this.id,
+    this.profiles_id,
+    this.image_url,
+    this.link_url,
+    this.sort_order,
+    this.createdAt,
+  });
+
+  factory BannerModel.fromJson(Map<String, dynamic> json) =>
+      _$BannerModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$BannerModelToJson(this);
+}
+
+// ============================================
+// 🆕 CertificateModel
+// ============================================
+@JsonSerializable()
+class CertificateModel {
+  @JsonKey(name: 'id')
+  final String? id;
+
+  @JsonKey(name: 'profiles_id')
+  final String? profiles_id;
+
+  final String? image_url;
+  final String? name_fa;
+  final String? link_url;
+
+  @JsonKey(name: 'created_at')
+  final String? createdAt;
+
+  CertificateModel({
+    this.id,
+    this.profiles_id,
+    this.image_url,
+    this.name_fa,
+    this.link_url,
+    this.createdAt,
+  });
+
+  factory CertificateModel.fromJson(Map<String, dynamic> json) =>
+      _$CertificateModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CertificateModelToJson(this);
 }

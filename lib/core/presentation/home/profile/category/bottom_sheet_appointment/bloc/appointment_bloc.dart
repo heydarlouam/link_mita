@@ -621,6 +621,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
     loadingAppointments: true,
   )) {
     on<LoadInitialData>(_onLoadInitialData);
+    on<LoadMoreSearchResults>(_onLoadMoreSearchResults);  // ⬅️ جدید
     on<SelectDate>(_onSelectDate);
     on<SelectSlot>(_onSelectSlot);
     on<ToggleForm>(_onToggleForm);
@@ -635,6 +636,85 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
     on<ResetSuccess>(_onResetSuccess);
   }
 
+// ============================================================
+// SEARCH (صفحه اول)
+// ============================================================
+  Future<void> _onSearchAppointments(
+      SearchAppointments event,
+      Emitter<AppointmentState> emit,
+      ) async {
+    const int pageSize = 10;
+
+    emit(state.copyWith(
+      isSearching: true,
+      error: null,
+      searchResults: [],
+      hasSearched: true,
+      currentOffset: 0,
+      currentPhone: event.phone,
+      hasMore: true,
+    ));
+
+    final result = await _repository.searchAppointments(
+      profileId: event.profileId,
+      phone: event.phone,
+      offset: 0,
+      limit: pageSize,
+    );
+
+    result.fold(
+          (failure) => emit(state.copyWith(
+        isSearching: false,
+        error: failure.message,
+        searchResults: [],
+        hasMore: false,
+      )),
+          (results) => emit(state.copyWith(
+        isSearching: false,
+        searchResults: results,
+        currentOffset: results.length,
+        hasMore: results.length == pageSize,
+        error: results.isEmpty ? 'هیچ رزروی برای این شماره پیدا نشد' : null,
+      )),
+    );
+  }
+
+// ============================================================
+// LOAD MORE
+// ============================================================
+  Future<void> _onLoadMoreSearchResults(
+      LoadMoreSearchResults event,
+      Emitter<AppointmentState> emit,
+      ) async {
+    const int pageSize = 10;
+
+    if (state.isLoadingMore || !state.hasMore) return;
+
+    emit(state.copyWith(isLoadingMore: true));
+
+    final result = await _repository.searchAppointments(
+      profileId: event.profileId,
+      phone: event.phone,
+      offset: state.currentOffset,
+      limit: pageSize,
+    );
+
+    result.fold(
+          (failure) => emit(state.copyWith(
+        isLoadingMore: false,
+        error: failure.message,
+      )),
+          (newResults) {
+        final allResults = [...state.searchResults, ...newResults];
+        emit(state.copyWith(
+          searchResults: allResults,
+          currentOffset: allResults.length,
+          hasMore: newResults.length == pageSize,
+          isLoadingMore: false,
+        ));
+      },
+    );
+  }
 
   // ============================================================
   // LOAD INITIAL DATA
@@ -676,38 +756,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
       },
     );
   }
-  // Future<void> _onLoadInitialData(
-  //     LoadInitialData event,
-  //     Emitter<AppointmentState> emit,
-  //     ) async {
-  //   emit(state.copyWith(loading: true, error: null, loadingAppointments: true));
-  //
-  //   final result = await _repository.getWorkingHours(event.profileId);
-  //
-  //   result.fold(
-  //         (failure) => emit(state.copyWith(
-  //       loading: false,
-  //       error: failure.message,
-  //       loadingAppointments: false,
-  //     )),
-  //         (workingHours) {
-  //       final activeDays = workingHours.map((wh) => wh.dayOfWeek).toList();
-  //
-  //       emit(state.copyWith(
-  //         loading: false,
-  //         workingHours: workingHours,
-  //         activeDays: activeDays,
-  //         loadingAppointments: true,
-  //       ));
-  //
-  //       add(SelectDate(date: state.selectedDate, profileId: event.profileId));
-  //     },
-  //   );
-  // }
 
-  // ============================================================
-  // SELECT DATE
-  // ============================================================
 
   Future<void> _onSelectDate(
       SelectDate event,
@@ -994,35 +1043,35 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
   // SEARCH
   // ============================================================
 
-  Future<void> _onSearchAppointments(
-      SearchAppointments event,
-      Emitter<AppointmentState> emit,
-      ) async {
-    emit(state.copyWith(
-      isSearching: true,
-      error: null,
-      searchResults: [],
-      hasSearched: true,
-    ));
-
-    final result = await _repository.searchAppointments(
-      profileId: event.profileId,
-      phone: event.phone,
-    );
-
-    result.fold(
-          (failure) => emit(state.copyWith(
-        isSearching: false,
-        error: failure.message,
-        searchResults: [],
-      )),
-          (results) => emit(state.copyWith(
-        isSearching: false,
-        searchResults: results,
-        error: results.isEmpty ? 'هیچ رزروی برای این شماره پیدا نشد' : null,
-      )),
-    );
-  }
+  // Future<void> _onSearchAppointments(
+  //     SearchAppointments event,
+  //     Emitter<AppointmentState> emit,
+  //     ) async {
+  //   emit(state.copyWith(
+  //     isSearching: true,
+  //     error: null,
+  //     searchResults: [],
+  //     hasSearched: true,
+  //   ));
+  //
+  //   final result = await _repository.searchAppointments(
+  //     profileId: event.profileId,
+  //     phone: event.phone,
+  //   );
+  //
+  //   result.fold(
+  //         (failure) => emit(state.copyWith(
+  //       isSearching: false,
+  //       error: failure.message,
+  //       searchResults: [],
+  //     )),
+  //         (results) => emit(state.copyWith(
+  //       isSearching: false,
+  //       searchResults: results,
+  //       error: results.isEmpty ? 'هیچ رزروی برای این شماره پیدا نشد' : null,
+  //     )),
+  //   );
+  // }
 
   void _onClearSearchResults(
       ClearSearchResults event,

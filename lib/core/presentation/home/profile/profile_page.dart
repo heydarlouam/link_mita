@@ -7,6 +7,7 @@ import 'package:link_mita/core/data/models/profile_response_model.dart';
 import 'package:link_mita/core/di/injection.dart';
 import 'package:link_mita/core/presentation/home/constant/gap_constant.dart';
 import 'package:link_mita/core/presentation/home/extensions/responsive_extension.dart';
+import 'package:link_mita/core/presentation/home/profile/banners/banners_section.dart';
 import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_bloc.dart';
 import 'package:link_mita/core/presentation/home/profile/bloc_profile/profile_bloc.dart';
 import 'package:link_mita/core/presentation/home/profile/bloc_profile/profile_event.dart';
@@ -15,6 +16,7 @@ import 'package:link_mita/core/presentation/home/profile/all_links/bloc/visit_bl
 import 'package:link_mita/core/presentation/home/profile/all_links/all_links.dart';
 import 'package:link_mita/core/presentation/home/profile/bank_cards/Bank_cards_section.dart';
 import 'package:link_mita/core/presentation/home/profile/category/page_type.dart';
+import 'package:link_mita/core/presentation/home/profile/certificates/certificates_section.dart';
 import 'package:link_mita/core/presentation/home/profile/custom_link/custom_link_Item.dart';
 import 'package:link_mita/core/presentation/home/profile/emty_page/empty_state.dart';
 import 'package:link_mita/core/presentation/home/profile/footer/bottom_layout.dart';
@@ -45,15 +47,8 @@ class _ProfilePageState extends State<ProfilePage> {
   late final ProfileBloc _profileBloc;
   final ItemScrollController _itemScrollController = ItemScrollController();
 
-  // ✅ کلیدهای جهانی برای هر بخش
-  final GlobalKey _profileHeaderKey = GlobalKey();
-  final GlobalKey _pageTypeKey = GlobalKey();
-  final GlobalKey _bankCardsKey = GlobalKey();
-  final GlobalKey _linksKey = GlobalKey();
-  final GlobalKey _addressKey = GlobalKey();
-  final GlobalKey _customLinksKey = GlobalKey();
-  final GlobalKey _contactKey = GlobalKey();
 
+  final Map<String, int> _sectionIndices = {};
   @override
   void initState() {
     super.initState();
@@ -77,6 +72,79 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider.value(value: _profileBloc, child: _buildContent());
+  }
+
+  Widget _appBarContent(BuildContext context) {
+    return BlocBuilder<ProfileBloc, ProfileState>(
+      builder: (context, state) {
+        String brandName = '@TmLink';
+        ProfileModel? profile;
+
+        if (state is GetProfileLoaded) {
+          final data = state.data.data;
+          final profileRaw = data['profile'];
+
+          if (profileRaw is Map<String, dynamic>) {
+            profile = ProfileModel.fromJson(profileRaw);
+            final name = profile.brand_name ?? '';
+            brandName = name.isNotEmpty ? '@$name' : '@TmLink';
+          }
+        }
+
+        return Center(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: MaxSizeConstant.maxWidth),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  brandName,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                if (context.isDisplayLargeThanTablet && profile != null)
+                  _toolbarItems(context, profile!),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+  Widget _body(BuildContext context) {
+    return BlocBuilder<ProfileBloc, ProfileState>(
+      builder: (context, state) {
+        if (state is GetProfileLoading) {
+          return const Center(child: CircularProgressIndicator.adaptive());
+        }
+
+        if (state is GetProfileError) {
+          return _errorWidget(context, state.message);
+        }
+
+        if (state is GetProfileLoaded) {
+          final data = state.data.data;
+          final profileRaw = data['profile'];
+
+          if (profileRaw is! Map<String, dynamic>) {
+            final msg = data['message'] ?? 'پروفایل یافت نشد';
+            return _errorWidget(context, msg);
+          }
+
+          final profile = ProfileModel.fromJson(profileRaw);
+          final items = _buildBodyItems(profile);
+
+          return ScrollablePositionedList.builder(
+            itemCount: items.length,
+            itemBuilder: (context, index) => items[index],
+            itemScrollController: _itemScrollController,
+          );
+        }
+
+        return const SizedBox.shrink();
+      },
+    );
   }
   Widget _buildContent() {
     return MultiBlocProvider(
@@ -110,41 +178,7 @@ class _ProfilePageState extends State<ProfilePage> {
       ),
     );
   }
-  // Widget _buildContent() {
-  //   return MultiBlocProvider(
-  //     providers: [
-  //       BlocProvider.value(value: _profileBloc),
-  //       BlocProvider(create: (context) => getIt<VisitBloc>()),
-  //       BlocProvider(create: (context) => getIt<CategoryBloc>()),
-  //       BlocProvider(create: (context) => getIt<AppointmentBloc>()),
-  //
-  //     ],
-  //     child: ValueListenableBuilder(
-  //       valueListenable: AdaptiveTheme.of(context).modeChangeNotifier,
-  //       builder: (context, _, __) {
-  //         return Scaffold(
-  //           key: _scaffoldKey,
-  //           appBar: _appBar(context),
-  //           body: _body(context),
-  //           endDrawer: _drawer(context),
-  //         );
-  //       },
-  //     ),
-  //   );
-  // }
 
-  // AppBar _appBar(BuildContext context) {
-  //   return AppBar(
-  //     centerTitle: false,
-  //     automaticallyImplyLeading: false,
-  //     titleSpacing: 32,
-  //     titleTextStyle: Theme.of(context).textTheme.titleSmall,
-  //     scrolledUnderElevation: 4,
-  //     shadowColor: Colors.grey.shade50.withOpacity(0.2),
-  //     title: _appBarContent(context),
-  //
-  //   );
-  // }
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   AppBar _appBar(BuildContext context) {
@@ -170,42 +204,20 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  Widget _appBarContent(BuildContext context) {
-    return BlocBuilder<ProfileBloc, ProfileState>(
-      builder: (context, state) {
-        String brandName = '@TmLink';
-        ProfileModel? profile;
-
-        if (state is GetProfileLoaded) {
-          final profileData = state.data.data;
-          if (profileData.containsKey('profile')) {
-            profile = ProfileModel.fromJson(profileData['profile']);
-            final name = profile?.brand_name ?? '';
-            brandName = name.isNotEmpty ? '@$name' : '@TmLink';
-          }
-        }
-
-        return Center(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: MaxSizeConstant.maxWidth),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  brandName,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                if (context.isDisplayLargeThanTablet && profile != null)
-                  _toolbarItems(context, profile!),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
+  // Widget _appBarContent(BuildContext context) {
+  //   return BlocBuilder<ProfileBloc, ProfileState>(
+  //     builder: (context, state) {
+  //       String brandName = '@TmLink';
+  //       ProfileModel? profile;
+  //
+  //       if (state is GetProfileLoaded) {
+  //         final profileData = state.data.data;
+  //         if (profileData.containsKey('profile')) {
+  //           profile = ProfileModel.fromJson(profileData['profile']);
+  //           final name = profile?.brand_name ?? '';
+  //           brandName = name.isNotEmpty ? '@$name' : '@TmLink';
+  //         }
+  //       }
 
   Widget _toolbarItems(BuildContext context, ProfileModel profile) {
     final items = _generateToolbarItem(profile).reversed.toList();
@@ -243,198 +255,269 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  Widget _body(BuildContext context) {
-    return BlocBuilder<ProfileBloc, ProfileState>(
-      builder: (context, state) {
-        if (state is GetProfileLoading) {
-          return const Center(child: CircularProgressIndicator.adaptive());
-        }
+  // Widget _body(BuildContext context) {
+  //   return BlocBuilder<ProfileBloc, ProfileState>(
+  //     builder: (context, state) {
+  //       if (state is GetProfileLoading) {
+  //         return const Center(child: CircularProgressIndicator.adaptive());
+  //       }
+  //
+  //       if (state is GetProfileError) {
+  //         return _errorWidget(context, state.message);  // جدا کن
+  //       }
+  //
+  //       if (state is GetProfileLoaded) {
+  //         final data = state.data.data;
+  //         // 🆕 چک کن success باشه
+  //         final success = data['success'] == true;
+  //         final profileRaw = data['profile'];
+  //
+  //         if (!success || profileRaw is! Map<String, dynamic>) {
+  //           // یعنی سرور گفت پیدا نشد
+  //           final msg = data['message'] ?? 'پروفایل یافت نشد';
+  //           return _errorWidget(context, msg);
+  //         }
+  //
+  //         final profile = ProfileModel.fromJson(profileRaw);
+  //         final items = _buildBodyItems(profile);
+  //
+  //         return ScrollablePositionedList.builder(
+  //           itemCount: items.length,
+  //           itemBuilder: (context, index) => items[index],
+  //           itemScrollController: _itemScrollController,
+  //         );
+  //       }
+  //
+  //       return const SizedBox.shrink();
+  //     },
+  //   );
+  // }
 
-        if (state is GetProfileError) {
-          return Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Text(
-                  '⚠️ خطا در اتصال',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'خطا: ${state.message}',
-                  style: const TextStyle(fontSize: 14, color: Colors.grey),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 16),
-                const Text(
-                  '🔒🍬 لطفاً قند شکن خود را خاموش کنید و دوباره تلاش کنید',
-                  style: TextStyle(fontSize: 14, color: Colors.orange),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 24),
-                ElevatedButton(
-                  onPressed: () {
-                    context.read<ProfileBloc>().add(
-                      GetProfileEvent(domain: widget.domain, path: widget.path),
-                    );
-                  },
-                  child: const Text('تلاش دوباره'),
-                ),
-              ],
-            ),
-          );
-        }
-        if (state is GetProfileLoaded) {
-          final profileData = state.data.data;
-          if (profileData.containsKey('profile')) {
-            final profile = ProfileModel.fromJson(profileData['profile']);
-            final items = _buildBodyItems(profile);
+  // Widget _body(BuildContext context) {
+  //   return BlocBuilder<ProfileBloc, ProfileState>(
+  //     builder: (context, state) {
+  //       if (state is GetProfileLoading) {
+  //         return const Center(child: CircularProgressIndicator.adaptive());
+  //       }
+  //
+  //       if (state is GetProfileError) {
+  //         return Center(
+  //           child: Column(
+  //             mainAxisAlignment: MainAxisAlignment.center,
+  //             children: [
+  //               const Text(
+  //                 '⚠️ خطا در اتصال',
+  //                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+  //               ),
+  //               const SizedBox(height: 8),
+  //               Text(
+  //                 'خطا: ${state.message}',
+  //                 style: const TextStyle(fontSize: 14, color: Colors.grey),
+  //                 textAlign: TextAlign.center,
+  //               ),
+  //               const SizedBox(height: 16),
+  //               const Text(
+  //                 '🔒🍬 لطفاً قند شکن خود را خاموش کنید و دوباره تلاش کنید',
+  //                 style: TextStyle(fontSize: 14, color: Colors.orange),
+  //                 textAlign: TextAlign.center,
+  //               ),
+  //               const SizedBox(height: 24),
+  //               ElevatedButton(
+  //                 onPressed: () {
+  //                   context.read<ProfileBloc>().add(
+  //                     GetProfileEvent(domain: widget.domain, path: widget.path),
+  //                   );
+  //                 },
+  //                 child: const Text('تلاش دوباره'),
+  //               ),
+  //             ],
+  //           ),
+  //         );
+  //       }
+  //       if (state is GetProfileLoaded) {
+  //         final profileData = state.data.data;
+  //         if (profileData.containsKey('profile')) {
+  //           final profile = ProfileModel.fromJson(profileData['profile']);
+  //           final items = _buildBodyItems(profile);
+  //
+  //           return ScrollablePositionedList.builder(
+  //             itemCount: items.length,
+  //             itemBuilder: (context, index) => items[index],
+  //             itemScrollController: _itemScrollController,
+  //           );
+  //         }
+  //         return const SizedBox.shrink();
+  //       }
+  //
+  //       return const SizedBox.shrink();
+  //     },
+  //   );
+  // }
 
-            return ScrollablePositionedList.builder(
-              itemCount: items.length,
-              itemBuilder: (context, index) => items[index],
-              itemScrollController: _itemScrollController,
-            );
-          }
-          return const SizedBox.shrink();
-        }
-
-        return const SizedBox.shrink();
-      },
+  Widget _errorWidget(BuildContext context, String message) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Text(
+            '⚠️ خطا در اتصال',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'خطا: $message',
+            style: const TextStyle(fontSize: 14, color: Colors.grey),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            '🔒🍬 لطفاً قند شکن خود را خاموش کنید و دوباره تلاش کنید',
+            style: TextStyle(fontSize: 14, color: Colors.orange),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 24),
+          ElevatedButton(
+            onPressed: () {
+              context.read<ProfileBloc>().add(
+                GetProfileEvent(domain: widget.domain, path: widget.path),
+              );
+            },
+            child: const Text('تلاش دوباره'),
+          ),
+        ],
+      ),
     );
   }
+  void _scrollToSection(String name) {
+    final index = _sectionIndices[name];
+    debugPrint('🎯 _scrollToSection: $name | index: $index | attached: ${_itemScrollController.isAttached}');
 
-  // ✅ متد اسکرول به یک کلید خاص
-  void _scrollToKey(GlobalKey key) {
-    final context = key.currentContext;
-    if (context != null) {
-      Scrollable.ensureVisible(
-        context,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
+    if (index == null) {
+      debugPrint('❌ section not found');
+      return;
     }
+    if (!_itemScrollController.isAttached) {
+      debugPrint('❌ controller not attached');
+      return;
+    }
+
+    _itemScrollController.scrollTo(
+      index: index,
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeInOut,
+      alignment: 0.0,
+    );
+    debugPrint('✅ scrollTo executed');
   }
 
   List<Widget> _buildBodyItems(ProfileModel profile) {
+    _sectionIndices.clear();
     List<Widget> items = [];
     int greyIndex = 0;
+
+    void addSection(String name, Widget child) {
+      _sectionIndices[name] = items.length;
+      items.add(child);
+    }
 
     // ===== 1. هدر پروفایل =====
     final hasHeaderInfo =
         (profile.fullname != null && profile.fullname!.isNotEmpty) ||
-        (profile.bio != null && profile.bio!.isNotEmpty) ||
-        (profile.phone != null && profile.phone!.isNotEmpty) ||
-        (profile.logo_url != null && profile.logo_url!.isNotEmpty);
+            (profile.bio != null && profile.bio!.isNotEmpty) ||
+            (profile.phone != null && profile.phone!.isNotEmpty) ||
+            (profile.logo_url != null && profile.logo_url!.isNotEmpty);
 
     if (hasHeaderInfo) {
-      items.add(
-        Container(
-          key: _profileHeaderKey,
-          child: ProfileHeader(profile: profile),
-        ),
-      );
+      addSection('header', ProfileHeader(profile: profile));
     }
 
-    // ===== 2. بخش page_type =====
+    // ===== 1.5 بنرها =====
+    if (profile.banners != null && profile.banners!.isNotEmpty) {
+      addSection('banners', BannersSection(
+        banners: profile.banners!,
+        isGrey: greyIndex % 2 == 0,
+      ));
+      greyIndex++;
+    }
+
+    // ===== 2. page_type =====
     if (profile.page_type != null && profile.page_type!.isNotEmpty) {
       final filteredTypes = profile.page_type!
-          .where((type) => type != PageType.empty)
-          .toList();
-
+          .where((type) => type != PageType.empty).toList();
       if (filteredTypes.isNotEmpty) {
-        items.add(
-          Container(
-            key: _pageTypeKey,
-            child: PageTypeSection(
-              pageTypes: filteredTypes,
-              isGrey: greyIndex % 2 == 0,
-              profileId: profile.$id ?? '', // ✅ ارسال profileId
-            ),
-          ),
-        );
+        addSection('page_type', PageTypeSection(
+          pageTypes: filteredTypes,
+          isGrey: greyIndex % 2 == 0,
+          profileId: profile.id ?? '',
+        ));
         greyIndex++;
       }
     }
 
     // ===== 3. شماره کارت =====
     if (profile.bank_cards != null && profile.bank_cards!.isNotEmpty) {
-      items.add(
-        Container(
-          key: _bankCardsKey,
-          child: BankCardsSection(
-            cards: profile.bank_cards!,
-            isGrey: greyIndex % 2 == 0,
-          ),
-        ),
-      );
+      addSection('bank_cards', BankCardsSection(
+        cards: profile.bank_cards!,
+        isGrey: greyIndex % 2 == 0,
+      ));
       greyIndex++;
     }
 
     // ===== 4. لینک‌ها =====
-    final hasLinks =
-        profile.links != null &&
+    final hasLinks = profile.links != null &&
         ((profile.links!.social ?? []).isNotEmpty ||
             (profile.links!.audio ?? []).isNotEmpty ||
             (profile.links!.video ?? []).isNotEmpty ||
             (profile.links!.messenger ?? []).isNotEmpty);
 
     if (hasLinks) {
-      items.add(
-        Container(
-          key: _linksKey,
-          child: AllLinksSection(
-            social: profile.links!.social ?? [],
-            audio: profile.links!.audio ?? [],
-            video: profile.links!.video ?? [],
-            messenger: profile.links!.messenger ?? [],
-            isGrey: greyIndex % 2 == 0,
-          ),
-        ),
-      );
+      addSection('links', AllLinksSection(
+        social: profile.links!.social ?? [],
+        audio: profile.links!.audio ?? [],
+        video: profile.links!.video ?? [],
+        messenger: profile.links!.messenger ?? [],
+        isGrey: greyIndex % 2 == 0,
+      ));
       greyIndex++;
     }
 
     // ===== 5. آدرس =====
     if (profile.address != null && profile.address!.isNotEmpty) {
-      items.add(
-        Container(
-          key: _addressKey,
-          child: LinksAddressSection(
-            title: 'آدرس',
-            items: profile.address!,
-            isGrey: greyIndex % 2 == 0,
-          ),
-        ),
-      );
+      addSection('address', LinksAddressSection(
+        title: 'آدرس',
+        items: profile.address!,
+        isGrey: greyIndex % 2 == 0,
+      ));
       greyIndex++;
     }
 
     // ===== 6. لینک‌های سفارشی =====
     if (profile.custom != null && profile.custom!.isNotEmpty) {
-      items.add(
-        Container(
-          key: _customLinksKey,
-          child: CustomLinksSection(
-            items: profile.custom!,
-            isGrey: greyIndex % 2 == 0,
-          ),
-        ),
-      );
+      addSection('custom', CustomLinksSection(
+        items: profile.custom!,
+        isGrey: greyIndex % 2 == 0,
+      ));
       greyIndex++;
     }
 
-    // ===== 7. بخش Contact (ثابت) =====
-    items.add(
-      Container(
-        key: _contactKey,
-        child: ContactLayout(isGrey: greyIndex % 2 == 0),
-      ),
-    );
-    greyIndex++;
-    // ===== حالت خالی =====
-    if (items.isEmpty) {
+    // ===== 6.5 مجوزها =====
+    if (profile.certificates != null && profile.certificates!.isNotEmpty) {
+      addSection('certificates', CertificatesSection(
+        certificates: profile.certificates!,
+        isGrey: greyIndex % 2 == 0,
+      ));
+      greyIndex++;
+    }
+
+    // ===== بررسی خالی بودن =====
+    final hasAnyContent = items.isNotEmpty;
+
+    if (!hasAnyContent) {
       items.add(const EmptyState());
+    } else {
+      // ===== 7. Contact =====
+      addSection('contact', ContactLayout(isGrey: greyIndex % 2 == 0));
+      greyIndex++;
     }
 
     // ===== فوتر =====
@@ -442,89 +525,89 @@ class _ProfilePageState extends State<ProfilePage> {
 
     return items;
   }
-
   List<ToolbarItem> _generateToolbarItem(ProfileModel profile) {
     List<ToolbarItem> items = [];
 
-    // 1. اطلاعات من - همیشه
-    items.add(
-      ToolbarItem(
-        text: 'اطلاعات من',
-        onTap: () => _scrollToKey(_profileHeaderKey),
-      ),
-    );
+    // 1. اطلاعات من
+    items.add(ToolbarItem(
+      text: 'اطلاعات من',
+      onTap: () => _scrollToSection('header'),
+    ));
 
+    // بنرها
+    if (profile.banners != null && profile.banners!.isNotEmpty) {
+      items.add(ToolbarItem(
+        text: 'بنرها',
+        onTap: () => _scrollToSection('banners'),
+      ));
+    }
+
+    // page_type
     if (profile.page_type != null && profile.page_type!.isNotEmpty) {
       final filteredTypes = profile.page_type!
-          .where((type) => type != PageType.empty)
-          .toList();
-
+          .where((type) => type != PageType.empty).toList();
       if (filteredTypes.isNotEmpty) {
-        // ✅ نام مناسب برای نمایش
         String toolbarText = 'دسته‌بندی';
         if (filteredTypes.length == 1) {
           final type = filteredTypes.first;
-          if (type == PageType.menu)
-            toolbarText = 'منو';
-          else if (type == PageType.portfolio)
-            toolbarText = 'نمونه کارها';
-          else if (type == PageType.reserve)
-            toolbarText = 'رزرو';
+          if (type == PageType.menu) toolbarText = 'منو';
+          else if (type == PageType.portfolio) toolbarText = 'نمونه کارها';
+          else if (type == PageType.reserve) toolbarText = 'رزرو';
         }
-
-        items.add(
-          ToolbarItem(
-            text: toolbarText,
-            onTap: () => _scrollToKey(_pageTypeKey),
-          ),
-        );
+        items.add(ToolbarItem(
+          text: toolbarText,
+          onTap: () => _scrollToSection('page_type'),
+        ));
       }
     }
 
-    // 3. شماره کارت
+    // شماره کارت
     if (profile.bank_cards != null && profile.bank_cards!.isNotEmpty) {
-      items.add(
-        ToolbarItem(
-          text: 'شماره کارت',
-          onTap: () => _scrollToKey(_bankCardsKey),
-        ),
-      );
+      items.add(ToolbarItem(
+        text: 'شماره کارت',
+        onTap: () => _scrollToSection('bank_cards'),
+      ));
     }
 
-    // 4. ارتباط با من
-    final hasLinks =
-        profile.links != null &&
-        ((profile.links!.social != null && profile.links!.social!.isNotEmpty) ||
-            (profile.links!.audio != null &&
-                profile.links!.audio!.isNotEmpty) ||
-            (profile.links!.video != null &&
-                profile.links!.video!.isNotEmpty) ||
-            (profile.links!.messenger != null &&
-                profile.links!.messenger!.isNotEmpty));
+    // ارتباط با من
+    final hasLinks = profile.links != null &&
+        ((profile.links!.social ?? []).isNotEmpty ||
+            (profile.links!.audio ?? []).isNotEmpty ||
+            (profile.links!.video ?? []).isNotEmpty ||
+            (profile.links!.messenger ?? []).isNotEmpty);
 
     if (hasLinks) {
-      items.add(
-        ToolbarItem(text: 'ارتباط با من', onTap: () => _scrollToKey(_linksKey)),
-      );
+      items.add(ToolbarItem(
+        text: 'ارتباط با من',
+        onTap: () => _scrollToSection('links'),
+      ));
     }
 
-    // 5. آدرس
+    // آدرس
     if (profile.address != null && profile.address!.isNotEmpty) {
-      items.add(
-        ToolbarItem(text: 'آدرس', onTap: () => _scrollToKey(_addressKey)),
-      );
+      items.add(ToolbarItem(
+        text: 'آدرس',
+        onTap: () => _scrollToSection('address'),
+      ));
     }
 
-    // 6. لینک‌های سفارشی
+    // لینک‌های سفارشی
     if (profile.custom != null && profile.custom!.isNotEmpty) {
-      items.add(
-        ToolbarItem(
-          text: 'لینک‌های سفارشی',
-          onTap: () => _scrollToKey(_customLinksKey),
-        ),
-      );
+      items.add(ToolbarItem(
+        text: 'لینک‌های سفارشی',
+        onTap: () => _scrollToSection('custom'),
+      ));
+    }
+
+    // مجوزها
+    if (profile.certificates != null && profile.certificates!.isNotEmpty) {
+      items.add(ToolbarItem(
+        text: 'مجوزها',
+        onTap: () => _scrollToSection('certificates'),
+      ));
     }
 
     return items;
   }
+
 }

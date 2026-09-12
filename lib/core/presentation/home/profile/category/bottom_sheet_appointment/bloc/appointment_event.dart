@@ -135,7 +135,16 @@ abstract class AppointmentEvent extends Equatable {
   @override
   List<Object?> get props => [];
 }
-
+class LoadMoreSearchResults extends AppointmentEvent {
+  final String profileId;
+  final String phone;
+  const LoadMoreSearchResults({
+    required this.profileId,
+    required this.phone,
+  });
+  @override
+  List<Object?> get props => [profileId, phone];
+}
 // ===== LOAD DATA =====
 class LoadInitialData extends AppointmentEvent {
   final String profileId;

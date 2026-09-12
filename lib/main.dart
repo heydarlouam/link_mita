@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:link_mita/core/di/injection.dart';
 import 'package:responsive_framework/responsive_framework.dart';
 import 'package:link_mita/core/presentation/home/profile/profile_page.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config/theme/theme.dart';
 
@@ -35,15 +36,23 @@ import 'package:flutter/services.dart';
 //
 // # اجرا کنید
 //     ./deploy.sh
-
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // راه‌اندازی Supabase
+  await Supabase.initialize(
+    url: 'https://pjoxrnfxmelbkvlrnrdt.supabase.co',
+    anonKey: 'sb_publishable_9ic6nT4ZyNO39ctgmH4V2w_K95_qc4X',
+  );
+
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(['dummy'], '');
   });
+
   configureDependencies();
   runApp(const MyApp());
 }
+
 class MyApp extends StatelessWidget
 
 {

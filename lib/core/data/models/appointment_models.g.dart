@@ -8,8 +8,8 @@ part of 'appointment_models.dart';
 
 AppointmentModel _$AppointmentModelFromJson(Map<String, dynamic> json) =>
     AppointmentModel(
-      id: json[r'$id'] as String?,
-      profileId: json['profile_id'] as String?,
+      id: json['id'] as String?,
+      profileId: json['profiles_id'] as String?,
       userFullname: json['user_fullname'] as String?,
       userPhone: json['user_phone'] as String?,
       appointmentDateOnly: json['appointment_date_only'] as String?,
@@ -18,14 +18,14 @@ AppointmentModel _$AppointmentModelFromJson(Map<String, dynamic> json) =>
       serviceDuration: (json['service_duration'] as num?)?.toInt(),
       status:
           (json['status'] as List<dynamic>?)?.map((e) => e as String).toList(),
-      createdAt: json[r'$createdAt'] as String?,
-      updatedAt: json[r'$updatedAt'] as String?,
+      createdAt: json['created_at'] as String?,
+      updatedAt: json['updated_at'] as String?,
     );
 
 Map<String, dynamic> _$AppointmentModelToJson(AppointmentModel instance) =>
     <String, dynamic>{
-      r'$id': instance.id,
-      'profile_id': instance.profileId,
+      'id': instance.id,
+      'profiles_id': instance.profileId,
       'user_fullname': instance.userFullname,
       'user_phone': instance.userPhone,
       'appointment_date_only': instance.appointmentDateOnly,
@@ -33,6 +33,6 @@ Map<String, dynamic> _$AppointmentModelToJson(AppointmentModel instance) =>
       'appointment_time_end': instance.appointmentTimeEnd,
       'service_duration': instance.serviceDuration,
       'status': instance.status,
-      r'$createdAt': instance.createdAt,
-      r'$updatedAt': instance.updatedAt,
+      'created_at': instance.createdAt,
+      'updated_at': instance.updatedAt,
     };

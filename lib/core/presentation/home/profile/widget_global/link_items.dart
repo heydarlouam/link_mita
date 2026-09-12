@@ -22,20 +22,39 @@ class LinkItem extends StatelessWidget {
     final isDark = context.isDarkMode;
 
     final iconUrl = link.icon_url ?? '';
-    final id = link.$id ?? '';
+    final id = link.id ?? '';
     final nameFa = link.name_fa ?? '';
     final linkUrl = link.link_url ?? '';
 
     return GestureDetector(
-
       onTap: () {
-        if (linkUrl.isNotEmpty && id.isNotEmpty) {
-          // فقط لینک باز میشه و بازدید ثبت میشه - کاربر هیچ چیزی نمی‌بینه
+        if (linkUrl.isEmpty) return;
+
+        // 🆕 اگه آدرس بود، از deeplink_x استفاده کن
+        if (link.type == 'address') {
+          if (id.isNotEmpty) {
+            LaunchUtil.launchMap(context, linkUrl, id);
+          } else {
+            LaunchUtil.launchMap(context, linkUrl, '');
+          }
+          return;
+        }
+
+        // بقیه لینک‌ها مثل قبل
+        if (id.isNotEmpty) {
           LaunchUtil.launchWebWithVisit(context, linkUrl, id);
-        } else if (linkUrl.isNotEmpty) {
+        } else {
           LaunchUtil.launchWeb(linkUrl, id);
         }
       },
+      // onTap: () {
+      //   if (linkUrl.isNotEmpty && id.isNotEmpty) {
+      //     // فقط لینک باز میشه و بازدید ثبت میشه - کاربر هیچ چیزی نمی‌بینه
+      //     LaunchUtil.launchWebWithVisit(context, linkUrl, id);
+      //   } else if (linkUrl.isNotEmpty) {
+      //     LaunchUtil.launchWeb(linkUrl, id);
+      //   }
+      // },
 
       child: Column(
         children: [

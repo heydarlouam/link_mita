@@ -1,5 +1,7 @@
+import 'package:deeplink_x/deeplink_x.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:link_mita/core/data/util/map_link_parser.dart';
 import 'package:link_mita/core/presentation/home/profile/all_links/bloc/visit_bloc.dart';
 import 'package:link_mita/core/presentation/home/profile/all_links/bloc/visit_event.dart';
 import 'package:open_file/open_file.dart';
@@ -13,19 +15,46 @@ import 'package:path_provider/path_provider.dart';
 import 'package:universal_html/html.dart' as html;
 
 class LaunchUtil {
-  // static Future<void> launchWeb(String? url, String id) async {
-  //   if (url == null || url.isEmpty) return;
-  //
-  //   try {
-  //     final uri = Uri.parse(url);
-  //     if (await canLaunchUrl(uri)) {
-  //       print('🚀 Launching web with ID: $id');
-  //       await launchUrl(uri, webOnlyWindowName: '_blank');
-  //     }
-  //   } catch (e) {
-  //     debugPrint('Error launching web: $e');
-  //   }
-  // }
+
+  static Future<void> launchMap(
+      BuildContext context,
+      String? url,
+      String linkId,
+      ) async {
+    if (url == null || url.isEmpty) return;
+
+    try {
+      final coords = parseMapLink(url);
+      if (coords == null) {
+        await launchWebWithVisit(context, url, linkId);
+        return;
+      }
+
+      // ثبت بازدید
+      try {
+        final visitBloc = context.read<VisitBloc>();
+        visitBloc.add(IncreaseVisitEvent(linkId: linkId, linkUrl: url));
+      } catch (_) {}
+
+      final deeplinkX = DeeplinkX();
+      final destination = Coordinate(
+        latitude: coords.lat,
+        longitude: coords.lng,
+      );
+
+      await deeplinkX.launchMapDirectionsWithCoordsAction(
+        actions: [
+          GoogleMaps.directionsWithCoords(destination: destination),
+          Waze.directionsWithCoords(destination: destination),
+          Neshan.directionsWithCoords(destination: destination),
+          AppleMaps.directionsWithCoords(destination: destination),
+        ],
+      );
+    } catch (e) {
+      debugPrint('❌ launchMap error: $e');
+      // 👈 fallback رو برداشتم — چون deeplink_x خودش fallback داره
+    }
+  }
   static Future<void> launchWeb(String? url, String id) async {
     if (url == null || url.isEmpty) return;
 

@@ -10,6 +10,7 @@ import 'package:link_mita/core/data/models/category_model.dart';
 import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_bloc.dart';
 import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_event.dart';
 import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_state.dart';
+import 'package:link_mita/core/presentation/home/profile/widget_global/multi_link_sheet.dart';
 
 enum ItemsViewMode { mixed, list, grid }
 
@@ -622,52 +623,6 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
     );
   }
 
-// کارت فقط‌عکس برای حالت ترکیبی (ارتفاع ثابت)
-  Widget _buildImageOnlyListCard(BuildContext context, CategoryItemModel item) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return GestureDetector(
-      onTap: () => CategoryItemDetail.show(context, item),
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        height: 220,
-        decoration: BoxDecoration(
-          color: colorScheme.surface,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: colorScheme.outlineVariant.withOpacity(0.3),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Image.network(
-          item.image_url!,
-          width: double.infinity,
-          height: double.infinity,
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => ColoredBox(
-            color: colorScheme.surfaceVariant,
-            child: Icon(Typicons.picture, color: colorScheme.onSurfaceVariant),
-          ),
-          loadingBuilder: (context, child, progress) {
-            if (progress == null) return child;
-            return ColoredBox(
-              color: colorScheme.surfaceVariant,
-              child: const Center(
-                child: CircularProgressIndicator.adaptive(strokeWidth: 2),
-              ),
-            );
-          },
-        ),
-      ),
-    );
-  }
 
   Widget _buildGridItemCard(BuildContext context, CategoryItemModel item) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -803,7 +758,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             const Icon(
-                              Typicons.tag,
+                              Typicons.credit_card,
                               size: 14,
                               color: Colors.green,
                             ),
@@ -936,9 +891,14 @@ class CategoryItemDetail extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     final hasPrice = StringUtils.isValid(item.price) && item.price != '0';
-    final hasLink = StringUtils.isValid(item.click_url);
+
     final hasDescription = StringUtils.isValid(item.description);
     final hasImage = StringUtils.isValid(item.image_url);
+
+    // 🆕 پارس لینک‌ها
+    final links = MultiLink.parseList(item.click_url);
+    final hasLinks = links.isNotEmpty;
+
     return Container(
       height: MediaQuery.of(context).size.height * 0.85,
       decoration: BoxDecoration(
@@ -1004,10 +964,11 @@ class CategoryItemDetail extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const Icon(
-                          Typicons.tag,
+                          Typicons.credit_card,
                           size: 16,
                           color: Colors.green,
                         ),
+                        SizedBox(width: 5,),
                         Text(
                           _formatPrice(item.price),
                           style: const TextStyle(
@@ -1062,19 +1023,24 @@ class CategoryItemDetail extends StatelessWidget {
             // ✅ دکمه‌ها
             Row(
               children: [
-                // ✅ دکمه باز کردن لینک - فقط اگر لینک داشته باشد
-                if (hasLink)
+                // دکمه لینک‌ها — فقط اگه لینک داشت
+                if (hasLinks)
                   Expanded(
                     child: FilledButton.icon(
-                      onPressed: () {
-                        Navigator.pop(context);
-                        LaunchUtil.launchWeb(
-                          item.click_url!,
-                          item.$id ?? '',
+                      onPressed: () async {
+                        await MultiLinkSheet.show(
+                          context,
+                          links: links,
+                          entityId: item.$id ?? '',
+                          title: 'لینک‌ها',
                         );
                       },
                       icon: const Icon(Entypo.link),
-                      label: const Text('باز کردن لینک'),
+                      label: Text(
+                        links.length == 1
+                            ? 'باز کردن لینک'
+                            : 'مشاهده ${links.length} لینک',
+                      ),
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
@@ -1084,10 +1050,9 @@ class CategoryItemDetail extends StatelessWidget {
                     ),
                   ),
 
-                // ✅ فاصله بین دکمه‌ها - فقط اگر لینک وجود داشته باشد
-                if (hasLink) const SizedBox(width: 12),
+                if (hasLinks) const SizedBox(width: 12),
 
-                // ✅ دکمه بستن - همیشه نمایش داده می‌شود
+                // دکمه بستن — همیشه
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () => Navigator.pop(context),

@@ -16,23 +16,29 @@ class ProfileHeader extends StatelessWidget {
   final ProfileModel profile;
 
   const ProfileHeader({required this.profile});
-
   @override
   Widget build(BuildContext context) {
+    final logoUrl = profile.logo_url;
+    final hasLogo = logoUrl != null && logoUrl.isNotEmpty;
+
     return HomeBackground(
       child: ResponsiveRowColumn(
         columnMainAxisAlignment: MainAxisAlignment.center,
         columnSpacing: 32,
-        rowMainAxisAlignment: MainAxisAlignment.spaceBetween,
+        rowMainAxisAlignment: hasLogo
+            ? MainAxisAlignment.spaceBetween
+            : MainAxisAlignment.center,   // 👈 اگه عکس نیست، وسط‌چین
         layout: context.isDisplayLargeThanTablet
             ? ResponsiveRowColumnType.ROW
             : ResponsiveRowColumnType.COLUMN,
         children: [
-          ResponsiveRowColumnItem(
-            rowFlex: 4,
-            columnOrder: 1,
-            child: _rightLayout(context),
-          ),
+          // 👈 فقط اگه عکس هست، این آیتم رو اضافه کن
+          if (hasLogo)
+            ResponsiveRowColumnItem(
+              rowFlex: 4,
+              columnOrder: 1,
+              child: _rightLayout(context),
+            ),
           ResponsiveRowColumnItem(
             rowFlex: 5,
             columnOrder: 2,
@@ -42,18 +48,41 @@ class ProfileHeader extends StatelessWidget {
       ),
     );
   }
-
+  // @override
+  // Widget build(BuildContext context) {
+  //   return HomeBackground(
+  //     child: ResponsiveRowColumn(
+  //       columnMainAxisAlignment: MainAxisAlignment.center,
+  //       columnSpacing: 32,
+  //       rowMainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //       layout: context.isDisplayLargeThanTablet
+  //           ? ResponsiveRowColumnType.ROW
+  //           : ResponsiveRowColumnType.COLUMN,
+  //       children: [
+  //         ResponsiveRowColumnItem(
+  //           rowFlex: 4,
+  //           columnOrder: 1,
+  //           child: _rightLayout(context),
+  //         ),
+  //         ResponsiveRowColumnItem(
+  //           rowFlex: 5,
+  //           columnOrder: 2,
+  //           child: _leftLayout(context),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
   Widget _rightLayout(BuildContext context) {
     final logoUrl = profile.logo_url;
     final shouldChangeColor = profile.change_logo_color ?? false;
 
-    // ✅ اگر logoUrl null باشد، ImageLoader خودش هیچ چیزی نمایش نمی‌دهد
     return ConstrainedBox(
       constraints: BoxConstraints(
         maxHeight: context.isDisplayLargeThanTablet ? 380 : 300,
       ),
       child: ImageLoader(
-        logoUrl, // ✅ می‌تواند null باشد
+        logoUrl,
         height: context.isDisplayLargeThanTablet ? 340 : 280,
         width: context.isDisplayLargeThanTablet ? 340 : 280,
         fit: BoxFit.cover,
@@ -63,6 +92,26 @@ class ProfileHeader extends StatelessWidget {
       ),
     );
   }
+  // Widget _rightLayout(BuildContext context) {
+  //   final logoUrl = profile.logo_url;
+  //   final shouldChangeColor = profile.change_logo_color ?? false;
+  //
+  //   // ✅ اگر logoUrl null باشد، ImageLoader خودش هیچ چیزی نمایش نمی‌دهد
+  //   return ConstrainedBox(
+  //     constraints: BoxConstraints(
+  //       maxHeight: context.isDisplayLargeThanTablet ? 380 : 300,
+  //     ),
+  //     child: ImageLoader(
+  //       logoUrl, // ✅ می‌تواند null باشد
+  //       height: context.isDisplayLargeThanTablet ? 340 : 280,
+  //       width: context.isDisplayLargeThanTablet ? 340 : 280,
+  //       fit: BoxFit.cover,
+  //       changeColorByTheme: shouldChangeColor,
+  //       lightModeColor: Colors.black,
+  //       darkModeColor: Colors.white,
+  //     ),
+  //   );
+  // }
 
   Widget _leftLayout(BuildContext context) {
     final fullname = profile.fullname ?? '';
