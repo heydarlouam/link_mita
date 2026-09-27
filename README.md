@@ -140,7 +140,7 @@ assets/
 | ۱۰ | **Install SEO files** | دانلود **اختیاری** `robots.txt`، `sitemap.xml` و فایل تأیید گوگل |
 | ۱۱ | **Validate build** | بررسی وجود فایل‌های کلیدی خروجی |
 | ۱۲ | **Install rclone** | نصب ابزار همگام‌سازی |
-| ۱۳ | **Deploy to object storage** | پاکسازی bucket و آپلود کامل `build/web` |
+| ۱۳ | **Deploy to object storage** | پاکسازی bucket و آپلود کامل `build/web` + **تأیید یک‌طرفه آپلود** |
 | ۱۴ | **Deployment summary** | نمایش خلاصه |
 
 ### مرحله «Inject Supabase config»
@@ -179,6 +179,22 @@ assets/
 
 - اگر `google_verification_url`، `robots_url` یا `sitemap_url` **خالی یا `null`** باشند → آن فایل دانلود و آپلود **نمی‌شود**.
 - اگر دانلود شکست بخورد → فقط هشتدار داده می‌شود و بیلد متوقف نمی‌شود.
+
+### مرحله «Deploy to object storage» — تأیید یک‌طرفه آپلود
+
+سرور Arvan گاهی یک **خطای ۵۰۴ موقت** برمی‌گرداند و به‌جای پاسخ XML استاندارد S3 یک صفحه HTML خطا می‌فرستد. rclone نمی‌تواند آن HTML را parse کند و خطای عجیبی می‌دهد:
+
+```
+ERROR : favicon.png: Failed to copy: ... StatusCode: 504 ...
+       XML syntax error on line 1: element <link> closed by </head>
+```
+
+برای مقابله با این حالت:
+
+- تعداد retryها افزایش یافته است (`--retries 5`، `--retries-sleep 10s`، `--low-level-retries 20`) تا فایل در نهایت آپلود شود.
+- بعد از آپلود، `rclone check --one-way --checksum` اجرا می‌شود: هر فایلی که در `build/web` وجود دارد باید **دقیقاً همان محتوا** را در bucket داشته باشد. اگر فایلی جا افتاده باشد، ورک‌فلو **fail** می‌شود تا یک استقرار ناقص به‌عنوان «موفق» گزارش نشود.
+
+> **نکته:** در اجرای #۸۴ این خطا برای `favicon.png` رخ داد ولی چون `rclone copy` در نهایت exit 0 برگرداند، ورک‌فلو «succeeded» گزارش شد. با این تغییر، چنین حالتی باعث شکست واضح می‌شود.
 
 ### مرحله «Generate SEO files» — مصرف همه کلیدهای payload
 

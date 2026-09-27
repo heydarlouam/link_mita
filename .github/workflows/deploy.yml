@@ -791,6 +791,11 @@ jobs:
           echo "✅ All files deleted successfully."
 
           echo "📤 Uploading Flutter Web build (FULL DEPLOY)..."
+
+          # Arvan گاهی خطای 504 موقت برمی‌گرداند و به‌جای XML استاندارد S3 یک
+          # صفحه HTML خطا می‌فرستد که rclone نمی‌تواند آن را parse کند
+          # ("XML syntax error ... element <link> closed by </head>").
+          # به همین دلیل تعداد retryها افزایش می‌یابد تا فایل در نهایت آپلود شود.
           rclone copy \
             build/web \
             "arvan:${BUCKET_NAME}" \
@@ -798,7 +803,29 @@ jobs:
             --fast-list \
             --transfers 8 \
             --checkers 8 \
+            --retries 5 \
+            --retries-sleep 10s \
+            --low-level-retries 20 \
             --verbose
+
+          echo "========================================"
+          echo "🔍 Verifying upload..."
+          echo "========================================"
+          # بررسی یک‌طرفه: هر فایلی که در build/web وجود دارد باید در bucket هم
+          # باشد و محتوای آن یکسان باشد. اگر فایلی جا بیفتد (مثلاً به دلیل خطای
+          # 504 موقت Arvan) ورک‌فلو fail می‌شود تا استقرار ناقص به‌عنوان موفق
+          # گزارش نشود و کاربر مجدداً اجرا کند.
+          if ! rclone check \
+            build/web \
+            "arvan:${BUCKET_NAME}" \
+            --one-way \
+            --checksum; then
+            echo "❌ ERROR: تأیید آپلود ناموفق بود — برخی فایل‌ها در bucket نیستند یا متفاوت‌اند."
+            echo "   ⚠️  استقرار ناقص است. این ورک‌فلو را دوباره اجرا کنید تا دوباره مستقر شود."
+            exit 1
+          fi
+
+          echo "✅ همه فایل‌ها در bucket تأیید شدند."
 
           echo "========================================"
           echo "🚀 DEPLOYMENT SUCCESSFUL"
