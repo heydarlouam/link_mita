@@ -7,6 +7,14 @@ on:
         description: "Profile deployment payload JSON"
         required: true
         type: string
+      supabase_url:
+        description: "Supabase project URL (e.g. https://xxxx.supabase.co)"
+        required: false
+        type: string
+      supabase_anon_key:
+        description: "Supabase publishable anon key"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -25,6 +33,24 @@ jobs:
       # =========================================================
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: supabase
+
+      # =========================================================
+      # 1.5 Enforce branch (workflow_dispatch has no "branches" filter;
+      #     the branch is chosen via "ref" in the dispatch request)
+      # =========================================================
+      - name: Verify branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Running on branch: $GITHUB_REF_NAME"
+          if [ "$GITHUB_REF_NAME" != "supabase" ]; then
+            echo "❌ This workflow must run on branch 'supabase', got '$GITHUB_REF_NAME'."
+            echo "   Dispatch with \"ref\": \"supabase\" in the request body."
+            exit 1
+          fi
+          echo "✅ Running on branch: $GITHUB_REF_NAME"
 
       # =========================================================
       # 2. Parse deployment payload
@@ -33,6 +59,8 @@ jobs:
         id: payload
         env:
           PAYLOAD_JSON: ${{ inputs.payload }}
+          SUPABASE_URL_INPUT: ${{ inputs.supabase_url }}
+          SUPABASE_ANON_KEY_INPUT: ${{ inputs.supabase_anon_key }}
         shell: bash
         run: |
           set -euo pipefail
@@ -135,6 +163,21 @@ jobs:
           output("bucket_name", payload.get("bucket_name", ""))
 
           # =====================================================
+          # Supabase
+          # =====================================================
+
+          supabase_url = os.environ.get("SUPABASE_URL_INPUT", "").strip()
+          if not supabase_url:
+              supabase_url = payload.get("supabase_url", "") or payload.get("SUPABASE_URL", "")
+
+          supabase_anon = os.environ.get("SUPABASE_ANON_KEY_INPUT", "").strip()
+          if not supabase_anon:
+              supabase_anon = payload.get("supabase_anon_key", "") or payload.get("SUPABASE_ANON_KEY", "")
+
+          output("supabase_url", supabase_url)
+          output("supabase_anon_key", supabase_anon)
+
+          # =====================================================
           # Security: Never print secret values.
           # =====================================================
 
@@ -144,6 +187,8 @@ jobs:
           print("Secret key received:", bool(payload.get("secret_key")))
           print("Bucket endpoint received:", bool(payload.get("bucket_endpoint")))
           print("Bucket name received:", bool(payload.get("bucket_name")))
+          print("Supabase URL override received:", bool(supabase_url))
+          print("Supabase anon key override received:", bool(supabase_anon))
 
           PYEOF
 
@@ -270,7 +315,69 @@ jobs:
           fi
 
       # =========================================================
-      # 7. Build Flutter Web
+      # 7. Inject Supabase configuration into lib/main.dart
+      # =========================================================
+      - name: Inject Supabase config
+        env:
+          SUPABASE_URL: ${{ steps.payload.outputs.supabase_url }}
+          SUPABASE_ANON_KEY: ${{ steps.payload.outputs.supabase_anon_key }}
+
+        shell: bash
+
+        run: |
+          set -euo pipefail
+
+          python3 <<'PYEOF'
+          import os
+          import re
+
+          PATH = "lib/main.dart"
+
+          url = os.environ.get("SUPABASE_URL", "").strip()
+          anon = os.environ.get("SUPABASE_ANON_KEY", "").strip()
+
+          with open(PATH, "r", encoding="utf-8") as f:
+              content = f.read()
+
+          if not url and not anon:
+              print("ℹ️  No Supabase override provided — keeping existing values in lib/main.dart")
+              raise SystemExit(0)
+
+          def inject(text, key, value):
+              if "'" in value:
+                  raise SystemExit(
+                      f"❌ Refusing to inject {key}: value contains a single quote "
+                      f"(would break lib/main.dart syntax)"
+                  )
+
+              pattern = re.compile(
+                  r"(Supabase\.initialize\([^)]*?" + key + r"\s*:\s*)'[^']*'",
+                  re.DOTALL
+              )
+              new_text, count = pattern.subn(lambda m: m.group(1) + "'" + value + "'", text)
+              if count == 0:
+                  raise SystemExit(
+                      f"❌ Could not find `Supabase.initialize(... {key}: '...')` in {PATH}"
+                  )
+              print(f"✅ Replaced {key} ({count} occurrence(s))")
+              return new_text
+
+          if url:
+              print(f"   url      = {url}")
+              content = inject(content, "url", url)
+
+          if anon:
+              print("   anonKey  = ***(masked)")
+              content = inject(content, "anonKey", anon)
+
+          with open(PATH, "w", encoding="utf-8") as f:
+              f.write(content)
+
+          print("✅ Supabase configuration injected into lib/main.dart")
+          PYEOF
+
+      # =========================================================
+      # 8. Build Flutter Web
       # =========================================================
       - name: Build Flutter Web
         shell: bash
@@ -281,7 +388,7 @@ jobs:
             --no-wasm-dry-run
 
       # =========================================================
-      # 8. Generate SEO + Manifest
+      # 9. Generate SEO + Manifest
       # =========================================================
       - name: Generate SEO files
         env:
@@ -476,7 +583,7 @@ jobs:
           PYEOF
 
       # =========================================================
-      # 9. Download external SEO files
+      # 10. Download external SEO files
       # =========================================================
       - name: Install SEO files
         env:
@@ -503,7 +610,7 @@ jobs:
           fi
 
       # =========================================================
-      # 10. Validate build
+      # 11. Validate build
       # =========================================================
       - name: Validate build
         shell: bash
@@ -522,7 +629,7 @@ jobs:
           find build/web -maxdepth 2 -type f | sort | head -100
 
       # =========================================================
-      # 11. Install rclone
+      # 12. Install rclone
       # =========================================================
       - name: Install rclone
         shell: bash
@@ -533,7 +640,7 @@ jobs:
           rclone version
 
       # =========================================================
-      # 12. Deploy to Arvan Object Storage
+      # 13. Deploy to Arvan Object Storage
       # =========================================================
       - name: Deploy to object storage
         env:
@@ -615,7 +722,7 @@ jobs:
           echo "========================================"
 
       # =========================================================
-      # 13. Final summary
+      # 14. Final summary
       # =========================================================
       - name: Deployment summary
         shell: bash
