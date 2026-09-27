@@ -110,8 +110,12 @@ assets/
 | ورودی | نوع | اجباری | توضیح |
 |---|---|---|---|
 | `payload` | string | ✅ | JSON شامل اطلاعات پروفایل، SEO، تصاویر و اطلاعات Object Storage |
-| `supabase_url` | string | ❌ | آدرس پروژه Supabase (در صورت ارسال، جایگزین مقدار `main.dart` می‌شود) |
-| `supabase_anon_key` | string | ❌ | کلید publishable ساپابیس (در صورت ارسال، جایگزین مقدار `main.dart` می‌شود) |
+| `supabase_url` | string | ✅ | آدرس پروژه Supabase (جایگزین مقدار `main.dart` می‌شود) |
+| `supabase_anon_key` | string | ✅ | کلید publishable ساپابیس (جایگزین مقدار `main.dart` می‌شود) |
+
+> **چرا این دو ورودی اجباری هستند؟** این پروژه **multi-tenant** است و هر کاربر پروژه Supabase خودش را دارد. اگر خالی فرستاده شوند، GitHub خطای ۴۲۲ می‌دهد و ورک‌فلو اصلاً اجرا نمی‌شود — در غیر این صورت بیلد به Supabase پیش‌فرض داخل `main.dart` وصل می‌شد.
+>
+> با این حال، مرحله ۷ هنوز **fallback** دارد: اگر این مقادیر از طریق payload (با کلیدهای `supabase_url` / `supabase_anon_key`) ارسال شوند، استفاده می‌شوند.
 
 > **نکته:** `workflow_dispatch` کلید `branches` را پشتیبانی نمی‌کند. برای اجرا روی برنچ `supabase` باید از `ref` در درخواست استفاده کنید:
 > ```json
@@ -143,7 +147,8 @@ assets/
 
 این مرحله (که اضافه شده است) مقادیر `url` و `anonKey` را در `Supabase.initialize(...)` داخل `lib/main.dart` جایگزین می‌کند:
 
-- اگر هیچ input ای ارسال نشود → مقادیر موجود در `main.dart` دست‌نخورده باقی می‌مانند.
+- اولویت: ورودی‌های `supabase_url` / `supabase_anon_key` → سپس کلیدهای داخل `payload` (`supabase_url` / `SUPABASE_URL` و `supabase_anon_key` / `SUPABASE_ANON_KEY`).
+- اگر هیچ‌کدام ارسال نشود → مقادیر موجود در `main.dart` دست‌نخورده باقی می‌مانند (حالت fallback).
 - اگر فقط یکی ارسال شود → فقط همان مورد جایگزین می‌شود.
 - اگر مقدار شامل کوتیشن (`'`) باشد → خطا می‌دهد تا سینتکس Dart نشکند.
 - کلید anon در لاگ‌ها ماسک می‌شود.
@@ -202,7 +207,7 @@ assets/
 | `launcher_icon` / `splash_light` / `splash_dark` | مرحله «Prepare assets» |
 | `google_verification_url` / `robots_url` / `sitemap_url` | مرحله «Install SEO files» |
 | `access_key` / `secret_key` / `bucket_endpoint` / `bucket_name` | مرحله «Deploy» — تنها فیلدهای **اجباری** |
-| `supabase_url` / `supabase_anon_key` | مرحله «Inject Supabase config» |
+| `supabase_url` / `supabase_anon_key` | ورودی‌های اجباری ورک‌فلو (و fallback از داخل payload) → مرحله «Inject Supabase config» |
 
 ### اجرای ورک‌فلو
 

@@ -9,11 +9,11 @@ on:
         type: string
       supabase_url:
         description: "Supabase project URL (e.g. https://xxxx.supabase.co)"
-        required: false
+        required: true
         type: string
       supabase_anon_key:
         description: "Supabase publishable anon key"
-        required: false
+        required: true
         type: string
 
 permissions:
