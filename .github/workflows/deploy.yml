@@ -232,34 +232,60 @@ jobs:
           echo "SPLASH_DARK   = $SPLASH_DARK"
           echo "========================================"
 
-          echo "🔄 Fixing SSL certificates..."
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ca-certificates wget
-          sudo update-ca-certificates
-
           mkdir -p assets/image
 
+          # فقط در صورتی که حداقل یک URL تصویر ارسال شده باشد، نیازمندی‌های SSL را آماده می‌کنیم
+          if [ -n "$LAUNCHER_ICON" ] || [ -n "$SPLASH_LIGHT" ] || [ -n "$SPLASH_DARK" ]; then
+            echo "🔄 Fixing SSL certificates..."
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ca-certificates wget
+            sudo update-ca-certificates
+          else
+            echo "⏭️  هیچ URL تصویری ارسال نشده — از فایل‌های ثابت داخل ریپو استفاده می‌شود."
+          fi
+
+          # دانلود با fallback:
+          #   - اگر URL خالی/null بود → فایل ثابت داخل ریپو نگه داشته می‌شود (بیلد کرش نمی‌کند)
+          #   - ابتدا در یک فایل موقت دانلود می‌شود تا فایل معتبر موجود هرگز خراب نشود
           download_with_fallback() {
             local url="$1"
             local output="$2"
 
+            # حالت ۱: URL خالی یا null → از فایل ثابت داخل ریپو استفاده کن
+            if [ -z "$url" ] || [ "$url" = "null" ]; then
+              echo "⏭️  URL برای \"$(basename "$output")\" ارسال نشده — فایل ثابت نگه داشته می‌شود."
+              if [ -f "$output" ]; then
+                echo "   ✅ استفاده از فایل موجود در ریپو: $output"
+              else
+                echo "   ⚠️  WARNING: $output در ریپو وجود ندارد!"
+              fi
+              return 0
+            fi
+
             echo "📥 Downloading: $(basename "$output") FROM: $url"
+
+            local tmp_file
+            tmp_file="$(mktemp)"
 
             if curl --fail --silent --show-error --location \
               --cacert /etc/ssl/certs/ca-certificates.crt \
-              "$url" -o "$output" 2>/dev/null; then
+              "$url" -o "$tmp_file" 2>/dev/null; then
               echo "✅ Downloaded with curl"
+              mv "$tmp_file" "$output"
               return 0
             fi
 
             echo "⚠️ Curl failed, trying wget..."
-            if wget --no-check-certificate -q -O "$output" "$url"; then
+            if wget --no-check-certificate -q -O "$tmp_file" "$url"; then
               echo "✅ Downloaded with wget"
+              mv "$tmp_file" "$output"
               return 0
             fi
 
             echo "❌ Failed to download: $(basename "$output")"
-            return 1
+            echo "   ⚠️  فایل ثابت داخل ریپو نگه داشته می‌شود تا بیلد متوقف نشود."
+            rm -f "$tmp_file"
+            return 0
           }
 
           download_with_fallback "$LAUNCHER_ICON" "assets/image/link_tm_luncher.png"
@@ -269,9 +295,9 @@ jobs:
           echo "========================================"
           echo "🔍 DEBUG: Downloaded file info"
           echo "========================================"
-          file assets/image/*.png
-          sha256sum assets/image/*.png
-          ls -la assets/image/*.png
+          file assets/image/*.png 2>/dev/null || true
+          sha256sum assets/image/*.png 2>/dev/null || true
+          ls -la assets/image/*.png 2>/dev/null || true
 
 
       # =========================================================
@@ -408,6 +434,7 @@ jobs:
           ALTERNATE_NAMES: ${{ steps.payload.outputs.alternate_names }}
           SEARCH_TERMS: ${{ steps.payload.outputs.search_terms }}
           KNOWS_ABOUT: ${{ steps.payload.outputs.knows_about }}
+          SCREENSHOTS: ${{ steps.payload.outputs.screenshots }}
 
         shell: bash
 
@@ -457,6 +484,7 @@ jobs:
           alternate_names = list_from_env("ALTERNATE_NAMES")
           search_terms = list_from_env("SEARCH_TERMS")
           knows_about = list_from_env("KNOWS_ABOUT")
+          screenshots = list_from_env("SCREENSHOTS")
 
           if profile_url and not profile_url.startswith(("http://", "https://")):
               profile_url = "https://" + profile_url
@@ -501,6 +529,9 @@ jobs:
           if knows_about:
               jsonld["knowsAbout"] = knows_about
 
+          if description:
+              jsonld["description"] = description
+
           if location:
               jsonld["address"] = {
                   "@type": "PostalAddress",
@@ -514,6 +545,10 @@ jobs:
               tags.append(f'<meta name="description" content="{esc(seo_description)}">')
 
           tags.append('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">')
+
+          if search_terms:
+              tags.append(f'<meta name="keywords" content="{esc(", ".join(search_terms))}">')
+
           tags.append(f'<meta name="theme-color" content="{esc(theme_color)}">')
           tags.append('<link rel="manifest" href="manifest.json">')
 
@@ -570,6 +605,42 @@ jobs:
           with open(os.path.join(BUILD_DIR, "manifest.json"), "w", encoding="utf-8") as f:
               json.dump(manifest, f, ensure_ascii=False, indent=2)
 
+          # =====================================================
+          # PWA Shortcuts (از display_name و description)
+          # =====================================================
+
+          shortcut_name = display_name or brand_name
+
+          manifest["shortcuts"] = [
+              {
+                  "name": shortcut_name,
+                  "short_name": shortcut_name[:15],
+                  "description": description or seo_description,
+                  "url": "/",
+                  "icons": [
+                      {"src": "icons/Icon-192.png", "sizes": "192x192"}
+                  ],
+              }
+          ]
+
+          # =====================================================
+          # PWA Screenshots (از screenshots)
+          # =====================================================
+
+          if screenshots:
+              manifest["screenshots"] = [
+                  {
+                      "src": url,
+                      "sizes": "1280x720",
+                      "type": "image/png",
+                      "form_factor": "wide",
+                  }
+                  for url in screenshots
+              ]
+
+          with open(os.path.join(BUILD_DIR, "manifest.json"), "w", encoding="utf-8") as f:
+              json.dump(manifest, f, ensure_ascii=False, indent=2)
+
           print("SEO BUILD COMPLETE")
           print("Profile:", display_name)
           print("Brand:", brand_name)
@@ -596,18 +667,33 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [ -n "$GOOGLE_VERIFICATION_URL" ]; then
-            GOOGLE_FILE_NAME="$(basename "$GOOGLE_VERIFICATION_URL")"
-            curl --fail --silent --show-error --location "$GOOGLE_VERIFICATION_URL" -o "build/web/$GOOGLE_FILE_NAME"
-          fi
+          # دانلود اختیاری:
+          #   - اگر URL خالی/null بود → فایل دانلود نمی‌شود و بیلد بدون مشکل ادامه می‌یابد
+          #   - اگر دانلود شکست خورد → فقط هشدار داده می‌شود و بیلد متوقف نمی‌شود
+          download_optional() {
+            local url="$1"
+            local output="$2"
 
-          if [ -n "$ROBOTS_URL" ]; then
-            curl --fail --silent --show-error --location "$ROBOTS_URL" -o build/web/robots.txt
-          fi
+            if [ -z "$url" ] || [ "$url" = "null" ]; then
+              echo "⏭️  URL برای \"$(basename "$output")\" ارسال نشده — این فایل دانلود و آپلود نمی‌شود."
+              return 0
+            fi
 
-          if [ -n "$SITEMAP_URL" ]; then
-            curl --fail --silent --show-error --location "$SITEMAP_URL" -o build/web/sitemap.xml
-          fi
+            echo "📥 Downloading $(basename "$output") FROM: $url"
+
+            if curl --fail --silent --show-error --location "$url" -o "$output"; then
+              echo "✅ Downloaded: $output"
+              return 0
+            fi
+
+            echo "⚠️  WARNING: دانلود $(basename "$output") ناموفق بود — بیلد ادامه می‌یابد."
+            rm -f "$output"
+            return 0
+          }
+
+          download_optional "$GOOGLE_VERIFICATION_URL" "build/web/$(basename "$GOOGLE_VERIFICATION_URL" 2>/dev/null)"
+          download_optional "$ROBOTS_URL" "build/web/robots.txt"
+          download_optional "$SITEMAP_URL" "build/web/sitemap.xml"
 
       # =========================================================
       # 11. Validate build
