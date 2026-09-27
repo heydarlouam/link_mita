@@ -127,13 +127,13 @@ assets/
 | ۲ | **Parse deployment payload** | پارس JSON ورودی و استخراج خروجی‌ها (پروفایل، SEO، آرایه‌ها، تصاویر، Object Storage، Supabase) |
 | ۳ | **Setup Flutter** | نصب Flutter نسخه stable |
 | ۴ | **Flutter Pub Get** | دریافت وابستگی‌ها |
-| ۵ | **Prepare assets** | دانلود تصاویر (آیکن، اسپلش روشن/تاریک) با fallback برای SSL |
+| ۵ | **Prepare assets** | دانلود تصاویر (آیکن، اسپلش روشن/تاریک) — اگر URL خالی بود فایل ثابت ریپو نگه داشته می‌شود |
 | ۶ | **Generate launcher icons** | ساخت آیکن لانچر با `flutter_launcher_icons` |
 | ۶.۵ | **Generate splash screen** | ساخت اسپلش وب با `flutter_native_splash` |
 | ۷ | **Inject Supabase config** | تزریق `supabase_url` و `supabase_anon_key` در `lib/main.dart` |
 | ۸ | **Build Flutter Web** | `flutter build web --release` |
-| ۹ | **Generate SEO files** | ساخت `index.html` سئو، JSON-LD و `manifest.json` |
-| ۱۰ | **Install SEO files** | دانلود `robots.txt`، `sitemap.xml` و فایل تأیید گوگل |
+| ۹ | **Generate SEO files** | ساخت `index.html` سئو، JSON-LD و `manifest.json` (شامل keywords، screenshots و shortcuts) |
+| ۱۰ | **Install SEO files** | دانلود **اختیاری** `robots.txt`، `sitemap.xml` و فایل تأیید گوگل |
 | ۱۱ | **Validate build** | بررسی وجود فایل‌های کلیدی خروجی |
 | ۱۲ | **Install rclone** | نصب ابزار همگام‌سازی |
 | ۱۳ | **Deploy to object storage** | پاکسازی bucket و آپلود کامل `build/web` |
@@ -147,6 +147,62 @@ assets/
 - اگر فقط یکی ارسال شود → فقط همان مورد جایگزین می‌شود.
 - اگر مقدار شامل کوتیشن (`'`) باشد → خطا می‌دهد تا سینتکس Dart نشکند.
 - کلید anon در لاگ‌ها ماسک می‌شود.
+
+### مرحله «Prepare assets» — مقاومت در برابر مقادیر خالی
+
+این مرحله طوری طراحی شده که **هیچ‌وقت بیلد کرش نکند**:
+
+| حالت | رفتار |
+|---|---|
+| URL خالی یا `null` ارسال شود | ⏭️ دانلود انجام نمی‌شود و **فایل ثابت داخل ریپو** (`assets/image/...`) دست‌نخورده باقی می‌ماند |
+| URL ارسال شود ولی غیرقابل دسترس باشد | ⚠️ فقط هشتدار داده می‌شود و فایل ثابت نگه داشته می‌شود — بیلد ادامه می‌یابد |
+| URL معتبر باشد | ✅ ابتدا در یک فایل موقت (`mktemp`) دانلود و سپس با `mv` جایگزین می‌شود (atomic) |
+
+> **چرا atomic؟** در نسخه قبلی `curl -o "$output"` مستقیماً روی فایل هدف می‌نوشت؛ اگر دانلود شکست می‌خورد، فایل معتبر موجود را **به ۰ بایت تبدیل** می‌کرد و باعث خرابی `flutter_launcher_icons` و `flutter_native_splash` می‌شد. الان فایل موقت اول دانلود می‌شود و فقط در صورت موفقیت جایگزین می‌شود.
+
+فایل‌های ثابت داخل ریپو (که در `pubspec.yaml` هم به آن‌ها ارجاع شده):
+
+| خروجی payload | فایل ثابت |
+|---|---|
+| `launcher_icon` | `assets/image/link_tm_luncher.png` |
+| `splash_light` | `assets/image/logo_bg_tm_dark.png` |
+| `splash_dark` | `assets/image/logo_bg_tm_light.png` |
+
+> در صورت خالی بودن همه URLها، نصب بسته‌های SSL هم انجام نمی‌شود و مستقیماً از فایل‌های ثابت استفاده می‌شود.
+
+### مرحله «Install SEO files» — دانلود اختیاری
+
+- اگر `google_verification_url`، `robots_url` یا `sitemap_url` **خالی یا `null`** باشند → آن فایل دانلود و آپلود **نمی‌شود**.
+- اگر دانلود شکست بخورد → فقط هشتدار داده می‌شود و بیلد متوقف نمی‌شود.
+
+### مرحله «Generate SEO files» — مصرف همه کلیدهای payload
+
+هیچ کلید پارس‌شده‌ای بدون استفاده نمی‌ماند. ۲۴ کلید اصلی payload به این شکل مصرف می‌شوند (به‌علاوه کلیدهای Object Storage و Supabase):
+
+| کلید payload | محل استفاده |
+|---|---|
+| `profile_id` | لاگ خلاصه انتشار |
+| `display_name` | `<title>`، JSON-LD `name`، `manifest.name`/`short_name`، meta `author` |
+| `brand_name` | fallback عنوان و `og:site_name`، نام shortcut |
+| `job_title` | JSON-LD `jobTitle` |
+| `description` | JSON-LD `description` و `manifest.shortcuts[].description` |
+| `location` | JSON-LD `address.addressLocality` |
+| `profile_url` | JSON-LD `url` |
+| `seo_title` | `<title>` و `og:title` |
+| `seo_description` | meta `description`، `og:description`، `manifest.description` |
+| `canonical_url` | `<link rel="canonical">` و `og:url` |
+| `theme_color` | meta `theme-color` و `manifest.theme_color` |
+| `background_color` | `manifest.background_color` |
+| `orientation` | `manifest.orientation` |
+| `display` | `manifest.display` |
+| `alternate_names` | JSON-LD `alternateName` |
+| `search_terms` | `<meta name="keywords">` |
+| `knows_about` | JSON-LD `knowsAbout` |
+| `screenshots` | `manifest.screenshots` (۱۲۸۰×۷۲۰، `form_factor: wide`) |
+| `launcher_icon` / `splash_light` / `splash_dark` | مرحله «Prepare assets» |
+| `google_verification_url` / `robots_url` / `sitemap_url` | مرحله «Install SEO files» |
+| `access_key` / `secret_key` / `bucket_endpoint` / `bucket_name` | مرحله «Deploy» — تنها فیلدهای **اجباری** |
+| `supabase_url` / `supabase_anon_key` | مرحله «Inject Supabase config» |
 
 ### اجرای ورک‌فلو
 
