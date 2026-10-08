@@ -41,23 +41,6 @@ class SupabaseService {
       return [];
     }
   }
-  // Future<List<AppointmentModel>> getAppointmentsByDate(
-  //     String profileId,
-  //     String date,
-  //     ) async {
-  //   try {
-  //     final response = await _client
-  //         .from('appointments')
-  //         .select()
-  //         .eq('profiles_id', profileId)
-  //         .eq('appointment_date_only', date)
-  //         .inFilter('status', ['registered', 'confirmed']);
-  //
-  //     return response.map((e) => AppointmentModel.fromJson(e)).toList();
-  //   } catch (e) {
-  //     return [];
-  //   }
-  // }
 
   Future<AppointmentModel> createAppointment({
     required String profileId,
@@ -140,19 +123,6 @@ class SupabaseService {
       throw Exception('خطا در دریافت ساعات کاری: $e');
     }
   }
-  // Future<List<WorkingHourModel>> getWorkingHours(String profileId) async {
-  //   try {
-  //     final response = await _client
-  //         .from('working_hours')
-  //         .select()
-  //         .eq('profiles_id', profileId)
-  //         .eq('is_active', 1);
-  //
-  //     return response.map((e) => WorkingHourModel.fromJson(e)).toList();
-  //   } catch (e) {
-  //     throw Exception('خطا در دریافت ساعات کاری: $e');
-  //   }
-  // }
 
   // ============================================================
   // PROFILE
@@ -248,24 +218,6 @@ class SupabaseService {
       return [];
     }
   }
-  // Future<List<Map<String, dynamic>>> getCategoryItems(
-  //     String categoryId, {
-  //       int offset = 0,
-  //       int limit = 10,
-  //     }) async {
-  //   try {
-  //     final response = await _client
-  //         .from('category_items')
-  //         .select()
-  //         .eq('profile_categories_id', categoryId)
-  //         .eq('is_active', true)
-  //         .range(offset, offset + limit - 1);
-  //
-  //     return List<Map<String, dynamic>>.from(response);
-  //   } catch (e) {
-  //     return [];
-  //   }
-  // }
 
   // ============================================================
   // MONTHLY APPOINTMENTS

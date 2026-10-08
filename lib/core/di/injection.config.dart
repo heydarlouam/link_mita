@@ -18,7 +18,6 @@ import '../data/datasource/category_remote_datasource.dart' as _i1005;
 import '../data/datasource/domain_remote_datasource.dart' as _i701;
 import '../data/datasource/services/supabase_service.dart' as _i572;
 import '../data/datasource/visit_remote_datasource.dart' as _i55;
-import '../data/network/api_client.dart' as _i1013;
 import '../data/repositories/appointment_repository.dart' as _i939;
 import '../data/repositories/category_repository.dart' as _i136;
 import '../data/repositories/domain_repository.dart' as _i167;
@@ -33,7 +32,6 @@ import '../presentation/home/profile/category/bottom_sheet_appointment/time_slot
     as _i739;
 import '../presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_bloc.dart'
     as _i9;
-import 'core_injection.dart' as _i331;
 
 extension GetItInjectableX on _i174.GetIt {
 // initializes the registration of main-scope dependencies inside of GetIt
@@ -46,8 +44,6 @@ extension GetItInjectableX on _i174.GetIt {
       environment,
       environmentFilter,
     );
-    final coreInjectionModule = _$CoreInjectionModule();
-    gh.lazySingleton<_i1013.ApiClient>(() => coreInjectionModule.apiClient);
     gh.lazySingleton<_i572.SupabaseService>(() => _i572.SupabaseService());
     gh.lazySingleton<_i739.TimeSlotService>(() => _i739.TimeSlotService());
     gh.factory<_i587.AppointmentBottomSheet>(() => _i587.AppointmentBottomSheet(
@@ -84,5 +80,3 @@ extension GetItInjectableX on _i174.GetIt {
     return this;
   }
 }
-
-class _$CoreInjectionModule extends _i331.CoreInjectionModule {}

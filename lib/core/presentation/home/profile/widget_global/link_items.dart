@@ -47,14 +47,6 @@ class LinkItem extends StatelessWidget {
           LaunchUtil.launchWeb(linkUrl, id);
         }
       },
-      // onTap: () {
-      //   if (linkUrl.isNotEmpty && id.isNotEmpty) {
-      //     // فقط لینک باز میشه و بازدید ثبت میشه - کاربر هیچ چیزی نمی‌بینه
-      //     LaunchUtil.launchWebWithVisit(context, linkUrl, id);
-      //   } else if (linkUrl.isNotEmpty) {
-      //     LaunchUtil.launchWeb(linkUrl, id);
-      //   }
-      // },
 
       child: Column(
         children: [

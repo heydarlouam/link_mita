@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:link_mita/core/data/network/api_client.dart';
+import 'package:link_mita/core/data/util/repository_util.dart';
 
 class IsolateParser<T> {
   final Map<String, dynamic> json;

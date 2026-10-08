@@ -2,6 +2,8 @@ import 'package:dartz/dartz.dart';
 import 'package:link_mita/core/data/error/failures.dart';
 import '../error/exceptions.dart';
 
+typedef ResponseConverter<T> = T Function(dynamic response);
+
 class RepositoryUtil {
   static Future<Either<Failure, T>> catchOrThrow<T>({
     required Future<T> Function() body,
