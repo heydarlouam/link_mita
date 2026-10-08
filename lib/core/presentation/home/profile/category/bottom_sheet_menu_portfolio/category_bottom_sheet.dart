@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttericon/entypo_icons.dart';
 import 'package:fluttericon/typicons_icons.dart';
 import 'package:intl/intl.dart';
-import 'package:link_mita/config/util/launch_util.dart';
 import 'package:link_mita/core/data/models/category_model.dart';
 import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_bloc.dart';
 import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_event.dart';
@@ -14,20 +13,14 @@ import 'package:link_mita/core/presentation/home/profile/widget_global/multi_lin
 
 enum ItemsViewMode { mixed, list, grid }
 
-
 class _MixedRow {
   final bool isText;
   final List<CategoryItemModel> items;
 
-  _MixedRow.text(CategoryItemModel item)
-      : isText = true,
-        items = [item];
+  _MixedRow.text(CategoryItemModel item) : isText = true, items = [item];
 
-  _MixedRow.images(List<CategoryItemModel> imgs)
-      : isText = false,
-        items = imgs;
+  _MixedRow.images(List<CategoryItemModel> imgs) : isText = false, items = imgs;
 }
-
 
 class CategoryBottomSheet extends StatefulWidget {
   final String profileId;
@@ -43,10 +36,10 @@ class CategoryBottomSheet extends StatefulWidget {
   State<CategoryBottomSheet> createState() => _CategoryBottomSheetState();
 
   static Future<void> show(
-      BuildContext context, {
-        required String profileId,
-        required String type,
-      }) {
+    BuildContext context, {
+    required String profileId,
+    required String type,
+  }) {
     final bloc = context.read<CategoryBloc>();
 
     return showModalBottomSheet(
@@ -60,10 +53,7 @@ class CategoryBottomSheet extends StatefulWidget {
       builder: (context) {
         return BlocProvider.value(
           value: bloc,
-          child: CategoryBottomSheet(
-            profileId: profileId,
-            type: type,
-          ),
+          child: CategoryBottomSheet(profileId: profileId, type: type),
         );
       },
     );
@@ -76,8 +66,6 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
 
   ItemsViewMode _viewMode = ItemsViewMode.mixed; // دیفالت ترکیبی
 
-
-
   @override
   void initState() {
     super.initState();
@@ -86,14 +74,10 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       context.read<CategoryBloc>().add(
-        OpenCategorySheetEvent(
-          profileId: widget.profileId,
-          type: widget.type,
-        ),
+        OpenCategorySheetEvent(profileId: widget.profileId, type: widget.type),
       );
     });
   }
-
 
   @override
   void dispose() {
@@ -124,7 +108,8 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
 
     return BlocConsumer<CategoryBloc, CategoryState>(
       listener: (context, state) {
-        if (state.status == CategoryStatus.error && state.errorMessage != null) {
+        if (state.status == CategoryStatus.error &&
+            state.errorMessage != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(state.errorMessage!),
@@ -145,7 +130,9 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
             height: MediaQuery.of(context).size.height * 0.5,
             decoration: BoxDecoration(
               color: colorScheme.background,
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(24),
+              ),
             ),
             child: Center(
               child: Column(
@@ -168,7 +155,9 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
             height: MediaQuery.of(context).size.height * 0.3,
             decoration: BoxDecoration(
               color: colorScheme.background,
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(24),
+              ),
             ),
             child: Center(
               child: Text(
@@ -178,8 +167,6 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
             ),
           );
         }
-
-
 
         String? selectedId = state.selectedCategoryId;
         if (selectedId != null &&
@@ -251,12 +238,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text(
-              'بستن',
-              style: TextStyle(
-                color: colorScheme.primary,
-              ),
-            ),
+            child: Text('بستن', style: TextStyle(color: colorScheme.primary)),
           ),
         ],
       ),
@@ -264,10 +246,10 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
   }
 
   Widget _buildCategoryTabs(
-      BuildContext context,
-      List<CategoryModel> categories,
-      String? selectedId,
-      ) {
+    BuildContext context,
+    List<CategoryModel> categories,
+    String? selectedId,
+  ) {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Container(
@@ -296,10 +278,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
             },
             child: Container(
               margin: const EdgeInsets.only(right: 12),
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 8,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
                 color: isSelected
                     ? colorScheme.primary
@@ -317,7 +296,9 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
                     color: isSelected
                         ? colorScheme.onPrimary
                         : colorScheme.onSurface,
-                    fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                    fontWeight: isSelected
+                        ? FontWeight.bold
+                        : FontWeight.normal,
                     fontSize: 14,
                   ),
                 ),
@@ -328,7 +309,6 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
       ),
     );
   }
-
 
   Widget _buildViewToggle(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -370,36 +350,22 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
       ),
     );
   }
-  // bool _isValid(String? value) {
-  //   if (value == null) return false;
-  //   final v = value.trim();
-  //   if (v.isEmpty) return false;
-  //   final u = v.toUpperCase();
-  //   if (u == 'NULL' || u == 'UNDEFINED') return false;
-  //   return true;
-  // }
 
-  // bool _hasPrice(CategoryItemModel item) {
-  //   if (!_isValid(item.price)) return false;
   bool _hasPrice(CategoryItemModel item) {
     if (!StringUtils.isValid(item.price)) return false;
     final digits = item.price!.replaceAll(RegExp(r'[^0-9]'), '');
     return digits.isNotEmpty && digits != '0';
   }
 
-  // bool _isImageOnly(CategoryItemModel item) {
-  //   final hasImage = _isValid(item.image_url);
-  //   final hasText =
-  //       _isValid(item.title) || _isValid(item.description) || _hasPrice(item);
-  //   return hasImage && !hasText;
-  // }
   bool _isImageOnly(CategoryItemModel item) {
     final hasImage = StringUtils.isValid(item.image_url);
-    final hasText = StringUtils.isValid(item.title) ||
+    final hasText =
+        StringUtils.isValid(item.title) ||
         StringUtils.isValid(item.description) ||
         _hasPrice(item);
     return hasImage && !hasText;
   }
+
   Widget _buildToggleButton({
     required BuildContext context,
     required IconData icon,
@@ -424,6 +390,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
       ),
     );
   }
+
   Widget _buildItemsList(BuildContext context, CategoryState state) {
     final colorScheme = Theme.of(context).colorScheme;
 
@@ -475,6 +442,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
         return _buildPureGrid(context, state);
     }
   }
+
   /// ترتیب API حفظ می‌شود.
   /// متن → ردیف لیست
   /// عکس‌های متوالی → جفت‌جفت (باقیمانده ۱ تا = تمام‌عرض)
@@ -484,8 +452,9 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
 
     void flushImages() {
       for (var i = 0; i < pendingImages.length; i += 2) {
-        final end =
-        (i + 2 <= pendingImages.length) ? i + 2 : pendingImages.length;
+        final end = (i + 2 <= pendingImages.length)
+            ? i + 2
+            : pendingImages.length;
         rows.add(_MixedRow.images(pendingImages.sublist(i, end)));
       }
       pendingImages.clear();
@@ -503,7 +472,8 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
 
     return rows;
   }
-// ----- ترکیبی (پیش‌فرض) -----
+
+  // ----- ترکیبی (پیش‌فرض) -----
   Widget _buildMixedList(BuildContext context, CategoryState state) {
     final rows = _buildMixedRows(state.categoryItems);
     final showLoader = state.hasMore;
@@ -560,7 +530,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
     );
   }
 
-// ----- فقط لیست -----
+  // ----- فقط لیست -----
   Widget _buildPureList(BuildContext context, CategoryState state) {
     final items = state.categoryItems;
     final showLoader = state.hasMore;
@@ -584,12 +554,14 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
     );
   }
 
-// ----- فقط مربعی -----
+  // ----- فقط مربعی -----
   Widget _buildPureGrid(BuildContext context, CategoryState state) {
     final colorScheme = Theme.of(context).colorScheme;
     final itemsWithImage =
-    // state.categoryItems.where((e) => _isValid(e.image_url)).toList();
-    state.categoryItems.where((e) => StringUtils.isValid(e.image_url)).toList();
+        // state.categoryItems.where((e) => _isValid(e.image_url)).toList();
+        state.categoryItems
+            .where((e) => StringUtils.isValid(e.image_url))
+            .toList();
     if (itemsWithImage.isEmpty) {
       return Expanded(
         child: Center(
@@ -622,7 +594,6 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
       ),
     );
   }
-
 
   Widget _buildGridItemCard(BuildContext context, CategoryItemModel item) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -672,10 +643,6 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
   Widget _buildItemCard(BuildContext context, CategoryItemModel item) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    // final hasPrice = _isValid(item.price) && item.price != '0';
-    // final hasDescription = _isValid(item.description);
-    // final hasImage = _isValid(item.image_url);
-    // final hasTitle = _isValid(item.title);
     final hasPrice = StringUtils.isValid(item.price) && item.price != '0';
     final hasDescription = StringUtils.isValid(item.description);
     final hasImage = StringUtils.isValid(item.image_url);
@@ -708,7 +675,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,  // ← اینجا
+            crossAxisAlignment: CrossAxisAlignment.center, // ← اینجا
             children: [
               if (hasImage)
                 ClipRRect(
@@ -762,7 +729,7 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
                               size: 14,
                               color: Colors.green,
                             ),
-                            SizedBox(width: 7,),
+                            SizedBox(width: 7),
                             Text(
                               _formatPrice(item.price),
                               style: const TextStyle(
@@ -795,8 +762,6 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
       ),
     );
   }
-
-
 
   Widget _buildNetworkImage(String imageUrl) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -860,14 +825,10 @@ class _CategoryBottomSheetState extends State<CategoryBottomSheet> {
   }
 }
 
-
 class CategoryItemDetail extends StatelessWidget {
   final CategoryItemModel item;
 
-  const CategoryItemDetail({
-    super.key,
-    required this.item,
-  });
+  const CategoryItemDetail({super.key, required this.item});
 
   static Future<void> show(BuildContext context, CategoryItemModel item) {
     return showModalBottomSheet(
@@ -925,8 +886,7 @@ class CategoryItemDetail extends StatelessWidget {
             ),
 
             // ✅ تصویر با قابلیت زوم - فقط اگر وجود داشته باشد
-            if (hasImage)
-              _buildLargeImage(item.image_url!, context),
+            if (hasImage) _buildLargeImage(item.image_url!, context),
 
             if (hasImage) const SizedBox(height: 20),
 
@@ -968,7 +928,7 @@ class CategoryItemDetail extends StatelessWidget {
                           size: 16,
                           color: Colors.green,
                         ),
-                        SizedBox(width: 5,),
+                        SizedBox(width: 5),
                         Text(
                           _formatPrice(item.price),
                           style: const TextStyle(
@@ -1075,10 +1035,7 @@ class CategoryItemDetail extends StatelessWidget {
 
   // ✅ ویجت نمایش تصویر با ابعاد طبیعی و قابلیت زوم
   Widget _buildLargeImage(String imageUrl, BuildContext context) {
-    return _ImageWithNaturalSize(
-      imageUrl: imageUrl,
-      maxHeight: 500,
-    );
+    return _ImageWithNaturalSize(imageUrl: imageUrl, maxHeight: 500);
   }
 
   String _formatPrice(dynamic price) {
@@ -1103,10 +1060,7 @@ class _ImageWithNaturalSize extends StatefulWidget {
   final String imageUrl;
   final double maxHeight;
 
-  const _ImageWithNaturalSize({
-    required this.imageUrl,
-    this.maxHeight = 400,
-  });
+  const _ImageWithNaturalSize({required this.imageUrl, this.maxHeight = 400});
 
   @override
   State<_ImageWithNaturalSize> createState() => _ImageWithNaturalSizeState();
@@ -1126,23 +1080,27 @@ class _ImageWithNaturalSizeState extends State<_ImageWithNaturalSize> {
     try {
       final completer = Completer<Size>();
       final image = NetworkImage(widget.imageUrl);
-      image.resolve(ImageConfiguration.empty).addListener(
-        ImageStreamListener(
+      image
+          .resolve(ImageConfiguration.empty)
+          .addListener(
+            ImageStreamListener(
               (info, _) {
-            if (!completer.isCompleted) {
-              completer.complete(Size(
-                info.image.width.toDouble(),
-                info.image.height.toDouble(),
-              ));
-            }
-          },
-          onError: (_, __) {
-            if (!completer.isCompleted) {
-              completer.completeError('Error loading image');
-            }
-          },
-        ),
-      );
+                if (!completer.isCompleted) {
+                  completer.complete(
+                    Size(
+                      info.image.width.toDouble(),
+                      info.image.height.toDouble(),
+                    ),
+                  );
+                }
+              },
+              onError: (_, __) {
+                if (!completer.isCompleted) {
+                  completer.completeError('Error loading image');
+                }
+              },
+            ),
+          );
 
       final size = await completer.future;
       if (mounted) {
@@ -1221,7 +1179,6 @@ class _ImageWithNaturalSizeState extends State<_ImageWithNaturalSize> {
     );
   }
 }
-
 
 class StringUtils {
   static bool isValid(String? value) {

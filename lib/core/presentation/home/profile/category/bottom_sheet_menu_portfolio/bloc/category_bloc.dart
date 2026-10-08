@@ -1,19 +1,7 @@
 // lib/core/presentation/home/bloc/category_bloc.dart
 import 'dart:async';
 import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
 import 'package:injectable/injectable.dart';
-
-import 'package:link_mita/core/data/models/category_model.dart';
-import 'package:link_mita/core/data/repositories/category_repository.dart';
-import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_event.dart';
-import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_state.dart';
-import 'dart:async';
-import 'package:bloc/bloc.dart';
-import 'package:equatable/equatable.dart';
-import 'package:injectable/injectable.dart';
-
-import 'package:link_mita/core/data/models/category_model.dart';
 import 'package:link_mita/core/data/repositories/category_repository.dart';
 import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_event.dart';
 import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_menu_portfolio/bloc/category_state.dart';
@@ -33,39 +21,45 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
 
   // ✅ باز شدن باتم‌شیت — state را کامل ریست می‌کند
   Future<void> _onOpenCategorySheet(
-      OpenCategorySheetEvent event,
-      Emitter<CategoryState> emit,
-      ) async {
+    OpenCategorySheetEvent event,
+    Emitter<CategoryState> emit,
+  ) async {
     if (event.profileId.isEmpty) {
-      emit(state.copyWith(
-        status: CategoryStatus.error,
-        errorMessage: 'شناسه پروفایل نامعتبر است',
-      ));
+      emit(
+        state.copyWith(
+          status: CategoryStatus.error,
+          errorMessage: 'شناسه پروفایل نامعتبر است',
+        ),
+      );
       return;
     }
 
     // ریست کامل state
-    emit(state.copyWith(
-      status: CategoryStatus.loadingCategories,
-      categoryItems: const [],
-      clearSelectedCategoryId: true,
-      clearSelectedCategoryName: true,
-      selectedType: event.type,
-      offset: 0,
-      hasMore: true,
-      clearErrorMessage: true,
-    ));
+    emit(
+      state.copyWith(
+        status: CategoryStatus.loadingCategories,
+        categoryItems: const [],
+        clearSelectedCategoryId: true,
+        clearSelectedCategoryName: true,
+        selectedType: event.type,
+        offset: 0,
+        hasMore: true,
+        clearErrorMessage: true,
+      ),
+    );
 
     final result = await _repository.getCategories(event.profileId);
 
     await result.fold(
-          (failure) async {
-        emit(state.copyWith(
-          status: CategoryStatus.error,
-          errorMessage: failure.message,
-        ));
+      (failure) async {
+        emit(
+          state.copyWith(
+            status: CategoryStatus.error,
+            errorMessage: failure.message,
+          ),
+        );
       },
-          (categories) async {
+      (categories) async {
         final menuCategories = categories
             .where((c) => c.type == 'menu' || c.type == 'reserve')
             .toList();
@@ -74,12 +68,14 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
             .where((c) => c.type == 'portfolio')
             .toList();
 
-        emit(state.copyWith(
-          status: CategoryStatus.loaded,
-          menuCategories: menuCategories,
-          portfolioCategories: portfolioCategories,
-          clearErrorMessage: true,
-        ));
+        emit(
+          state.copyWith(
+            status: CategoryStatus.loaded,
+            menuCategories: menuCategories,
+            portfolioCategories: portfolioCategories,
+            clearErrorMessage: true,
+          ),
+        );
 
         // اولین دسته‌بندی همان type را انتخاب کن
         final list = event.type == 'menu'
@@ -91,14 +87,16 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
         final firstId = list.first.$id;
         if (firstId == null || firstId.isEmpty) return;
 
-        emit(state.copyWith(
-          status: CategoryStatus.loadingFirstPage,
-          selectedCategoryId: firstId,
-          selectedType: event.type,
-          categoryItems: const [],
-          offset: 0,
-          hasMore: true,
-        ));
+        emit(
+          state.copyWith(
+            status: CategoryStatus.loadingFirstPage,
+            selectedCategoryId: firstId,
+            selectedType: event.type,
+            categoryItems: const [],
+            offset: 0,
+            hasMore: true,
+          ),
+        );
 
         await _fetchItems(firstId, emit, reset: true);
       },
@@ -106,14 +104,16 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
   }
 
   Future<void> _onLoadCategories(
-      LoadCategoriesEvent event,
-      Emitter<CategoryState> emit,
-      ) async {
+    LoadCategoriesEvent event,
+    Emitter<CategoryState> emit,
+  ) async {
     if (event.profileId.isEmpty) {
-      emit(state.copyWith(
-        status: CategoryStatus.error,
-        errorMessage: 'شناسه پروفایل نامعتبر است',
-      ));
+      emit(
+        state.copyWith(
+          status: CategoryStatus.error,
+          errorMessage: 'شناسه پروفایل نامعتبر است',
+        ),
+      );
       return;
     }
 
@@ -122,11 +122,13 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
     final result = await _repository.getCategories(event.profileId);
 
     result.fold(
-          (failure) => emit(state.copyWith(
-        status: CategoryStatus.error,
-        errorMessage: failure.message,
-      )),
-          (categories) {
+      (failure) => emit(
+        state.copyWith(
+          status: CategoryStatus.error,
+          errorMessage: failure.message,
+        ),
+      ),
+      (categories) {
         final menuCategories = categories
             .where((c) => c.type == 'menu' || c.type == 'reserve')
             .toList();
@@ -135,37 +137,41 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
             .where((c) => c.type == 'portfolio')
             .toList();
 
-        emit(state.copyWith(
-          status: CategoryStatus.loaded,
-          menuCategories: menuCategories,
-          portfolioCategories: portfolioCategories,
-          clearErrorMessage: true,
-        ));
+        emit(
+          state.copyWith(
+            status: CategoryStatus.loaded,
+            menuCategories: menuCategories,
+            portfolioCategories: portfolioCategories,
+            clearErrorMessage: true,
+          ),
+        );
       },
     );
   }
 
   Future<void> _onSelectCategory(
-      SelectCategoryEvent event,
-      Emitter<CategoryState> emit,
-      ) async {
-    emit(state.copyWith(
-      status: CategoryStatus.loadingFirstPage,
-      selectedCategoryId: event.categoryId,
-      selectedType: event.type,
-      categoryItems: const [],
-      offset: 0,
-      hasMore: true,
-      clearErrorMessage: true,
-    ));
+    SelectCategoryEvent event,
+    Emitter<CategoryState> emit,
+  ) async {
+    emit(
+      state.copyWith(
+        status: CategoryStatus.loadingFirstPage,
+        selectedCategoryId: event.categoryId,
+        selectedType: event.type,
+        categoryItems: const [],
+        offset: 0,
+        hasMore: true,
+        clearErrorMessage: true,
+      ),
+    );
 
     await _fetchItems(event.categoryId, emit, reset: true);
   }
 
   Future<void> _onLoadMore(
-      LoadMoreItemsEvent event,
-      Emitter<CategoryState> emit,
-      ) async {
+    LoadMoreItemsEvent event,
+    Emitter<CategoryState> emit,
+  ) async {
     if (state.status == CategoryStatus.loadingMore) return;
     if (!state.hasMore) return;
     if (state.status == CategoryStatus.loadingFirstPage) return;
@@ -178,34 +184,38 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
   }
 
   Future<void> _onChangeCategory(
-      ChangeCategoryEvent event,
-      Emitter<CategoryState> emit,
-      ) async {
+    ChangeCategoryEvent event,
+    Emitter<CategoryState> emit,
+  ) async {
     if (state.selectedType == null) return;
 
-    add(SelectCategoryEvent(
-      categoryId: event.categoryId,
-      type: state.selectedType!,
-    ));
+    add(
+      SelectCategoryEvent(
+        categoryId: event.categoryId,
+        type: state.selectedType!,
+      ),
+    );
   }
 
   Future<void> _onRefresh(
-      RefreshCategoriesEvent event,
-      Emitter<CategoryState> emit,
-      ) async {
+    RefreshCategoriesEvent event,
+    Emitter<CategoryState> emit,
+  ) async {
     if (state.selectedCategoryId != null && state.selectedType != null) {
-      add(SelectCategoryEvent(
-        categoryId: state.selectedCategoryId!,
-        type: state.selectedType!,
-      ));
+      add(
+        SelectCategoryEvent(
+          categoryId: state.selectedCategoryId!,
+          type: state.selectedType!,
+        ),
+      );
     }
   }
 
   Future<void> _fetchItems(
-      String categoryId,
-      Emitter<CategoryState> emit, {
-        bool reset = false,
-      }) async {
+    String categoryId,
+    Emitter<CategoryState> emit, {
+    bool reset = false,
+  }) async {
     final result = await _repository.getCategoryItems(
       categoryId,
       offset: reset ? 0 : state.offset,
@@ -213,14 +223,14 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
     );
 
     result.fold(
-          (failure) => emit(state.copyWith(
-        status: CategoryStatus.error,
-        errorMessage: failure.message,
-      )),
-          (items) {
-        final updatedItems = reset
-            ? items
-            : [...state.categoryItems, ...items];
+      (failure) => emit(
+        state.copyWith(
+          status: CategoryStatus.error,
+          errorMessage: failure.message,
+        ),
+      ),
+      (items) {
+        final updatedItems = reset ? items : [...state.categoryItems, ...items];
 
         final allCategories = [
           ...state.menuCategories,
@@ -231,20 +241,22 @@ class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
             ? selected.first.name_fa ?? 'دسته‌بندی'
             : 'دسته‌بندی';
 
-        emit(state.copyWith(
-          status: CategoryStatus.loaded,
-          categoryItems: updatedItems,
-          offset: updatedItems.length,
-          hasMore: items.length == 10,
-          selectedCategoryName: selectedName,
-          clearErrorMessage: true,
-        ));
+        emit(
+          state.copyWith(
+            status: CategoryStatus.loaded,
+            categoryItems: updatedItems,
+            offset: updatedItems.length,
+            hasMore: items.length == 10,
+            selectedCategoryName: selectedName,
+            clearErrorMessage: true,
+          ),
+        );
       },
     );
   }
 }
-// @injectable
-// class CategoryBloc extends Bloc<CategoryEvent, CategoryState> {
+
+
 //   final CategoryRepository _repository;
 //
 //   CategoryBloc(this._repository) : super(const CategoryState()) {

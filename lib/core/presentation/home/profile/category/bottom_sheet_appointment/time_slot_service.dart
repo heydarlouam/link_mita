@@ -1,8 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 import 'package:link_mita/core/data/models/appointment_domain.dart';
-import 'package:shamsi_date/shamsi_date.dart';
-
 
 @lazySingleton
 class TimeSlotService {
@@ -18,12 +15,12 @@ class TimeSlotService {
   }
 
   WorkingHour? getWorkingHourForDay(
-      int jalaliWeekDay,
-      List<WorkingHour> workingHours,
-      ) {
+    int jalaliWeekDay,
+    List<WorkingHour> workingHours,
+  ) {
     try {
       return workingHours.firstWhere(
-            (wh) => wh.dayOfWeek == jalaliWeekDay && wh.isActive == 1,
+        (wh) => wh.dayOfWeek == jalaliWeekDay && wh.isActive == 1,
       );
     } catch (e) {
       return null;

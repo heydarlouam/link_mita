@@ -9,11 +9,7 @@ class FontUtils {
   FontUtils._();
 
   /// دقیقاً همان familyهای pubspec
-  static const Set<String> available = {
-    'mh',
-    'vazir',
-    'dm',
-  };
+  static const Set<String> available = {'mh', 'vazir', 'dm', 'vb'};
 
   static const String fallback = 'mh';
 
@@ -30,10 +26,7 @@ class FontUtils {
     final fontFamily = fromProfile(fonts);
 
     AdaptiveTheme.of(context).setTheme(
-      light: buildThemeData(
-        context: context,
-        fontFamily: fontFamily,
-      ),
+      light: buildThemeData(context: context, fontFamily: fontFamily),
       dark: buildThemeData(
         context: context,
         isDarkTheme: true,

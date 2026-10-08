@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:link_mita/config/util/launch_util.dart';
+
 import 'package:link_mita/core/data/models/profile_response_model.dart';
 
 import 'package:link_mita/core/presentation/home/extensions/responsive_extension.dart';
 
 import 'package:link_mita/core/presentation/home/profile/widget_global/image_loader.dart';
-
 
 import 'package:fluttericon/typicons_icons.dart';
 import 'package:link_mita/core/presentation/home/profile/widget_global/multi_link_sheet.dart';
@@ -14,11 +13,7 @@ class BannersSection extends StatefulWidget {
   final List<BannerModel> banners;
   final bool isGrey;
 
-  const BannersSection({
-    super.key,
-    required this.banners,
-    this.isGrey = false,
-  });
+  const BannersSection({super.key, required this.banners, this.isGrey = false});
 
   @override
   State<BannersSection> createState() => _BannersSectionState();
@@ -33,6 +28,7 @@ class _BannersSectionState extends State<BannersSection> {
     super.initState();
     _pageController = PageController(viewportFraction: 0.92);
   }
+
   @override
   void dispose() {
     _pageController.dispose();
@@ -98,10 +94,7 @@ class _BannersSectionState extends State<BannersSection> {
                 if (_currentPage > 0)
                   Positioned(
                     left: 16,
-                    child: _ArrowButton(
-                      icon: Typicons.left_open,
-                      onTap: _prev,
-                    ),
+                    child: _ArrowButton(icon: Typicons.left_open, onTap: _prev),
                   ),
 
                 if (_currentPage < widget.banners.length - 1)
@@ -122,7 +115,7 @@ class _BannersSectionState extends State<BannersSection> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(
                 widget.banners.length,
-                    (i) => AnimatedContainer(
+                (i) => AnimatedContainer(
                   duration: const Duration(milliseconds: 300),
                   curve: Curves.easeInOut,
                   margin: const EdgeInsets.symmetric(horizontal: 4),
@@ -165,14 +158,14 @@ class _BannerItem extends StatelessWidget {
     final links = MultiLink.parseList(banner.link_url);
 
     return GestureDetector(
-        onTap: links.isEmpty
-            ? null
-            : () => MultiLinkSheet.show(
-          context,
-          links: links,
-          entityId: banner.id ?? '',
-          title: 'لینک‌های بنر',
-        ),
+      onTap: links.isEmpty
+          ? null
+          : () => MultiLinkSheet.show(
+              context,
+              links: links,
+              entityId: banner.id ?? '',
+              title: 'لینک‌های بنر',
+            ),
 
       child: Container(
         decoration: BoxDecoration(
@@ -245,4 +238,3 @@ class _ArrowButton extends StatelessWidget {
     );
   }
 }
-

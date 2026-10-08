@@ -18,19 +18,3 @@ class VisitRemoteDataSourceImpl implements VisitRemoteDataSource {
     await _supabaseService.increaseVisit(linkId);
   }
 }
-// abstract class VisitRemoteDataSource {
-//   Future<void> increaseVisit(String linkId);
-// }
-//
-// @LazySingleton(as: VisitRemoteDataSource)
-// class VisitRemoteDataSourceImpl implements VisitRemoteDataSource {
-//   final AppwriteService _appwriteService;
-//
-//   const VisitRemoteDataSourceImpl(this._appwriteService);
-//
-//   @override
-//   Future<void> increaseVisit(String linkId) async {
-//     // فقط بازدید رو افزایش بده، هیچ چیزی برنگردون
-//     await _appwriteService.increaseVisit(linkId);
-//   }
-// }

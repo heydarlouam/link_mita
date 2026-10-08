@@ -47,7 +47,6 @@ class _ProfilePageState extends State<ProfilePage> {
   late final ProfileBloc _profileBloc;
   final ItemScrollController _itemScrollController = ItemScrollController();
 
-
   final Map<String, int> _sectionIndices = {};
   @override
   void initState() {
@@ -112,6 +111,7 @@ class _ProfilePageState extends State<ProfilePage> {
       },
     );
   }
+
   Widget _body(BuildContext context) {
     return BlocBuilder<ProfileBloc, ProfileState>(
       builder: (context, state) {
@@ -146,6 +146,7 @@ class _ProfilePageState extends State<ProfilePage> {
       },
     );
   }
+
   Widget _buildContent() {
     return MultiBlocProvider(
       providers: [
@@ -204,21 +205,6 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  // Widget _appBarContent(BuildContext context) {
-  //   return BlocBuilder<ProfileBloc, ProfileState>(
-  //     builder: (context, state) {
-  //       String brandName = '@TmLink';
-  //       ProfileModel? profile;
-  //
-  //       if (state is GetProfileLoaded) {
-  //         final profileData = state.data.data;
-  //         if (profileData.containsKey('profile')) {
-  //           profile = ProfileModel.fromJson(profileData['profile']);
-  //           final name = profile?.brand_name ?? '';
-  //           brandName = name.isNotEmpty ? '@$name' : '@TmLink';
-  //         }
-  //       }
-
   Widget _toolbarItems(BuildContext context, ProfileModel profile) {
     final items = _generateToolbarItem(profile).reversed.toList();
 
@@ -255,105 +241,6 @@ class _ProfilePageState extends State<ProfilePage> {
     );
   }
 
-  // Widget _body(BuildContext context) {
-  //   return BlocBuilder<ProfileBloc, ProfileState>(
-  //     builder: (context, state) {
-  //       if (state is GetProfileLoading) {
-  //         return const Center(child: CircularProgressIndicator.adaptive());
-  //       }
-  //
-  //       if (state is GetProfileError) {
-  //         return _errorWidget(context, state.message);  // جدا کن
-  //       }
-  //
-  //       if (state is GetProfileLoaded) {
-  //         final data = state.data.data;
-  //         // 🆕 چک کن success باشه
-  //         final success = data['success'] == true;
-  //         final profileRaw = data['profile'];
-  //
-  //         if (!success || profileRaw is! Map<String, dynamic>) {
-  //           // یعنی سرور گفت پیدا نشد
-  //           final msg = data['message'] ?? 'پروفایل یافت نشد';
-  //           return _errorWidget(context, msg);
-  //         }
-  //
-  //         final profile = ProfileModel.fromJson(profileRaw);
-  //         final items = _buildBodyItems(profile);
-  //
-  //         return ScrollablePositionedList.builder(
-  //           itemCount: items.length,
-  //           itemBuilder: (context, index) => items[index],
-  //           itemScrollController: _itemScrollController,
-  //         );
-  //       }
-  //
-  //       return const SizedBox.shrink();
-  //     },
-  //   );
-  // }
-
-  // Widget _body(BuildContext context) {
-  //   return BlocBuilder<ProfileBloc, ProfileState>(
-  //     builder: (context, state) {
-  //       if (state is GetProfileLoading) {
-  //         return const Center(child: CircularProgressIndicator.adaptive());
-  //       }
-  //
-  //       if (state is GetProfileError) {
-  //         return Center(
-  //           child: Column(
-  //             mainAxisAlignment: MainAxisAlignment.center,
-  //             children: [
-  //               const Text(
-  //                 '⚠️ خطا در اتصال',
-  //                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-  //               ),
-  //               const SizedBox(height: 8),
-  //               Text(
-  //                 'خطا: ${state.message}',
-  //                 style: const TextStyle(fontSize: 14, color: Colors.grey),
-  //                 textAlign: TextAlign.center,
-  //               ),
-  //               const SizedBox(height: 16),
-  //               const Text(
-  //                 '🔒🍬 لطفاً قند شکن خود را خاموش کنید و دوباره تلاش کنید',
-  //                 style: TextStyle(fontSize: 14, color: Colors.orange),
-  //                 textAlign: TextAlign.center,
-  //               ),
-  //               const SizedBox(height: 24),
-  //               ElevatedButton(
-  //                 onPressed: () {
-  //                   context.read<ProfileBloc>().add(
-  //                     GetProfileEvent(domain: widget.domain, path: widget.path),
-  //                   );
-  //                 },
-  //                 child: const Text('تلاش دوباره'),
-  //               ),
-  //             ],
-  //           ),
-  //         );
-  //       }
-  //       if (state is GetProfileLoaded) {
-  //         final profileData = state.data.data;
-  //         if (profileData.containsKey('profile')) {
-  //           final profile = ProfileModel.fromJson(profileData['profile']);
-  //           final items = _buildBodyItems(profile);
-  //
-  //           return ScrollablePositionedList.builder(
-  //             itemCount: items.length,
-  //             itemBuilder: (context, index) => items[index],
-  //             itemScrollController: _itemScrollController,
-  //           );
-  //         }
-  //         return const SizedBox.shrink();
-  //       }
-  //
-  //       return const SizedBox.shrink();
-  //     },
-  //   );
-  // }
-
   Widget _errorWidget(BuildContext context, String message) {
     return Center(
       child: Column(
@@ -388,9 +275,12 @@ class _ProfilePageState extends State<ProfilePage> {
       ),
     );
   }
+
   void _scrollToSection(String name) {
     final index = _sectionIndices[name];
-    debugPrint('🎯 _scrollToSection: $name | index: $index | attached: ${_itemScrollController.isAttached}');
+    debugPrint(
+      '🎯 _scrollToSection: $name | index: $index | attached: ${_itemScrollController.isAttached}',
+    );
 
     if (index == null) {
       debugPrint('❌ section not found');
@@ -423,9 +313,9 @@ class _ProfilePageState extends State<ProfilePage> {
     // ===== 1. هدر پروفایل =====
     final hasHeaderInfo =
         (profile.fullname != null && profile.fullname!.isNotEmpty) ||
-            (profile.bio != null && profile.bio!.isNotEmpty) ||
-            (profile.phone != null && profile.phone!.isNotEmpty) ||
-            (profile.logo_url != null && profile.logo_url!.isNotEmpty);
+        (profile.bio != null && profile.bio!.isNotEmpty) ||
+        (profile.phone != null && profile.phone!.isNotEmpty) ||
+        (profile.logo_url != null && profile.logo_url!.isNotEmpty);
 
     if (hasHeaderInfo) {
       addSection('header', ProfileHeader(profile: profile));
@@ -433,79 +323,96 @@ class _ProfilePageState extends State<ProfilePage> {
 
     // ===== 1.5 بنرها =====
     if (profile.banners != null && profile.banners!.isNotEmpty) {
-      addSection('banners', BannersSection(
-        banners: profile.banners!,
-        isGrey: greyIndex % 2 == 0,
-      ));
+      addSection(
+        'banners',
+        BannersSection(banners: profile.banners!, isGrey: greyIndex % 2 == 0),
+      );
       greyIndex++;
     }
 
     // ===== 2. page_type =====
     if (profile.page_type != null && profile.page_type!.isNotEmpty) {
       final filteredTypes = profile.page_type!
-          .where((type) => type != PageType.empty).toList();
+          .where((type) => type != PageType.empty)
+          .toList();
       if (filteredTypes.isNotEmpty) {
-        addSection('page_type', PageTypeSection(
-          pageTypes: filteredTypes,
-          isGrey: greyIndex % 2 == 0,
-          profileId: profile.id ?? '',
-        ));
+        addSection(
+          'page_type',
+          PageTypeSection(
+            pageTypes: filteredTypes,
+            isGrey: greyIndex % 2 == 0,
+            profileId: profile.id ?? '',
+          ),
+        );
         greyIndex++;
       }
     }
 
     // ===== 3. شماره کارت =====
     if (profile.bank_cards != null && profile.bank_cards!.isNotEmpty) {
-      addSection('bank_cards', BankCardsSection(
-        cards: profile.bank_cards!,
-        isGrey: greyIndex % 2 == 0,
-      ));
+      addSection(
+        'bank_cards',
+        BankCardsSection(
+          cards: profile.bank_cards!,
+          isGrey: greyIndex % 2 == 0,
+        ),
+      );
       greyIndex++;
     }
 
     // ===== 4. لینک‌ها =====
-    final hasLinks = profile.links != null &&
+    final hasLinks =
+        profile.links != null &&
         ((profile.links!.social ?? []).isNotEmpty ||
             (profile.links!.audio ?? []).isNotEmpty ||
             (profile.links!.video ?? []).isNotEmpty ||
             (profile.links!.messenger ?? []).isNotEmpty);
 
     if (hasLinks) {
-      addSection('links', AllLinksSection(
-        social: profile.links!.social ?? [],
-        audio: profile.links!.audio ?? [],
-        video: profile.links!.video ?? [],
-        messenger: profile.links!.messenger ?? [],
-        isGrey: greyIndex % 2 == 0,
-      ));
+      addSection(
+        'links',
+        AllLinksSection(
+          social: profile.links!.social ?? [],
+          audio: profile.links!.audio ?? [],
+          video: profile.links!.video ?? [],
+          messenger: profile.links!.messenger ?? [],
+          isGrey: greyIndex % 2 == 0,
+        ),
+      );
       greyIndex++;
     }
 
     // ===== 5. آدرس =====
     if (profile.address != null && profile.address!.isNotEmpty) {
-      addSection('address', LinksAddressSection(
-        title: 'آدرس',
-        items: profile.address!,
-        isGrey: greyIndex % 2 == 0,
-      ));
+      addSection(
+        'address',
+        LinksAddressSection(
+          title: 'آدرس',
+          items: profile.address!,
+          isGrey: greyIndex % 2 == 0,
+        ),
+      );
       greyIndex++;
     }
 
     // ===== 6. لینک‌های سفارشی =====
     if (profile.custom != null && profile.custom!.isNotEmpty) {
-      addSection('custom', CustomLinksSection(
-        items: profile.custom!,
-        isGrey: greyIndex % 2 == 0,
-      ));
+      addSection(
+        'custom',
+        CustomLinksSection(items: profile.custom!, isGrey: greyIndex % 2 == 0),
+      );
       greyIndex++;
     }
 
     // ===== 6.5 مجوزها =====
     if (profile.certificates != null && profile.certificates!.isNotEmpty) {
-      addSection('certificates', CertificatesSection(
-        certificates: profile.certificates!,
-        isGrey: greyIndex % 2 == 0,
-      ));
+      addSection(
+        'certificates',
+        CertificatesSection(
+          certificates: profile.certificates!,
+          isGrey: greyIndex % 2 == 0,
+        ),
+      );
       greyIndex++;
     }
 
@@ -525,89 +432,101 @@ class _ProfilePageState extends State<ProfilePage> {
 
     return items;
   }
+
   List<ToolbarItem> _generateToolbarItem(ProfileModel profile) {
     List<ToolbarItem> items = [];
 
     // 1. اطلاعات من
-    items.add(ToolbarItem(
-      text: 'اطلاعات من',
-      onTap: () => _scrollToSection('header'),
-    ));
+    items.add(
+      ToolbarItem(text: 'اطلاعات من', onTap: () => _scrollToSection('header')),
+    );
 
     // بنرها
     if (profile.banners != null && profile.banners!.isNotEmpty) {
-      items.add(ToolbarItem(
-        text: 'بنرها',
-        onTap: () => _scrollToSection('banners'),
-      ));
+      items.add(
+        ToolbarItem(text: 'بنرها', onTap: () => _scrollToSection('banners')),
+      );
     }
 
     // page_type
     if (profile.page_type != null && profile.page_type!.isNotEmpty) {
       final filteredTypes = profile.page_type!
-          .where((type) => type != PageType.empty).toList();
+          .where((type) => type != PageType.empty)
+          .toList();
       if (filteredTypes.isNotEmpty) {
         String toolbarText = 'دسته‌بندی';
         if (filteredTypes.length == 1) {
           final type = filteredTypes.first;
-          if (type == PageType.menu) toolbarText = 'منو';
-          else if (type == PageType.portfolio) toolbarText = 'نمونه کارها';
-          else if (type == PageType.reserve) toolbarText = 'رزرو';
+          if (type == PageType.menu)
+            toolbarText = 'منو';
+          else if (type == PageType.portfolio)
+            toolbarText = 'نمونه کارها';
+          else if (type == PageType.reserve)
+            toolbarText = 'رزرو';
         }
-        items.add(ToolbarItem(
-          text: toolbarText,
-          onTap: () => _scrollToSection('page_type'),
-        ));
+        items.add(
+          ToolbarItem(
+            text: toolbarText,
+            onTap: () => _scrollToSection('page_type'),
+          ),
+        );
       }
     }
 
     // شماره کارت
     if (profile.bank_cards != null && profile.bank_cards!.isNotEmpty) {
-      items.add(ToolbarItem(
-        text: 'شماره کارت',
-        onTap: () => _scrollToSection('bank_cards'),
-      ));
+      items.add(
+        ToolbarItem(
+          text: 'شماره کارت',
+          onTap: () => _scrollToSection('bank_cards'),
+        ),
+      );
     }
 
     // ارتباط با من
-    final hasLinks = profile.links != null &&
+    final hasLinks =
+        profile.links != null &&
         ((profile.links!.social ?? []).isNotEmpty ||
             (profile.links!.audio ?? []).isNotEmpty ||
             (profile.links!.video ?? []).isNotEmpty ||
             (profile.links!.messenger ?? []).isNotEmpty);
 
     if (hasLinks) {
-      items.add(ToolbarItem(
-        text: 'ارتباط با من',
-        onTap: () => _scrollToSection('links'),
-      ));
+      items.add(
+        ToolbarItem(
+          text: 'ارتباط با من',
+          onTap: () => _scrollToSection('links'),
+        ),
+      );
     }
 
     // آدرس
     if (profile.address != null && profile.address!.isNotEmpty) {
-      items.add(ToolbarItem(
-        text: 'آدرس',
-        onTap: () => _scrollToSection('address'),
-      ));
+      items.add(
+        ToolbarItem(text: 'آدرس', onTap: () => _scrollToSection('address')),
+      );
     }
 
     // لینک‌های سفارشی
     if (profile.custom != null && profile.custom!.isNotEmpty) {
-      items.add(ToolbarItem(
-        text: 'لینک‌های سفارشی',
-        onTap: () => _scrollToSection('custom'),
-      ));
+      items.add(
+        ToolbarItem(
+          text: 'لینک‌های سفارشی',
+          onTap: () => _scrollToSection('custom'),
+        ),
+      );
     }
 
     // مجوزها
     if (profile.certificates != null && profile.certificates!.isNotEmpty) {
-      items.add(ToolbarItem(
-        text: 'مجوزها',
-        onTap: () => _scrollToSection('certificates'),
-      ));
+      items.add(
+        ToolbarItem(
+          text: 'مجوزها',
+          onTap: () => _scrollToSection('certificates'),
+        ),
+      );
     }
 
     return items;
   }
-
 }

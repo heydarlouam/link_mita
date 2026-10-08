@@ -1,4 +1,3 @@
-
 //
 // 1334|5ECgQ1PpVYD1QcurmnwWc3IeO691Go5xVkXHjdhDbcb1f7b2
 
@@ -14,35 +13,23 @@ import 'config/theme/theme.dart';
 
 import 'package:flutter/services.dart';
 
-
-//github token
-// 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
 //# برای اسپلش
 //dart run flutter_native_splash:create
 //
 //# برای آیکن لانچر
 //dart run flutter_launcher_icons:main
 
-
 // flutter build web --release --pwa-strategy offline-first
 // flutter build web --release
 // cd ~/Public/project_flutter/link_mita
 
-// ssh root@87.107.12.194 -p 9011 "rm -rf /var/www/tmlinks/*"
-// scp -P 9011 -r build/web/* root@87.107.12.194:/var/www/tmlinks/
-
-// # به فایل اجرایی تبدیل کنید
-// chmod +x deploy.sh
-//
-// # اجرا کنید
-//     ./deploy.sh
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // راه‌اندازی Supabase
   await Supabase.initialize(
-    url: 'https://fuhusqcdnrgjbmoxmrso.supabase.co',
-    anonKey: 'sb_publishable_9hebaqh-r_SQqrFU-K78oA_ud8wTTx7',
+    url: 'https://rzkhudutsavbbdzkrpsr.supabase.co',
+    publishableKey: 'sb_publishable_rUvGJLJFJMDh2wpyfcRRdA_wVrPFtKe',
   );
 
   LicenseRegistry.addLicense(() async* {
@@ -53,9 +40,7 @@ void main() async {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget
-
-{
+class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
@@ -87,7 +72,6 @@ class MyApp extends StatelessWidget
     );
   }
 }
-
 
 class DomainResolverScreen extends StatefulWidget {
   const DomainResolverScreen({super.key});
@@ -151,9 +135,7 @@ class _DomainResolverScreenState extends State<DomainResolverScreen> {
 
       String path = _extractPath(uri);
 
-      if (host.isEmpty ||
-          host == 'localhost' ||
-          host == '127.0.0.1') {
+      if (host.isEmpty || host == 'localhost' || host == '127.0.0.1') {
         host = 'localhost:${uri.port}';
       }
 
@@ -179,29 +161,18 @@ class _DomainResolverScreenState extends State<DomainResolverScreen> {
   Widget build(BuildContext context) {
     if (_isLoading) {
       return const Scaffold(
-        body: Center(
-          child: CircularProgressIndicator.adaptive(),
-        ),
+        body: Center(child: CircularProgressIndicator.adaptive()),
       );
     }
 
     if (_error != null) {
       return Scaffold(
-        body: Center(
-          child: Text(
-            _error!,
-            textAlign: TextAlign.center,
-          ),
-        ),
+        body: Center(child: Text(_error!, textAlign: TextAlign.center)),
       );
     }
 
     if (_domain == null) {
-      return const Scaffold(
-        body: Center(
-          child: Text('Domain Not Found'),
-        ),
-      );
+      return const Scaffold(body: Center(child: Text('Domain Not Found')));
     }
 
     debugPrint('==============================');
@@ -209,9 +180,6 @@ class _DomainResolverScreenState extends State<DomainResolverScreen> {
     debugPrint('PATH => $_path');
     debugPrint('==============================');
 
-    return ProfilePage(
-      domain: _domain!,
-      path: _path,
-    );
+    return ProfilePage(domain: _domain!, path: _path);
   }
 }
