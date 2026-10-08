@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:adaptive_theme/adaptive_theme.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
 
 class ImageLoader extends StatefulWidget {
   final String? url;
@@ -72,16 +72,13 @@ class _ImageLoaderState extends State<ImageLoader> {
 
   // ✅ ویجت نمایش عکس بدون تغییر رنگ
   Widget _buildImageWithoutColor(String url) {
-    return Image.network(
-      url,
+    return CachedNetworkImage(
+      imageUrl: url,
       width: widget.width,
       height: widget.height,
       fit: widget.fit ?? BoxFit.cover,
-      loadingBuilder: (context, child, loadingProgress) {
-        if (loadingProgress == null) return child;
-        return _buildLoadingWidget();
-      },
-      errorBuilder: (context, error, stackTrace) {
+      placeholder: (context, _) => _buildLoadingWidget(),
+      errorWidget: (context, error, _) {
         debugPrint("❌ IMAGE ERROR: $error");
         debugPrint("❌ URL: $url");
 
@@ -132,16 +129,13 @@ class _ImageLoaderState extends State<ImageLoader> {
             themeColor ?? Colors.transparent,
             BlendMode.srcIn,
           ),
-          child: Image.network(
-            url,
+          child: CachedNetworkImage(
+            imageUrl: url,
             width: widget.width,
             height: widget.height,
             fit: widget.fit ?? BoxFit.cover,
-            loadingBuilder: (context, child, loadingProgress) {
-              if (loadingProgress == null) return child;
-              return _buildLoadingWidget();
-            },
-            errorBuilder: (context, error, stackTrace) {
+            placeholder: (context, _) => _buildLoadingWidget(),
+            errorWidget: (context, error, _) {
               debugPrint("❌ COLORED IMAGE ERROR: $error");
               debugPrint("❌ URL: $url");
               return Container(
