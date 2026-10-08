@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:shamsi_date/shamsi_date.dart';
+import 'package:link_mita/config/util/persian_date_util.dart';
 import '../../../../../../data/models/appointment_domain.dart';
 
 class AppointmentState extends Equatable {
@@ -149,21 +150,7 @@ class AppointmentState extends Equatable {
   }
 
   String getPersianDateString(Jalali date) {
-    const monthNames = [
-      'فروردین',
-      'اردیبهشت',
-      'خرداد',
-      'تیر',
-      'مرداد',
-      'شهریور',
-      'مهر',
-      'آبان',
-      'آذر',
-      'دی',
-      'بهمن',
-      'اسفند',
-    ];
-    return '${date.day} ${monthNames[date.month - 1]} ${date.year}';
+    return formatJalaliDate(date);
   }
 
   bool get isFormValid => isNameValid && isPhoneValid;

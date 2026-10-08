@@ -9,7 +9,3 @@ class RemoteException extends BaseException {
 
   RemoteException({String? message, this.status}) : super(message);
 }
-
-class LocalException extends BaseException {
-  LocalException({String? message}) : super(message);
-}

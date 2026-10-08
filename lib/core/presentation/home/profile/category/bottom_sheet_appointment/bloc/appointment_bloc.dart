@@ -7,6 +7,7 @@ import 'package:shamsi_date/shamsi_date.dart';
 import 'package:injectable/injectable.dart';
 import 'appointment_event.dart';
 import 'appointment_state.dart';
+import 'package:flutter/foundation.dart';
 
 @injectable
 class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
@@ -128,13 +129,13 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
   ) async {
     emit(state.copyWith(loading: true, error: null, loadingAppointments: true));
 
-    print('🔵 LoadInitialData called for profileId: ${event.profileId}');
+    debugPrint('🔵 LoadInitialData called for profileId: ${event.profileId}');
 
     final result = await _repository.getWorkingHours(event.profileId);
 
     result.fold(
       (failure) {
-        print('🔴 Error loading working hours: ${failure.message}');
+        debugPrint('🔴 Error loading working hours: ${failure.message}');
         emit(
           state.copyWith(
             loading: false,
@@ -144,11 +145,11 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
         );
       },
       (workingHours) {
-        print('🟢 WorkingHours loaded: ${workingHours.length} items');
-        print('🟢 WorkingHours data: $workingHours');
+        debugPrint('🟢 WorkingHours loaded: ${workingHours.length} items');
+        debugPrint('🟢 WorkingHours data: $workingHours');
 
         final activeDays = workingHours.map((wh) => wh.dayOfWeek).toList();
-        print('🟢 ActiveDays: $activeDays');
+        debugPrint('🟢 ActiveDays: $activeDays');
 
         emit(
           state.copyWith(

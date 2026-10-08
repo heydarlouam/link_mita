@@ -3,7 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:injectable/injectable.dart';
 import 'package:link_mita/core/data/models/appointment_models.dart';
 import 'package:link_mita/core/data/models/working_hour_model.dart';
-import 'package:shamsi_date/shamsi_date.dart';
+import 'package:flutter/foundation.dart';
 
 @lazySingleton
 class SupabaseService {
@@ -18,7 +18,7 @@ class SupabaseService {
       String profileId,
       String date,
       ) async {
-    print('🟠 getAppointmentsByDate: profileId=$profileId, date=$date');
+    debugPrint('🟠 getAppointmentsByDate: profileId=$profileId, date=$date');
     try {
       final response = await _client.rpc(
         'get_appointments_by_date',
@@ -28,7 +28,7 @@ class SupabaseService {
         },
       );
 
-      print('✅ Appointments from RPC: $response');
+      debugPrint('✅ Appointments from RPC: $response');
 
       if (response == null) return [];
 
@@ -37,7 +37,7 @@ class SupabaseService {
           Map<String, dynamic>.from(e)
       )).toList();
     } catch (e) {
-      print('❌ getAppointmentsByDate error: $e');
+      debugPrint('❌ getAppointmentsByDate error: $e');
       return [];
     }
   }
@@ -73,7 +73,7 @@ class SupabaseService {
     int offset = 0,
     int limit = 10,
   }) async {
-    print('🟠 searchAppointments: profileId=$profileId, phone=$phone, offset=$offset, limit=$limit');
+    debugPrint('🟠 searchAppointments: profileId=$profileId, phone=$phone, offset=$offset, limit=$limit');
     try {
       final response = await _client.rpc(
         'search_appointments',
@@ -85,7 +85,7 @@ class SupabaseService {
         },
       );
 
-      print('✅ Search from RPC: ${(response as List?)?.length ?? 0} items');
+      debugPrint('✅ Search from RPC: ${(response as List?)?.length ?? 0} items');
 
       if (response == null) return [];
 
@@ -94,7 +94,7 @@ class SupabaseService {
           Map<String, dynamic>.from(e)
       )).toList();
     } catch (e) {
-      print('❌ searchAppointments error: $e');
+      debugPrint('❌ searchAppointments error: $e');
       throw Exception('خطا در جستجوی رزروها: $e');
     }
   }
@@ -103,14 +103,14 @@ class SupabaseService {
   // WORKING HOURS
   // ============================================================
   Future<List<WorkingHourModel>> getWorkingHours(String profileId) async {
-    print('🟠 SupabaseService.getWorkingHours: $profileId');
+    debugPrint('🟠 SupabaseService.getWorkingHours: $profileId');
     try {
       final response = await _client.rpc(
         'get_working_hours_by_profile',
         params: {'p_profiles_id': profileId},
       );
 
-      print('✅ WorkingHours from RPC: $response');
+      debugPrint('✅ WorkingHours from RPC: $response');
 
       if (response == null) return [];
 
@@ -119,7 +119,7 @@ class SupabaseService {
           Map<String, dynamic>.from(e)
       )).toList();
     } catch (e) {
-      print('❌ getWorkingHours error: $e');
+      debugPrint('❌ getWorkingHours error: $e');
       throw Exception('خطا در دریافت ساعات کاری: $e');
     }
   }
@@ -173,21 +173,21 @@ class SupabaseService {
   // ============================================================
 
   Future<List<Map<String, dynamic>>> getCategories(String profileId) async {
-    print('🟠 SupabaseService.getCategories: $profileId');
+    debugPrint('🟠 SupabaseService.getCategories: $profileId');
     try {
       final response = await _client.rpc(
         'get_categories_by_profile',
         params: {'p_profiles_id': profileId},
       );
 
-      print('✅ Categories from RPC: $response');
+      debugPrint('✅ Categories from RPC: $response');
 
       if (response == null) return [];
 
       final list = response as List;
       return list.map((e) => Map<String, dynamic>.from(e)).toList();
     } catch (e) {
-      print('❌ getCategories error: $e');
+      debugPrint('❌ getCategories error: $e');
       return [];
     }
   }
@@ -196,7 +196,7 @@ class SupabaseService {
         int offset = 0,
         int limit = 10,
       }) async {
-    print('🟠 SupabaseService.getCategoryItems: categoryId=$categoryId');
+    debugPrint('🟠 SupabaseService.getCategoryItems: categoryId=$categoryId');
     try {
       final response = await _client.rpc(
         'get_category_items',
@@ -207,82 +207,16 @@ class SupabaseService {
         },
       );
 
-      print('✅ Items from RPC: $response');
+      debugPrint('✅ Items from RPC: $response');
 
       if (response == null) return [];
 
       final list = response as List;
       return list.map((e) => Map<String, dynamic>.from(e)).toList();
     } catch (e) {
-      print('❌ getCategoryItems error: $e');
+      debugPrint('❌ getCategoryItems error: $e');
       return [];
     }
   }
-
-  // ============================================================
-  // MONTHLY APPOINTMENTS
-  // ============================================================
-
-  Future<Map<String, dynamic>> getMonthlyAppointments(
-      String profileId,
-      int year,
-      int month,
-      ) async {
-    try {
-      final jalaliMonth = Jalali(year, month, 1);
-      final daysInMonth = jalaliMonth.monthLength;
-
-      final startDate = '$year-${month.toString().padLeft(2, '0')}-01';
-      final endDate =
-          '$year-${month.toString().padLeft(2, '0')}-${daysInMonth.toString().padLeft(2, '0')}';
-
-      final response = await _client
-          .from('appointments')
-          .select()
-          .eq('profiles_id', profileId)
-          .gte('appointment_date_only', startDate)
-          .lte('appointment_date_only', endDate)
-          .inFilter('status', ['registered', 'confirmed'])
-          .order('appointment_date_only', ascending: true)
-          .order('appointment_time_start', ascending: true);
-
-      final allDocuments = List<Map<String, dynamic>>.from(response);
-
-      final grouped = <String, List<Map<String, dynamic>>>{};
-      for (var doc in allDocuments) {
-        final date = doc['appointment_date_only'] as String? ?? '';
-        if (date.isNotEmpty) {
-          grouped.putIfAbsent(date, () => []);
-          grouped[date]!.add(doc);
-        }
-      }
-
-      return {
-        'appointments': allDocuments,
-        'groupedByDate': grouped,
-        'total': allDocuments.length,
-      };
-    } catch (e) {
-      return {'error': 'خطا در دریافت رزروهای ماه: $e'};
-    }
-  }
-
-  Future<List<Map<String, dynamic>>> getAppointmentsForDate(
-      String profileId,
-      String date,
-      ) async {
-    try {
-      final response = await _client
-          .from('appointments')
-          .select()
-          .eq('profiles_id', profileId)
-          .eq('appointment_date_only', date)
-          .inFilter('status', ['registered', 'confirmed'])
-          .order('appointment_time_start', ascending: true);
-
-      return List<Map<String, dynamic>>.from(response);
-    } catch (e) {
-      throw Exception('خطا در دریافت رزروها: $e');
-    }
-  }
 }
+

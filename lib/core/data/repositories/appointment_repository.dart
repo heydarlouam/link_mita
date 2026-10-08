@@ -28,7 +28,6 @@ abstract class AppointmentRepository {
     int offset,
     int limit,
   });
-  Future<Either<Failure, Map<String, dynamic>>> getProfile(String profileId);
 }
 @LazySingleton(as: AppointmentRepository)
 class AppointmentRepositoryImpl implements AppointmentRepository {
@@ -92,15 +91,6 @@ class AppointmentRepositoryImpl implements AppointmentRepository {
         offset: offset,
         limit: limit,
       ),
-    );
-  }
-
-  @override
-  Future<Either<Failure, Map<String, dynamic>>> getProfile(
-      String profileId,
-      ) async {
-    return RepositoryUtil.catchOrThrow(
-      body: () => _remoteDataSource.getProfile(profileId),
     );
   }
 }

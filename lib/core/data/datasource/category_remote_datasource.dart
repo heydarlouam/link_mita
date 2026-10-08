@@ -4,6 +4,7 @@ import 'package:injectable/injectable.dart';
 import 'package:link_mita/core/data/models/category_model.dart';
 
 import 'package:link_mita/core/data/datasource/services/supabase_service.dart';
+import 'package:flutter/foundation.dart';
 
 abstract class CategoryRemoteDataSource {
   Future<List<CategoryModel>> getCategories(String profileId);
@@ -23,7 +24,7 @@ class CategoryRemoteDataSourceImpl implements CategoryRemoteDataSource {
   @override
   Future<List<CategoryModel>> getCategories(String profileId) async {
     // در initState یا هر جا که CategoryBloc صدا زده می‌شه
-    print('🟠 PageTypeSection profileId: $profileId');
+    debugPrint('🟠 PageTypeSection profileId: $profileId');
     final data = await _supabaseService.getCategories(profileId);
     return data.map((e) => CategoryModel.fromJson(e)).toList();
   }

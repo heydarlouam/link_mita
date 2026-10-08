@@ -64,7 +64,7 @@ class LaunchUtil {
 
       // تشخیص ایمیل
       if (isEmail(cleanUrl)) {
-        print('📧 Email detected: $cleanUrl');
+        debugPrint('📧 Email detected: $cleanUrl');
         await launchEmailApp(cleanUrl, id);
         return;
       }
@@ -72,7 +72,7 @@ class LaunchUtil {
       // اگر ایمیل نبود، وب باز کن
       final uri = Uri.parse(url);
       if (await canLaunchUrl(uri)) {
-        print('🚀 Launching web with ID: $id');
+        debugPrint('🚀 Launching web with ID: $id');
         await launchUrl(uri, webOnlyWindowName: '_blank');
       }
     } catch (e) {
@@ -106,22 +106,22 @@ class LaunchUtil {
         try {
           final customUri = Uri.parse(customScheme);
           if (await canLaunchUrl(customUri)) {
-            print('📧 Opening specific email app for: $email');
+            debugPrint('📧 Opening specific email app for: $email');
             await launchUrl(customUri);
             return;
           }
         } catch (e) {
-          print('⚠️ Custom email app not available, falling back to mailto');
+          debugPrint('⚠️ Custom email app not available, falling back to mailto');
         }
       }
 
       // Fallback به mailto عمومی
       final mailtoUri = Uri.parse('mailto:$email');
       if (await canLaunchUrl(mailtoUri)) {
-        print('📧 Opening default email app for: $email (ID: $id)');
+        debugPrint('📧 Opening default email app for: $email (ID: $id)');
         await launchUrl(mailtoUri);
       } else {
-        print('❌ No email app found');
+        debugPrint('❌ No email app found');
         // در صورت نبود اپ ایمیل، می‌توانید پیام دهید
       }
     } catch (e) {
@@ -157,7 +157,7 @@ class LaunchUtil {
     try {
       final uri = Uri.parse(url);
       if (await canLaunchUrl(uri)) {
-        print('inam hast');
+        debugPrint('inam hast');
         await launchUrl(uri, webOnlyWindowName: '_blank');
       }
     } catch (e) {

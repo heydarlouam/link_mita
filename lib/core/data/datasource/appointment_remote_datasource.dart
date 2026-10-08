@@ -27,7 +27,6 @@ abstract class AppointmentRemoteDataSource {
     int offset,
     int limit,
   });
-  Future<Map<String, dynamic>> getProfile(String profileId);
 }
 
 @LazySingleton(as: AppointmentRemoteDataSource)
@@ -90,11 +89,5 @@ class AppointmentRemoteDataSourceImpl implements AppointmentRemoteDataSource {
       limit: limit,
     );
     return models.map((model) => Appointment.fromModel(model)).toList();
-  }
-
-  @override
-  Future<Map<String, dynamic>> getProfile(String profileId) async {
-    // در Supabase، پروفایل با path_url یا domain_url گرفته می‌شه
-    return await _supabaseService.getProfile(pathUrl: profileId);
   }
 }

@@ -1,6 +1,3 @@
-//
-// 1334|5ECgQ1PpVYD1QcurmnwWc3IeO691Go5xVkXHjdhDbcb1f7b2
-
 import 'package:adaptive_theme/adaptive_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -10,8 +7,6 @@ import 'package:link_mita/core/presentation/home/profile/profile_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config/theme/theme.dart';
-
-import 'package:flutter/services.dart';
 
 //# برای اسپلش
 //dart run flutter_native_splash:create

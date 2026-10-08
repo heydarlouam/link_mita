@@ -2,6 +2,7 @@ import 'package:injectable/injectable.dart';
 import 'package:link_mita/core/data/models/domain_response_model.dart';
 
 import 'package:link_mita/core/data/datasource/services/supabase_service.dart';
+import 'package:flutter/foundation.dart';
 
 abstract class DomainRemoteDataSource {
   Future<DomainResponseModel> sendDomainRequest(String domain);
@@ -16,10 +17,10 @@ class DomainRemoteDataSourceImpl implements DomainRemoteDataSource {
 
   @override
   Future<DomainResponseModel> sendDomainRequest(String domain) async {
-    print('🟡 sendDomainRequest called with: $domain');
+    debugPrint('🟡 sendDomainRequest called with: $domain');
     try {
       final profile = await _supabaseService.getProfile(domainUrl: domain);
-      print('✅ Domain profile received');
+      debugPrint('✅ Domain profile received');
       return DomainResponseModel(
         type: 'domain',
         value: domain,
@@ -28,7 +29,7 @@ class DomainRemoteDataSourceImpl implements DomainRemoteDataSource {
         isSuccess: true,
       );
     } catch (e) {
-      print('❌ sendDomainRequest error: $e');
+      debugPrint('❌ sendDomainRequest error: $e');
       return DomainResponseModel(
         type: 'domain',
         value: domain,
@@ -41,11 +42,11 @@ class DomainRemoteDataSourceImpl implements DomainRemoteDataSource {
 
   @override
   Future<DomainResponseModel> sendPathRequest(String path) async {
-    print('🟡 sendPathRequest called with: $path');
+    debugPrint('🟡 sendPathRequest called with: $path');
     try {
       final profile = await _supabaseService.getProfile(pathUrl: path);
-      print('✅ Path profile received');
-      print('✅ Path profile received +${profile.toString()}');
+      debugPrint('✅ Path profile received');
+      debugPrint('✅ Path profile received +${profile.toString()}');
       return DomainResponseModel(
         type: 'path',
         value: path,
@@ -54,7 +55,7 @@ class DomainRemoteDataSourceImpl implements DomainRemoteDataSource {
         isSuccess: true,
       );
     } catch (e) {
-      print('❌ sendPathRequest error: $e');
+      debugPrint('❌ sendPathRequest error: $e');
       return DomainResponseModel(
         type: 'path',
         value: path,

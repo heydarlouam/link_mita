@@ -1,30 +1,76 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-
+import 'package:link_mita/core/data/models/appointment_models.dart';
+import 'package:link_mita/core/data/models/domain_response_model.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-   // await tester.pumpWidget(const MyApp());
+  group('AppointmentModel', () {
+    test('parses status string into a list', () {
+      final model = AppointmentModel.fromJson({
+        'id': '1',
+        'profiles_id': 'p1',
+        'user_fullname': 'علی احمدی',
+        'user_phone': '09120000000',
+        'appointment_date_only': '1403-01-01',
+        'appointment_time_start': '10:00',
+        'appointment_time_end': '11:00',
+        'service_duration': 60,
+        'status': 'registered',
+      });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      expect(model.status, ['registered']);
+    });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    test('parses status list as-is', () {
+      final model = AppointmentModel.fromJson({
+        'id': '2',
+        'status': ['registered', 'confirmed'],
+      });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+      expect(model.status, ['registered', 'confirmed']);
+    });
+
+    test('defaults missing status to an empty list', () {
+      final model = AppointmentModel.fromJson({'id': '3'});
+
+      expect(model.status, isEmpty);
+    });
+
+    test('round-trips through json', () {
+      final original = AppointmentModel(
+        id: '4',
+        profileId: 'p1',
+        userFullname: 'علی احمدی',
+        userPhone: '09120000000',
+        appointmentDateOnly: '1403-01-01',
+        appointmentTimeStart: '10:00',
+        appointmentTimeEnd: '11:00',
+        serviceDuration: 60,
+        status: ['registered'],
+      );
+
+      final decoded = AppointmentModel.fromJson(original.toJson());
+
+      expect(decoded.id, '4');
+      expect(decoded.userFullname, 'علی احمدی');
+      expect(decoded.serviceDuration, 60);
+      expect(decoded.status, ['registered']);
+    });
+  });
+
+  group('DomainResponseModel', () {
+    test('exposes its fields', () {
+      const model = DomainResponseModel(
+        type: 'domain',
+        value: 'example.com',
+        data: {},
+        statusCode: 200,
+        isSuccess: true,
+      );
+
+      expect(model.type, 'domain');
+      expect(model.value, 'example.com');
+      expect(model.statusCode, 200);
+      expect(model.isSuccess, isTrue);
+    });
   });
 }

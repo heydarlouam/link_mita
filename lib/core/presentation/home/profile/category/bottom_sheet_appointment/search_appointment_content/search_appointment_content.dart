@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluttericon/typicons_icons.dart';
+import 'package:link_mita/config/util/phone_input_formatter.dart';
+import 'package:link_mita/config/util/persian_date_util.dart';
 import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_appointment/bloc/appointment_bloc.dart';
 import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_appointment/bloc/appointment_event.dart';
 import 'package:link_mita/core/presentation/home/profile/category/bottom_sheet_appointment/bloc/appointment_state.dart';
@@ -67,22 +69,7 @@ class _SearchAppointmentContentState extends State<SearchAppointmentContent> {
   }
 
   String _formatDateForDisplay(String dateString) {
-    try {
-      final parts = dateString.split('-');
-      if (parts.length == 3) {
-        final year = int.parse(parts[0]);
-        final month = int.parse(parts[1]);
-        final day = int.parse(parts[2]);
-        const monthNames = [
-          'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور',
-          'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
-        ];
-        return '${day} ${monthNames[month - 1]} ${year}';
-      }
-      return dateString;
-    } catch (e) {
-      return dateString;
-    }
+    return formatJalaliDateString(dateString);
   }
 
   @override
@@ -555,39 +542,4 @@ class _SearchAppointmentContentState extends State<SearchAppointmentContent> {
   }
 }
 
-// ============================================================
-// PHONE INPUT FORMATTER
-// ============================================================
-
-class PhoneInputFormatter extends TextInputFormatter {
-  @override
-  TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue,
-      TextEditingValue newValue,
-      ) {
-    final String newText = _toEnglish(newValue.text);
-    if (newText == newValue.text) return newValue;
-
-    int newOffset = newValue.selection.baseOffset;
-    if (newOffset > newText.length) {
-      newOffset = newText.length;
-    }
-
-    return TextEditingValue(
-      text: newText,
-      selection: TextSelection.collapsed(offset: newOffset),
-    );
-  }
-
-  String _toEnglish(String input) {
-    const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-    const english = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-
-    String result = input;
-    for (int i = 0; i < persian.length; i++) {
-      result = result.replaceAll(persian[i], english[i]);
-    }
-    return result;
-  }
-}
 
