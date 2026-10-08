@@ -22,14 +22,12 @@ lib/
 │   │   │   └── services/
 │   │   │       └── supabase_service.dart
 │   │   ├── models/                # مدل‌های داده (JSON serializable)
-│   │   ├── network/               # کلاینت شبکه و ثابت‌های API
 │   │   ├── repositories/          # ریپازیتوری‌ها (منبع واحد داده برای BLoC)
 │   │   ├── error/                 # Exception و Failure
-│   │   └── util/                  # ابزارهای پردازش داده (isolate parser و ...)
+│   │   └── util/                  # ابزارهای پردازش داده
 │   ├── di/                        # تزریق وابستگی (get_it)
 │   │   ├── injection.dart
-│   │   ├── injection.config.dart
-│   │   └── core_injection.dart
+│   │   └── injection.config.dart
 │   └── presentation/              # لایه UI
 │       └── home/
 │           ├── constant/          # ثابت‌های اندازه و فاصله
