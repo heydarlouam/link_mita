@@ -87,7 +87,7 @@ class _ImageLoaderState extends State<ImageLoader> {
       width: widget.width,
       height: widget.height,
       fit: widget.fit ?? BoxFit.cover,
-      placeholder: (context, _) => _buildLoadingWidget(),
+      placeholder: (context, _) => _buildLoadingWidget(context),
       errorWidget: (context, error, _) {
         debugPrint("❌ IMAGE ERROR: $error");
         debugPrint("❌ URL: $url");
@@ -144,7 +144,7 @@ class _ImageLoaderState extends State<ImageLoader> {
             width: widget.width,
             height: widget.height,
             fit: widget.fit ?? BoxFit.cover,
-            placeholder: (context, _) => _buildLoadingWidget(),
+            placeholder: (context, _) => _buildLoadingWidget(context),
             errorWidget: (context, error, _) {
               debugPrint("❌ COLORED IMAGE ERROR: $error");
               debugPrint("❌ URL: $url");
@@ -177,16 +177,27 @@ class _ImageLoaderState extends State<ImageLoader> {
     }
   }
 
-  // ✅ ویجت لودینگ
-  Widget _buildLoadingWidget() {
+  // ✅ ویجت لودینگ (تم‌ساز با روشن/تاریک)
+  Widget _buildLoadingWidget(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       width: widget.width ?? 340,
       height: widget.height ?? 280,
       decoration: BoxDecoration(
-        color: Colors.grey.shade200,
+        // 🔲 پس‌زمینه خنثی به جای سفید خالص (در هر دو تم درست دیده می‌شود)
+        color: isDark
+            ? Colors.white.withOpacity(0.06)
+            : Colors.black.withOpacity(0.05),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: const Center(child: CircularProgressIndicator(color: Colors.grey)),
+      child: Center(
+        child: CircularProgressIndicator(
+          // 🎨 رنگ اصلی برنامه به جای خاکستری ثابت
+          color: Theme.of(context).colorScheme.primary,
+          strokeWidth: 2,
+        ),
+      ),
     );
   }
 }
