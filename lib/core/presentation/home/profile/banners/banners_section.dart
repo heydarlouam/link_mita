@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttericon/typicons_icons.dart';
 
@@ -22,12 +24,10 @@ class _BannersSectionState extends State<BannersSection> {
   late final ScrollController _scrollController;
   int _currentPage = 0;
 
+  final Map<int, double> _imageAspectRatios = {};
+
   static const double _gap = 16.0;
   static const double _radius = 28.0;
-
-  /// 🔑 نسبت ابعاد پیش‌فرض (16:9)
-  /// برای جلوگیری از CORS روی Web، از aspect ratio واقعی صرف‌نظر می‌کنیم
-  static const double _defaultAspectRatio = 1.78;
 
   bool _isAnimating = false;
   Timer? _scrollEndTimer;
@@ -36,6 +36,7 @@ class _BannersSectionState extends State<BannersSection> {
   void initState() {
     super.initState();
     _scrollController = ScrollController();
+    _preloadImageDimensions();
   }
 
   @override
@@ -43,6 +44,49 @@ class _BannersSectionState extends State<BannersSection> {
     _scrollEndTimer?.cancel();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  // ============================================
+  // پیش‌بارگذاری ابعاد عکس‌ها
+  // ============================================
+  void _preloadImageDimensions() async {
+    for (int i = 0; i < widget.banners.length; i++) {
+      final url = widget.banners[i].image_url;
+      if (url == null || url.isEmpty) continue;
+
+      final aspectRatio = await _getImageAspectRatio(url);
+      if (aspectRatio != null && mounted) {
+        setState(() => _imageAspectRatios[i] = aspectRatio);
+      }
+    }
+  }
+
+  Future<double?> _getImageAspectRatio(String url) async {
+    try {
+      final completer = Completer<ui.Image>();
+      // 🔁 از کش یکسان ImageLoader استفاده می‌کنیم تا دوباره دانلود نشود
+      final stream = CachedNetworkImageProvider(
+        url,
+      ).resolve(const ImageConfiguration());
+
+      late final ImageStreamListener listener;
+      listener = ImageStreamListener(
+        (info, _) {
+          if (!completer.isCompleted) completer.complete(info.image);
+          stream.removeListener(listener);
+        },
+        onError: (error, _) {
+          if (!completer.isCompleted) completer.completeError(error);
+          stream.removeListener(listener);
+        },
+      );
+      stream.addListener(listener);
+
+      final image = await completer.future;
+      return image.width / image.height;
+    } catch (_) {
+      return null;
+    }
   }
 
   // ============================================
@@ -95,14 +139,20 @@ class _BannersSectionState extends State<BannersSection> {
   }
 
   // ============================================
-  // 📏 عرض هر بنر (با نسبت پیش‌فرض 16:9)
+  // 📏 عرض متغیر بر اساس نسبت ابعاد
   // ============================================
   double _bannerWidth(BuildContext context, int index) {
     final height = _bannerHeight(context);
+    final aspectRatio = _imageAspectRatios[index];
+
     final maxWidth = _maxBannerWidth(context);
     final minWidth = _minBannerWidth(context);
 
-    final width = height * _defaultAspectRatio;
+    if (aspectRatio == null || aspectRatio <= 0) {
+      return maxWidth;
+    }
+
+    final width = height * aspectRatio;
     return width.clamp(minWidth, maxWidth);
   }
 
