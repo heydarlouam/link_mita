@@ -17,7 +17,8 @@ import 'config/theme/theme.dart';
 // flutter build web --release --pwa-strategy offline-first
 // flutter build web --release
 // cd ~/Public/project_flutter/link_mita
-
+// url: 'https://rzkhudutsavbbdzkrpsr.supabase.co',
+// publishableKey: 'sb_publishable_rUvGJLJFJMDh2wpyfcRRdA_wVrPFtKe',
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
