@@ -43,6 +43,17 @@ class _ImageLoaderState extends State<ImageLoader> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // 🔄 پیش‌گرم (prewarm) کردن کش: تصویر را در حافظه نگه می‌دارد تا
+    // با rebuild شدن ویجت دوباره از دیسک خوانده نشود.
+    if (widget.url != null && widget.url!.isNotEmpty) {
+      final url = _getValidUrl(widget.url!);
+      precacheImage(CachedNetworkImageProvider(url), context);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     // ✅ اگر URL null یا خالی باشد، هیچ چیزی نمایش نده
     if (widget.url == null || widget.url!.isEmpty) {
@@ -59,7 +70,6 @@ class _ImageLoaderState extends State<ImageLoader> {
 
     // ✅ تبدیل آدرس به فرمت صحیح
     final String validUrl = _getValidUrl(widget.url!);
-    debugPrint("🖼️ LOADING IMAGE: $validUrl");
 
     // اگر changeColorByTheme فعال باشد، عکس با تغییر رنگ نمایش داده می‌شود
     if (widget.changeColorByTheme == true) {

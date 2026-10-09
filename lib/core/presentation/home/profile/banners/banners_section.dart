@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttericon/typicons_icons.dart';
 
@@ -63,7 +64,10 @@ class _BannersSectionState extends State<BannersSection> {
   Future<double?> _getImageAspectRatio(String url) async {
     try {
       final completer = Completer<ui.Image>();
-      final stream = NetworkImage(url).resolve(const ImageConfiguration());
+      // 🔁 از کش یکسان ImageLoader استفاده می‌کنیم تا دوباره دانلود نشود
+      final stream = CachedNetworkImageProvider(url).resolve(
+        const ImageConfiguration(),
+      );
 
       late final ImageStreamListener listener;
       listener = ImageStreamListener(
